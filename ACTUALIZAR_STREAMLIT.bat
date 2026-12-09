@@ -40,7 +40,7 @@ if errorlevel 1 (
 )
 
 echo [INFO] Subiendo cambios a GitHub ^(origin/main^)...
-git push origin main
+git push -u origin main
 if errorlevel 1 (
     echo [ERROR] Fallo el push a GitHub. Verifica tus credenciales o conexion.
     pause

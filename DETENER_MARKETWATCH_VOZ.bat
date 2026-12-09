@@ -1,22 +1,10 @@
 @echo off
 chcp 65001 >nul
-setlocal EnableDelayedExpansion
+title Detener Market Watch AI Voice
 
-set "ENCONTRADO=0"
+echo Deteniendo servidor local de Market Watch AI Voice (puerto 8501)...
 
-for /f "tokens=5" %%a in ('netstat -ano ^| findstr /R ":8501 .*LISTENING"') do (
-    if not "%%a"=="0" (
-        set "ENCONTRADO=1"
-        taskkill /PID %%a /T /F >nul 2>&1
-    )
-)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$pids = @(); $conns = Get-NetTCPConnection -LocalPort 8501 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique; if ($conns) { $pids += $conns }; $procs = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '05_app_marketwatch\.py' } | Select-Object -ExpandProperty ProcessId; if ($procs) { $pids += $procs }; $pids = $pids | Where-Object { $_ -gt 4 } | Select-Object -Unique; if ($pids.Count -gt 0) { foreach ($p in $pids) { Stop-Process -Id $p -Force -ErrorAction SilentlyContinue }; Write-Host 'Servidor detenido correctamente.' -ForegroundColor Green } else { Write-Host 'No se encontro ningun servidor activo en el puerto 8501.' -ForegroundColor Yellow }"
 
-if "!ENCONTRADO!"=="1" (
-    echo [OK] Market Watch Voz detenido limpiamente en el puerto 8501.
-) else (
-    echo [INFO] No se encontro ninguna instancia activa de Market Watch en el puerto 8501.
-)
-
-timeout /t 3 /nobreak >nul
-endlocal
+timeout /t 2 /nobreak >nul
 exit /b 0

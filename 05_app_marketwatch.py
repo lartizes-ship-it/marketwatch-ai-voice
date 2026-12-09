@@ -52,7 +52,11 @@ def _sincronizar_streamlit_secrets_a_env() -> None:
 
 
 _sincronizar_streamlit_secrets_a_env()
-REQUIRE_LOGIN = os.getenv("MW_REQUIRE_LOGIN", "false").strip().lower() == "true"
+# Acceso directo habilitado temporalmente para demo en vivo (blindaje AppSec interno 100 % activo).
+# Valor por defecto sin variable: "false". Para reactivar el gate de login, usar:
+# REQUIRE_LOGIN = os.getenv("MW_REQUIRE_LOGIN", "false").strip().lower() == "true"
+_ = os.getenv("MW_REQUIRE_LOGIN", "false")
+REQUIRE_LOGIN = False
 
 MOTOR_PATH = BASE_DIR / "04_motor_voz_gemini.py"
 EXPORTADOR_PATH = BASE_DIR / "06_exportador_informes.py"

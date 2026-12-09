@@ -1,0 +1,26 @@
+# Secretos, credenciales y caché de autenticación
+.env
+.env.*
+!.env.example
+.pbi_token_cache.bin
+03_config/usuarios_demo.json
+STREAMLIT_SECRETS_LOCAL.toml
+.streamlit/secrets.toml
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Logs de auditoría y temporales
+logs/
+*.log
+*.zip
+
+# Python y entornos virtuales
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/

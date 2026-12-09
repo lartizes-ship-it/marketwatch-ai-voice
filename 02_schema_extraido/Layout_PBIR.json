@@ -1,0 +1,131 @@
+{
+  "formato": "PBIR",
+  "paginas": [
+    {
+      "id": "87149df2fca4c8ff9549",
+      "titulo": "Consolidado",
+      "visuales": 30
+    },
+    {
+      "id": "21e35d534bc00eedcbbe",
+      "titulo": "YTD",
+      "visuales": 20
+    },
+    {
+      "id": "8afd70881417147bd050",
+      "titulo": "Principal",
+      "visuales": 19
+    },
+    {
+      "id": "bd3ec5cdb65a5494c764",
+      "titulo": "Categorías",
+      "visuales": 17
+    },
+    {
+      "id": "ad132a681cd668edcf02",
+      "titulo": "Variación Anual",
+      "visuales": 16
+    },
+    {
+      "id": "8226030f9bc7e1b02eb0",
+      "titulo": "VariaciónAnual 12Ult Meses",
+      "visuales": 18
+    },
+    {
+      "id": "dfd3efba0ab20ee66011",
+      "titulo": "Top 20",
+      "visuales": 29
+    },
+    {
+      "id": "c0f222c1ccd712d3d7c0",
+      "titulo": "Top 20 Ult 12 Meses",
+      "visuales": 29
+    },
+    {
+      "id": "85ce0476a2dacf2eeeb8",
+      "titulo": "Margen Bruto Mensual",
+      "visuales": 16
+    },
+    {
+      "id": "2740977197fd91c6315e",
+      "titulo": "Margen Bruto AE",
+      "visuales": 17
+    },
+    {
+      "id": "6860b9e0cbc72ec7a050",
+      "titulo": "Análisis Por Sector CIIU 1",
+      "visuales": 17
+    },
+    {
+      "id": "29f4b98dc4181fddce0e",
+      "titulo": "Análisis Por Sector CIIU 4",
+      "visuales": 17
+    },
+    {
+      "id": "f189e8118d8d71a77968",
+      "titulo": "Por Empresa",
+      "visuales": 19
+    },
+    {
+      "id": "73187bdf56b3fda4d153",
+      "titulo": "Detalle",
+      "visuales": 2
+    },
+    {
+      "id": "7c5f99b0ca28c05d6de4",
+      "titulo": "Prueba",
+      "visuales": 15
+    },
+    {
+      "id": "a1e192f62b57461625a6",
+      "titulo": "Duplicado de Posición Competitiva",
+      "visuales": 6
+    }
+  ],
+  "bookmarks": [
+    {
+      "id": "1c9506798b82227513e6",
+      "titulo": "Vista_CIIU1"
+    },
+    {
+      "id": "9351e94b41405c3bd879",
+      "titulo": "Vista_CIIU4"
+    },
+    {
+      "id": "9cefe4de0b73f5af89b0",
+      "titulo": "Vista_CIIU6"
+    },
+    {
+      "id": "622d4ecbf80a53492cca",
+      "titulo": "Vista_Canton"
+    },
+    {
+      "id": "3898846aa99986cfcc91",
+      "titulo": "Ult12CIIU1"
+    },
+    {
+      "id": "7a6d3ccb8c11f9b40af3",
+      "titulo": "Ult12CIIU4"
+    },
+    {
+      "id": "895b352d3579799eb68d",
+      "titulo": "Ult12CIIU6"
+    },
+    {
+      "id": "194a00420988efca7689",
+      "titulo": "Ult12Cantón"
+    },
+    {
+      "id": "5d8af1e16d112be1bc0a",
+      "titulo": "MB_AE_CIIU1"
+    },
+    {
+      "id": "dc77779c703c5b13b0ee",
+      "titulo": "MB_AE_CIIU4"
+    },
+    {
+      "id": "515e5ec2d90b7d64d455",
+      "titulo": "MB_AE_CIIU6"
+    }
+  ]
+}

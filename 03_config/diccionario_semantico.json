@@ -1,0 +1,1433 @@
+{
+  "proyecto": "Market Watch - Asistente de Voz Power BI",
+  "cobertura_temporal": {
+    "variables": [
+      "Mes",
+      "Anio"
+    ],
+    "rango": [
+      "Desde 2018 hasta 2026"
+    ]
+  },
+  "metricas_negocio_excel": [
+    "Compra de Activos Fijos",
+    "Venta de Activos Fijos",
+    "Importaciones",
+    "Exportaciones",
+    "Compras",
+    "Ventas"
+  ],
+  "segmentos_contribuyente": [
+    "Personas Naturales",
+    "Sociedades"
+  ],
+  "macro_actividades": [
+    "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "Actividades De Los Hogares Como Empleadores; Actividades No Diferenciadas De Los Hogares Como Productores De Bienes Y Servicios Para Uso Propio.",
+    "Actividades De Organizaciones Y Órganos Extraterritoriales.",
+    "Actividades De Servicios Administrativos Y De Apoyo.",
+    "Actividades Financieras Y De Seguros.",
+    "Actividades Inmobiliarias.",
+    "Actividades Profesionales, Científicas Y Técnicas.",
+    "Administración Pública Y Defensa; Planes De Seguridad Social De Afiliación Obligatoria.",
+    "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "Artes, Entretenimiento Y Recreación.",
+    "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "Construcción.",
+    "Distribución De Agua; Alcantarillado, Gestión De Desechos Y Actividades De Saneamiento.",
+    "Enseñanza.",
+    "Explotación De Minas Y Canteras.",
+    "Industrias Manufactureras.",
+    "Información Y Comunicación.",
+    "Otras Actividades De Servicios.",
+    "Sin Info",
+    "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "Transporte Y Almacenamiento."
+  ],
+  "total_ciiu_unicos": 1778,
+  "esquema_powerbi": {
+    "tablas": [
+      {
+        "tabla": "DimCIIU",
+        "columnas": [
+          {
+            "nombre": "CIIUKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "CIIU_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "CIIU_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel1_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel1_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel4_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel4_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel5_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel5_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel6_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel6_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "FechaInicio",
+            "tipo": "dateTime"
+          },
+          {
+            "nombre": "FechaFin",
+            "tipo": "dateTime"
+          },
+          {
+            "nombre": "EsRegistroActual",
+            "tipo": "boolean"
+          },
+          {
+            "nombre": "CIIU_Completo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel1_Etiqueta",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel4_Etiqueta",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "DimOperacion",
+        "columnas": [
+          {
+            "nombre": "OperacionKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "CodigoOperacion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "NombreOperacion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "EsCategoria",
+            "tipo": "boolean"
+          }
+        ]
+      },
+      {
+        "tabla": "DimOperacionDetalle",
+        "columnas": [
+          {
+            "nombre": "OperacionDetalleKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "OperacionKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "CodigoCalculo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "NombreCalculo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "CodigoColumnaFuente",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "DimTiempo",
+        "columnas": [
+          {
+            "nombre": "TiempoKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Fecha",
+            "tipo": "dateTime"
+          },
+          {
+            "nombre": "Anio",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Trimestre",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Mes",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "NombreMes",
+            "tipo": "string"
+          },
+          {
+            "nombre": "MesAnio",
+            "tipo": "string"
+          },
+          {
+            "nombre": "EsFechaFutura",
+            "tipo": "boolean"
+          },
+          {
+            "nombre": "MesCorto",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "DimTipoContribuyente",
+        "columnas": [
+          {
+            "nombre": "TipoContribuyenteKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "TipoContribuyente",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "Fact_Pronosticos",
+        "columnas": [
+          {
+            "nombre": "PronosticoKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "EmpresaKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "TiempoKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "MontoPronosticado",
+            "tipo": "double"
+          },
+          {
+            "nombre": "FechaCargaPronostico",
+            "tipo": "dateTime"
+          }
+        ]
+      },
+      {
+        "tabla": "Fact_Ventas",
+        "columnas": [
+          {
+            "nombre": "VentasKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "TiempoKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "TipoContribuyenteKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "CIIUKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "UbicacionKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "OperacionDetalleKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Monto",
+            "tipo": "decimal"
+          }
+        ]
+      },
+      {
+        "tabla": "Fact_VentasReales",
+        "columnas": [
+          {
+            "nombre": "VentasRealesKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "EmpresaKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "TiempoKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "MontoVentas",
+            "tipo": "double"
+          }
+        ]
+      },
+      {
+        "tabla": "Fact_Compras",
+        "columnas": [
+          {
+            "nombre": "ComprasKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "TiempoKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "TipoContribuyenteKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "CIIUKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "UbicacionKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "OperacionDetalleKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Monto",
+            "tipo": "decimal"
+          }
+        ]
+      },
+      {
+        "tabla": "DimUbicacion",
+        "columnas": [
+          {
+            "nombre": "UbicacionKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Provincia",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Canton",
+            "tipo": "string"
+          },
+          {
+            "nombre": "ProvinciaCanton",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "Medidas",
+        "columnas": [
+          {
+            "nombre": "NombreMedida",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Categoria",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "Selector_Categorias",
+        "columnas": [
+          {
+            "nombre": "Selector_Categorias",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Selector_Categorias Campos",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "DimEmpresaDetalle",
+        "columnas": [
+          {
+            "nombre": "EmpresaKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "RUC",
+            "tipo": "string"
+          },
+          {
+            "nombre": "NombreEmpresa",
+            "tipo": "string"
+          },
+          {
+            "nombre": "UbicacionKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Provincia",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Canton",
+            "tipo": "string"
+          },
+          {
+            "nombre": "ProvinciaCanton",
+            "tipo": "string"
+          },
+          {
+            "nombre": "CIIUKey",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "CIIU_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "CIIU_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel1_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel1_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel4_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel4_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel5_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel5_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel6_Codigo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Nivel6_Descripcion",
+            "tipo": "string"
+          },
+          {
+            "nombre": "RUC_NombreEmpresa",
+            "tipo": "string"
+          },
+          {
+            "nombre": "CIIU_Codigo_Descripcion",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "SelectorVista",
+        "columnas": [
+          {
+            "nombre": "Vista",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "Parámetro Dimension",
+        "columnas": [
+          {
+            "nombre": "Parámetro Dimension",
+            "tipo": "string"
+          }
+        ]
+      },
+      {
+        "tabla": "ColsTabla",
+        "columnas": [
+          {
+            "nombre": "Etiqueta",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Orden",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Tipo",
+            "tipo": "string"
+          },
+          {
+            "nombre": "AnioCol",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Sub",
+            "tipo": "string"
+          },
+          {
+            "nombre": "SubOrden",
+            "tipo": "int64"
+          }
+        ]
+      },
+      {
+        "tabla": "RankAnio",
+        "columnas": [
+          {
+            "nombre": "Etiqueta",
+            "tipo": "string"
+          },
+          {
+            "nombre": "Orden",
+            "tipo": "int64"
+          },
+          {
+            "nombre": "Rank",
+            "tipo": "int64"
+          }
+        ]
+      }
+    ],
+    "relaciones": [
+      {
+        "desde": "DimOperacionDetalle[OperacionKey]",
+        "hacia": "DimOperacion[OperacionKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Pronosticos[TiempoKey]",
+        "hacia": "DimTiempo[TiempoKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Ventas[CIIUKey]",
+        "hacia": "DimCIIU[CIIUKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Ventas[OperacionDetalleKey]",
+        "hacia": "DimOperacionDetalle[OperacionDetalleKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Ventas[TiempoKey]",
+        "hacia": "DimTiempo[TiempoKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Ventas[TipoContribuyenteKey]",
+        "hacia": "DimTipoContribuyente[TipoContribuyenteKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Ventas[UbicacionKey]",
+        "hacia": "DimUbicacion[UbicacionKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_VentasReales[TiempoKey]",
+        "hacia": "DimTiempo[TiempoKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Compras[CIIUKey]",
+        "hacia": "DimCIIU[CIIUKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Compras[OperacionDetalleKey]",
+        "hacia": "DimOperacionDetalle[OperacionDetalleKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Compras[TiempoKey]",
+        "hacia": "DimTiempo[TiempoKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Compras[TipoContribuyenteKey]",
+        "hacia": "DimTipoContribuyente[TipoContribuyenteKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Compras[UbicacionKey]",
+        "hacia": "DimUbicacion[UbicacionKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_VentasReales[EmpresaKey]",
+        "hacia": "DimEmpresaDetalle[EmpresaKey]",
+        "activa": true
+      },
+      {
+        "desde": "Fact_Pronosticos[EmpresaKey]",
+        "hacia": "DimEmpresaDetalle[EmpresaKey]",
+        "activa": true
+      }
+    ],
+    "medidas": [
+      {
+        "tabla": "Medidas",
+        "medida": "Monto Dinámico",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR CategoriaSeleccionada = SELECTEDVALUE(DimOperacion[OperacionKey])\nVAR EsVentas = CategoriaSeleccionada IN {1, 2, 3, 7}\nVAR EsCompras = CategoriaSeleccionada IN {4, 5, 6}\n\nRETURN\nSWITCH(TRUE(),\n    EsVentas, CALCULATE(SUM(Fact_Ventas[Monto])),\n    EsCompras, CALCULATE(SUM(Fact_Compras[Monto])),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ult12 Ventas",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR FechaActual = MAX(DimTiempo[Fecha])\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Fecha]), ALL(DimTiempo))\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nRETURN\nIF(\n    FechaInicio >= FechaMinima,\n    SWITCH(TRUE(),\n        CategoriaKey = 1,  -- Solo Total Ventas\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionKey] = 1\n        ),\n        \n        CategoriaKey = 7,  -- Total Ventas + Exp: mostrar solo la parte de VENTAS\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionDetalleKey] IN {19, 20, 21, 24, 25}  -- Solo las ventas dentro de la categoría 7\n        ),\n        \n        BLANK()\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ult12 Exportaciones",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR FechaActual = MAX(DimTiempo[Fecha])\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Fecha]), ALL(DimTiempo))\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nRETURN\nIF(\n    FechaInicio >= FechaMinima,\n    SWITCH(TRUE(),\n        CategoriaKey = 2,  -- Solo Total Exportaciones\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionKey] = 2\n        ),\n        \n        CategoriaKey = 7,  -- Total Ventas + Exp: mostrar solo la parte de EXPORTACIONES\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionDetalleKey] IN {22, 23}  -- Solo exportaciones dentro de la categoría 7\n        ),\n        \n        BLANK()\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ult12 Ms",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR FechaActual = MAX(DimTiempo[Fecha])\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Fecha]), ALL(DimTiempo))\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nRETURN\nIF(\n    FechaInicio >= FechaMinima,\n    SWITCH(TRUE(),\n        CategoriaKey IN {1,2,3,7},  -- VENTAS INDIVIDUALES\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            SWITCH(CategoriaKey,\n                1, DimOperacionDetalle[OperacionKey] = 1,  -- Total Ventas\n                2, DimOperacionDetalle[OperacionKey] = 2,  -- Total Exportaciones\n                3, DimOperacionDetalle[OperacionKey] = 3,   -- Ventas Activos Fijos\n\t\t        7, DimOperacionDetalle[OperacionKey] = 7   -- TOTAL VENTAS + EXP\n            )\n        ),\n                \n        CategoriaKey IN {4,5,6},  -- COMPRAS\n        CALCULATE(\n            SUM(Fact_Compras[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            SWITCH(CategoriaKey,\n                4, DimOperacionDetalle[OperacionKey] = 4,  -- Total Compras\n                5, DimOperacionDetalle[OperacionKey] = 5,  -- Total Importaciones\n                6, DimOperacionDetalle[OperacionKey] = 6   -- Compras Activos Fijos\n            )\n        ),\n        \n        BLANK()\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Variacion Anual %",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR ValorActual = [Ult12 Ms]\nVAR MesActual = SELECTEDVALUE(DimTiempo[Mes])\nVAR AnioActual = SELECTEDVALUE(DimTiempo[Anio])\nVAR AnioAnterior = AnioActual - 1\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Fecha]), ALL(DimTiempo))\n\n-- Solo calcular variación si tenemos datos del año anterior\nVAR TieneDatosAnioAnterior = \n    CALCULATE(\n        COUNTROWS(DimTiempo),\n        DimTiempo[Anio] = AnioAnterior,\n        DimTiempo[Mes] = MesActual,\n        REMOVEFILTERS(DimTiempo)\n    ) > 0\n\nRETURN\nIF(\n    TieneDatosAnioAnterior && NOT ISBLANK(ValorActual),\n    VAR ValorAnioAnterior =\n        CALCULATE(\n            [Ult12 Ms],\n            DimTiempo[Mes] = MesActual,\n            DimTiempo[Anio] = AnioAnterior,\n            REMOVEFILTERS(DimTiempo)\n        )\n    RETURN\n    IF(\n        NOT ISBLANK(ValorAnioAnterior) && ValorAnioAnterior <> 0,\n        DIVIDE(ValorActual - ValorAnioAnterior, ValorAnioAnterior),\n        BLANK()\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ult12 Total",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR FechaActual = MAX(DimTiempo[Fecha])\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Fecha]), ALL(DimTiempo))\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nRETURN\nIF(\n    FechaInicio >= FechaMinima,\n    SWITCH(TRUE(),\n        CategoriaKey IN {1,2,3},  -- VENTAS INDIVIDUALES (sin categoría 7)\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            SWITCH(CategoriaKey,\n                1, DimOperacionDetalle[OperacionKey] = 1,\n                2, DimOperacionDetalle[OperacionKey] = 2,\n                3, DimOperacionDetalle[OperacionKey] = 3\n            )\n        ),\n        \n        CategoriaKey IN {4,5,6},  -- COMPRAS (sin categoría 7)\n        CALCULATE(\n            SUM(Fact_Compras[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            SWITCH(CategoriaKey,\n                4, DimOperacionDetalle[OperacionKey] = 4,\n                5, DimOperacionDetalle[OperacionKey] = 5,\n                6, DimOperacionDetalle[OperacionKey] = 6\n            )\n        ),\n        \n        BLANK()  -- Para categoría 7, devuelve BLANK\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ult12 Ventas Detalle",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR FechaActual = MAX(DimTiempo[Fecha])\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Fecha]), ALL(DimTiempo))\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nRETURN\nIF(\n    FechaInicio >= FechaMinima && CategoriaKey = 7,  -- Solo cuando es Total Ventas + Exp\n    CALCULATE(\n        SUM(Fact_Ventas[Monto]),\n        REMOVEFILTERS(DimTiempo),\n        DimTiempo[Fecha] >= FechaInicio,\n        DimTiempo[Fecha] <= FechaActual,\n        DimOperacionDetalle[OperacionDetalleKey] IN {19, 20, 21, 24, 25}  -- Solo Ventas\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ult12 Export Detalle",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR FechaActual = MAX(DimTiempo[Fecha])\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Fecha]), ALL(DimTiempo))\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nRETURN\nIF(\n    FechaInicio >= FechaMinima && CategoriaKey = 7,  -- Solo cuando es Total Ventas + Exp\n    CALCULATE(\n        SUM(Fact_Ventas[Monto]),\n        REMOVEFILTERS(DimTiempo),\n        DimTiempo[Fecha] >= FechaInicio,\n        DimTiempo[Fecha] <= FechaActual,\n        DimOperacionDetalle[OperacionDetalleKey] IN {22, 23}  -- Solo Exportaciones\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Variacion% Matriz",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR MesSeleccionado = SELECTEDVALUE(DimTiempo[Mes])\nVAR AnioSeleccionado = SELECTEDVALUE(DimTiempo[Anio])\nVAR EsTotal = ISFILTERED(DimTiempo[Mes]) = FALSE\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Anio]), ALL(DimTiempo))\n\nRETURN\nIF(\n    EsTotal,\n    -- CÁLCULO PARA FILA TOTAL (respeta filtros de meses seleccionados)\n    VAR TotalAnoActual = \n        CALCULATE(\n            [Monto Dinámico],\n            DimTiempo[Anio] = AnioSeleccionado\n            -- NO usamos ALLEXCEPT para respetar el filtro de meses\n        )\n    VAR TotalAnoAnterior = \n        CALCULATE(\n            [Monto Dinámico],\n            DimTiempo[Anio] = AnioSeleccionado - 1\n            -- Tampoco aquí, para que tome los mismos meses del año anterior\n        )\n    VAR TieneDatosAnoAnterior = NOT ISBLANK(TotalAnoAnterior) && TotalAnoAnterior <> 0\n    RETURN\n    IF(\n        AnioSeleccionado = FechaMinima,\n        0,\n        IF(\n            TieneDatosAnoAnterior,\n            DIVIDE(TotalAnoActual - TotalAnoAnterior, TotalAnoAnterior),\n            BLANK()\n        )\n    ),\n    \n    -- CÁLCULO PARA FILAS INDIVIDUALES (sin cambios)\n    VAR ValorActual = [Monto Dinámico]\n    VAR ValorAnoAnterior = \n        CALCULATE(\n            [Monto Dinámico],\n            DimTiempo[Mes] = MesSeleccionado,\n            DimTiempo[Anio] = AnioSeleccionado - 1,\n            ALLEXCEPT(DimTiempo, DimTiempo[Mes])\n        )\n    VAR TieneDatosAnoAnterior = NOT ISBLANK(ValorAnoAnterior) && ValorAnoAnterior <> 0\n    RETURN\n    IF(\n        AnioSeleccionado = FechaMinima,\n        0,\n        IF(\n            TieneDatosAnoAnterior,\n            DIVIDE(ValorActual - ValorAnoAnterior, ValorAnoAnterior),\n            BLANK()\n        )\n    )\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "ColorT Matriz",
+        "formato": "",
+        "dax": "IF([Variacion% Matriz] < 0, \"Red\", \"Green\")"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Total Ventas",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "CALCULATE(\n    [Monto Dinámico],\n    DimOperacion[OperacionKey] = 1\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Total Exportaciones",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "CALCULATE(\n    [Monto Dinámico],\n    DimOperacion[OperacionKey] = 2\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ventas Activos Fijos",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "CALCULATE(\n    [Monto Dinámico],\n    DimOperacion[OperacionKey] = 3\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Total Compras",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "CALCULATE(\n    [Monto Dinámico],\n    DimOperacion[OperacionKey] = 4\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Total Importaciones",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "CALCULATE(\n    [Monto Dinámico],\n    DimOperacion[OperacionKey] = 5\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Compras Activos Fijos",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "CALCULATE(\n    [Monto Dinámico],\n    DimOperacion[OperacionKey] = 6\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Variacion Ultimo Año %",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR UltimoAnio = MAX(DimTiempo[Anio])\nVAR AnioEnContexto = SELECTEDVALUE(DimTiempo[Anio])\n\nRETURN\nIF(\n    AnioEnContexto = UltimoAnio,\n    VAR ValorActual = [Monto Dinámico]\n    VAR ValorAnoAnterior = \n        CALCULATE(\n            [Monto Dinámico],\n            DimTiempo[Anio] = UltimoAnio - 1\n        )\n    RETURN\n    IF(\n        NOT ISBLANK(ValorActual) && NOT ISBLANK(ValorAnoAnterior) && ValorAnoAnterior <> 0,\n        DIVIDE(ValorActual - ValorAnoAnterior, ValorAnoAnterior),\n        BLANK()\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Total Ventas Reales",
+        "formato": "",
+        "dax": "VAR MontoVentas =\n    CALCULATE(\n        SUM('Fact_VentasReales'[MontoVentas]),\n        'Fact_VentasReales'[TiempoKey] IN VALUES('DimTiempo'[TiempoKey])\n    )\nRETURN\nIF(\n    ISBLANK(MontoVentas),\n    0,\n    MontoVentas\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Total Pronosticos",
+        "formato": "",
+        "dax": "VAR MontoPronostico =\n    CALCULATE(\n        SUM('Fact_Pronosticos'[MontoPronosticado]),\n        'Fact_Pronosticos'[TiempoKey] IN VALUES('DimTiempo'[TiempoKey])\n    )\nRETURN\nIF(\n    ISBLANK(MontoPronostico),\n    0,\n    MontoPronostico\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ventas Reales vs Pronosticos",
+        "formato": "",
+        "dax": "VAR TieneVentasReales =\n    CALCULATE(\n        COUNTROWS('Fact_VentasReales'),\n        'Fact_VentasReales'[TiempoKey] IN VALUES('DimTiempo'[TiempoKey])\n    )\nRETURN\nIF(\n    TieneVentasReales > 0,\n    [Total Ventas Reales],\n    [Total Pronosticos]\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "EsAnio2025",
+        "formato": "0",
+        "dax": "IF( SELECTEDVALUE( DimTiempo[Anio] ) = 2025, 1, 0 )"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Total Ventas Exportaciones",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "CALCULATE(\n    SUM(Fact_Ventas[Monto]),\n    DimOperacion[OperacionKey] IN {1, 2}  -- Total Ventas (1) + Total Exportaciones (2)\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Total Compras Importaciones",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "CALCULATE(\n    SUM(Fact_Compras[Monto]),\n    DimOperacion[OperacionKey] IN {4, 5}  -- Total Compras (4) + Total Importaciones (5)\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "% Margen Operativo",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR VentasExp = [Total Ventas Exportaciones]\nVAR ComprasImp = [Total Compras Importaciones]\nVAR Diferencia = VentasExp - ComprasImp\n\nRETURN\nIF(\n    NOT ISBLANK(VentasExp) && VentasExp <> 0,\n    DIVIDE(Diferencia, VentasExp),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Variacion Anual % VentasExp",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR AnioActual = SELECTEDVALUE(DimTiempo[Anio])\nVAR AnioMinimo = CALCULATE(MIN(DimTiempo[Anio]), ALL(DimTiempo))\nVAR ValorActual = [Total Ventas Exportaciones]\nVAR ValorAnoAnterior = \n    CALCULATE(\n        [Total Ventas Exportaciones],\n        DimTiempo[Anio] = AnioActual - 1\n    )\n\nRETURN\nIF(\n    AnioActual = AnioMinimo,\n    0,\n    IF(\n        NOT ISBLANK(ValorActual) && NOT ISBLANK(ValorAnoAnterior) && ValorAnoAnterior <> 0,\n        DIVIDE(ValorActual - ValorAnoAnterior, ValorAnoAnterior),\n        BLANK()\n    )\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Color VentasExp",
+        "formato": "",
+        "dax": "IF([Variacion Anual % VentasExp] < 0, \"Red\", \"Green\")"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Color ComprasImp",
+        "formato": "",
+        "dax": "IF([Variacion Anual % ComprasImp] < 0, \"Red\", \"Green\")"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Variacion Anual % ComprasImp",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR AnioActual = SELECTEDVALUE(DimTiempo[Anio])\nVAR AnioMinimo = CALCULATE(MIN(DimTiempo[Anio]), ALL(DimTiempo))\nVAR ValorActual = [Total Compras Importaciones]\nVAR ValorAnoAnterior = \n    CALCULATE(\n        [Total Compras Importaciones],\n        DimTiempo[Anio] = AnioActual - 1\n    )\n\nRETURN\nIF(\n    AnioActual = AnioMinimo,\n    0,\n    IF(\n        NOT ISBLANK(ValorActual) && NOT ISBLANK(ValorAnoAnterior) && ValorAnoAnterior <> 0,\n        DIVIDE(ValorActual - ValorAnoAnterior, ValorAnoAnterior),\n        BLANK()\n    )\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "YTD Total",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR MesActual = MAX(DimTiempo[Mes])\nVAR AnioActual = MAX(DimTiempo[Anio])\n\nRETURN\nIF(\n    NOT ISBLANK(MesActual) && NOT ISBLANK(AnioActual),\n    SUMX(\n        FILTER(\n            ADDCOLUMNS(\n                GENERATESERIES(1, MesActual, 1),\n                \"MesIterado\", [Value]\n            ),\n            TRUE\n        ),\n        VAR MesX = [MesIterado]\n        RETURN\n        CALCULATE(\n            [Monto Dinámico],\n            DimTiempo[Mes] = MesX,\n            DimTiempo[Anio] = AnioActual,\n            ALL(DimTiempo)\n        )\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "LYTD Total",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR MesActual = MAX(DimTiempo[Mes])\nVAR AnioActual = MAX(DimTiempo[Anio])\nVAR AnioAnterior = AnioActual - 1\n\nRETURN\nIF(\n    NOT ISBLANK(MesActual) && NOT ISBLANK(AnioActual),\n    SUMX(\n        FILTER(\n            ADDCOLUMNS(\n                GENERATESERIES(1, MesActual, 1),\n                \"MesIterado\", [Value]\n            ),\n            TRUE\n        ),\n        VAR MesX = [MesIterado]\n        RETURN\n        CALCULATE(\n            [Monto Dinámico],\n            DimTiempo[Mes] = MesX,\n            DimTiempo[Anio] = AnioAnterior,\n            ALL(DimTiempo)\n        )\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Dif % YTD vs LYTD",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR UltimoAnioVisible = \n    CALCULATE(\n        MAX(DimTiempo[Anio]),\n        ALLSELECTED(DimTiempo)\n    )\n\nVAR MesEnContexto = SELECTEDVALUE(DimTiempo[Mes])\n\nVAR TieneDatosUltimoAnio = \n    NOT ISBLANK(\n        CALCULATE(\n            [Monto Dinámico],\n            DimTiempo[Anio] = UltimoAnioVisible,\n            DimTiempo[Mes] = MesEnContexto,\n            ALLSELECTED(DimTiempo[Anio])\n        )\n    )\n\nVAR YTDUltimoAnio = \n    CALCULATE(\n        [YTD Total],\n        DimTiempo[Anio] = UltimoAnioVisible,\n        DimTiempo[Mes] = MesEnContexto,\n        ALLSELECTED(DimTiempo)\n    )\n\nVAR LYTDAnioAnterior = \n    VAR AnioAnterior = UltimoAnioVisible - 1\n    RETURN\n    CALCULATE(\n        [LYTD Total],\n        DimTiempo[Anio] = UltimoAnioVisible,\n        DimTiempo[Mes] = MesEnContexto,\n        ALLSELECTED(DimTiempo)\n    )\n\nRETURN\nIF(\n    TieneDatosUltimoAnio && NOT ISBLANK(YTDUltimoAnio) && NOT ISBLANK(LYTDAnioAnterior) && LYTDAnioAnterior <> 0,\n    DIVIDE(YTDUltimoAnio, LYTDAnioAnterior) - 1,\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ult12 Total Top20 v2",
+        "formato": "\\$#,0;\\$-#,0;\\$#,0",
+        "dax": "VAR MesSeleccionado = SELECTEDVALUE(DimTiempo[Mes])\nVAR AnioSeleccionado = SELECTEDVALUE(DimTiempo[Anio])\n\n-- Validar que hay UN mes y UN año seleccionado\nVAR HaySeleccionUnica = \n    NOT ISBLANK(MesSeleccionado) && \n    NOT ISBLANK(AnioSeleccionado)\n\n-- Construir fecha actual basada en la selección\nVAR FechaActual = \n    IF(\n        HaySeleccionUnica,\n        DATE(AnioSeleccionado, MesSeleccionado, 1),\n        BLANK()\n    )\n\n-- Fecha inicio (12 meses atrás)\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\n\n-- Fecha mínima disponible en datos\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Fecha]), ALL(DimTiempo))\n\n-- Categoría seleccionada\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nRETURN\nIF(\n    HaySeleccionUnica && FechaInicio >= FechaMinima,\n    \n    SWITCH(TRUE(),\n        -- VENTAS (1, 2, 3)\n        CategoriaKey IN {1, 2, 3},\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionKey] = CategoriaKey\n        ),\n        \n        -- COMPRAS (4, 5, 6)\n        CategoriaKey IN {4, 5, 6},\n        CALCULATE(\n            SUM(Fact_Compras[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionKey] = CategoriaKey\n        ),\n        \n        -- VENTAS + EXPORTACIONES (7)\n        CategoriaKey = 7,\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionDetalleKey] IN {19, 20, 21, 22, 23, 24, 25}\n        ),\n        \n        BLANK()\n    ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "MedidaPruebaVariacion YoY % TOP20",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "IF(\n    NOT ISBLANK([Ult12 Ms]),\n    [Variacion%Ult12]\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Color TOP20",
+        "formato": "",
+        "dax": "IF([MedidaPruebaVariacion YoY % TOP20] < 0, \"Red\", \"Green\")"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Variacion%Ult12",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR FechaActual = MAX(DimTiempo[Fecha])\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\n\nVAR FechaActual_Ant = EOMONTH(FechaActual, -12)\nVAR FechaInicio_Ant = EOMONTH(FechaActual_Ant, -12) + 1\n\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nVAR ValorActual = [Ult12 Ms]\n\nVAR ValorAnterior =\n    SWITCH(\n        TRUE(),\n\n        CategoriaKey IN {1,2,3,7},\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio_Ant,\n            DimTiempo[Fecha] <= FechaActual_Ant,\n            SWITCH(CategoriaKey,\n                1, DimOperacionDetalle[OperacionKey] = 1,\n                2, DimOperacionDetalle[OperacionKey] = 2,\n                3, DimOperacionDetalle[OperacionKey] = 3,\n                7, DimOperacionDetalle[OperacionKey] = 7\n            )\n        ),\n\n        CategoriaKey IN {4,5,6},\n        CALCULATE(\n            SUM(Fact_Compras[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio_Ant,\n            DimTiempo[Fecha] <= FechaActual_Ant,\n            SWITCH(CategoriaKey,\n                4, DimOperacionDetalle[OperacionKey] = 4,\n                5, DimOperacionDetalle[OperacionKey] = 5,\n                6, DimOperacionDetalle[OperacionKey] = 6\n            )\n        )\n    )\n\nRETURN\nDIVIDE(ValorActual - ValorAnterior, ValorAnterior)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Color MedidaTOP20",
+        "formato": "",
+        "dax": "IF([MedidaPruebaVariacion YoY % TOP20] < 0, \"Red\", \"Green\")"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "MedidaPruebaTOP20",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR Opcion = SELECTEDVALUE('Parámetro Dimension'[Parámetro Dimension Orden])\n\nVAR Ranking =\n    SWITCH(\n        TRUE(),\n\n        Opcion = 0,\n            RANKX(\n                ALLSELECTED('DimCIIU'[Nivel1_Descripcion]),\n                [Ult12 Total],\n                ,\n                DESC,\n                DENSE\n            ),\n\n        Opcion = 1,\n            RANKX(\n                ALLSELECTED('DimCIIU'[Nivel4_Descripcion]),\n                [Ult12 Total],\n                ,\n                DESC,\n                DENSE\n            ),\n\n        Opcion = 2,\n            RANKX(\n                ALLSELECTED('DimCIIU'[Nivel6_Descripcion]),\n                [Ult12 Total],\n                ,\n                DESC,\n                DENSE\n            ),\n\n        Opcion = 3,\n            RANKX(\n                ALLSELECTED('DimUbicacion'[Canton]),\n                [Ult12 Total],\n                ,\n                DESC,\n                DENSE\n            )\n    )\n\nRETURN\nIF(\n    Ranking <= 20,\n    [Ult12 Total],\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Color Columna",
+        "formato": "",
+        "dax": "IF(\n    CALCULATE(\n        COUNTROWS('Fact_VentasReales'),\n        'Fact_VentasReales'[TiempoKey] IN VALUES('DimTiempo'[TiempoKey])\n    ) > 0,\n    \"#FFFFFF\",   -- Blanco = Ventas Reales\n    \"#cdfaff\"    -- Celeste suave = Pronóstico\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Tamaño Burbuja Scatter",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR FechaActual = MAX(DimTiempo[Fecha])\nVAR FechaInicio = EOMONTH(FechaActual, -12) + 1\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\n\nRETURN\nSWITCH(\n    TRUE(),\n    CategoriaKey IN {1,2,3,7},\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            SWITCH(CategoriaKey,\n                1, DimOperacionDetalle[OperacionKey] = 1,\n                2, DimOperacionDetalle[OperacionKey] = 2,\n                3, DimOperacionDetalle[OperacionKey] = 3,\n                7, DimOperacionDetalle[OperacionKey] = 7\n            )\n        ),\n    CategoriaKey IN {4,5,6},\n        CALCULATE(\n            SUM(Fact_Compras[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            SWITCH(CategoriaKey,\n                4, DimOperacionDetalle[OperacionKey] = 4,\n                5, DimOperacionDetalle[OperacionKey] = 5,\n                6, DimOperacionDetalle[OperacionKey] = 6\n            )\n        ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Margen Bruto Scatter",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR FechaActual = CALCULATE(\n        MAX(DimTiempo[Fecha]),\n        ALLSELECTED(DimTiempo)\n    )\n    VAR FechaInicio = EOMONTH(FechaActual, -12) + 1\n\n    VAR Ventas =\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            REMOVEFILTERS(DimOperacion),\n            REMOVEFILTERS(DimOperacionDetalle),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionKey] = 7\n        )\n\n    VAR Compras =\n        CALCULATE(\n            SUM(Fact_Compras[Monto]),\n            REMOVEFILTERS(DimTiempo),\n            REMOVEFILTERS(DimOperacion),\n            REMOVEFILTERS(DimOperacionDetalle),\n            DimTiempo[Fecha] >= FechaInicio,\n            DimTiempo[Fecha] <= FechaActual,\n            DimOperacionDetalle[OperacionKey] IN {4, 5}\n        )\n\n    RETURN\n    IF(\n        NOT ISBLANK(Ventas) && Ventas <> 0,\n        DIVIDE(Ventas - Compras, Ventas),\n        BLANK()\n    )"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "CIIU Etiqueta Corta",
+        "formato": "",
+        "dax": "VAR Texto = SELECTEDVALUE(DimCIIU[Nivel1_Descripcion], \"Múltiple\")\nVAR P1 = IFERROR(FIND(\" \", Texto, 1, LEN(Texto)+1), LEN(Texto)+1)\nVAR P2 = IFERROR(FIND(\" \", Texto, P1+1, LEN(Texto)+1), LEN(Texto)+1)\nVAR P3 = IFERROR(FIND(\" \", Texto, P2+1, LEN(Texto)+1), LEN(Texto)+1)\nVAR P4 = IFERROR(FIND(\" \", Texto, P3+1, LEN(Texto)+1), LEN(Texto)+1)\nVAR Corte = P4 - 1\nRETURN\nIF(\n    LEN(Texto) <= Corte,\n    Texto,\n    LEFT(Texto, Corte) & \"...\"\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Eje X Min",
+        "formato": "",
+        "dax": "VAR MinValor = MINX(ALLSELECTED(DimCIIU[Nivel1_Etiqueta]), [Margen Bruto Scatter])\nVAR MaxValor = MAXX(ALLSELECTED(DimCIIU[Nivel1_Etiqueta]), [Margen Bruto Scatter])\nVAR Rango = MaxValor - MinValor\nRETURN MinValor - (Rango * 0.15)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Eje X Max",
+        "formato": "",
+        "dax": "VAR MinValor = MINX(ALLSELECTED(DimCIIU[Nivel1_Etiqueta]), [Margen Bruto Scatter])\nVAR MaxValor = MAXX(ALLSELECTED(DimCIIU[Nivel1_Etiqueta]), [Margen Bruto Scatter])\nVAR Rango = MaxValor - MinValor\nRETURN MaxValor + (Rango * 0.15)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Eje Y Min",
+        "formato": "",
+        "dax": "VAR MinValor = MINX(ALLSELECTED(DimCIIU[Nivel1_Etiqueta]), [Variacion%Ult12])\nVAR MaxValor = MAXX(ALLSELECTED(DimCIIU[Nivel1_Etiqueta]), [Variacion%Ult12])\nVAR Rango = MaxValor - MinValor\nRETURN MinValor - (Rango * 0.15)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Eje Y Max",
+        "formato": "",
+        "dax": "VAR MinValor = MINX(ALLSELECTED(DimCIIU[Nivel1_Etiqueta]), [Variacion%Ult12])\nVAR MaxValor = MAXX(ALLSELECTED(DimCIIU[Nivel1_Etiqueta]), [Variacion%Ult12])\nVAR Rango = MaxValor - MinValor\nRETURN MaxValor + (Rango * 0.15)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Eje X Min N4",
+        "formato": "",
+        "dax": "VAR MinValor = MINX(ALLSELECTED(DimCIIU[Nivel4_Etiqueta]), [Margen Bruto Scatter])\nVAR MaxValor = MAXX(ALLSELECTED(DimCIIU[Nivel4_Etiqueta]), [Margen Bruto Scatter])\nVAR Rango = MaxValor - MinValor\nRETURN MinValor - (Rango * 0.15)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Eje X Max N4",
+        "formato": "",
+        "dax": "VAR MinValor = MINX(ALLSELECTED(DimCIIU[Nivel4_Etiqueta]), [Margen Bruto Scatter])\nVAR MaxValor = MAXX(ALLSELECTED(DimCIIU[Nivel4_Etiqueta]), [Margen Bruto Scatter])\nVAR Rango = MaxValor - MinValor\nRETURN MaxValor + (Rango * 0.15)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Eje Y Min N4",
+        "formato": "",
+        "dax": "VAR MinValor = MINX(ALLSELECTED(DimCIIU[Nivel4_Etiqueta]), [Variacion%Ult12])\nVAR MaxValor = MAXX(ALLSELECTED(DimCIIU[Nivel4_Etiqueta]), [Variacion%Ult12])\nVAR Rango = MaxValor - MinValor\nRETURN MinValor - (Rango * 0.15)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Eje Y Max N4",
+        "formato": "",
+        "dax": "VAR MinValor = MINX(ALLSELECTED(DimCIIU[Nivel4_Etiqueta]), [Variacion%Ult12])\nVAR MaxValor = MAXX(ALLSELECTED(DimCIIU[Nivel4_Etiqueta]), [Variacion%Ult12])\nVAR Rango = MaxValor - MinValor\nRETURN MaxValor + (Rango * 0.15)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Monto YTD",
+        "formato": "\\$#,0.###############;\\$-#,0.###############;\\$#,0.###############",
+        "dax": "VAR CategoriaSeleccionada = SELECTEDVALUE(DimOperacion[OperacionKey])\nVAR AnioSeleccionado = SELECTEDVALUE(DimTiempo[Anio])\nVAR MesActual = SELECTEDVALUE(DimTiempo[Mes])\n\nVAR EsVentas = CategoriaSeleccionada IN {1, 2, 3, 7}\nVAR EsCompras = CategoriaSeleccionada IN {4, 5, 6}\n\nRETURN\nSWITCH(TRUE(),\n    EsVentas,\n        CALCULATE(\n            SUM(Fact_Ventas[Monto]),\n            FILTER(\n                ALL(DimTiempo),\n                DimTiempo[Anio] = AnioSeleccionado &&\n                DimTiempo[Mes] <= MesActual\n            )\n        ),\n    EsCompras,\n        CALCULATE(\n            SUM(Fact_Compras[Monto]),\n            FILTER(\n                ALL(DimTiempo),\n                DimTiempo[Anio] = AnioSeleccionado &&\n                DimTiempo[Mes] <= MesActual\n            )\n        ),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Variacion% YTD",
+        "formato": "0.00\\ %;-0.00\\ %;0.00\\ %",
+        "dax": "VAR MesSeleccionado = SELECTEDVALUE(DimTiempo[Mes])\nVAR AnioSeleccionado = SELECTEDVALUE(DimTiempo[Anio])\nVAR FechaMinima = CALCULATE(MIN(DimTiempo[Anio]), ALL(DimTiempo))\nVAR CategoriaSeleccionada = SELECTEDVALUE(DimOperacion[OperacionKey])\nVAR EsVentas = CategoriaSeleccionada IN {1, 2, 3, 7}\nVAR EsCompras = CategoriaSeleccionada IN {4, 5, 6}\n\nVAR ValorActual = [Monto YTD]\n\nVAR ValorAnterior =\n    SWITCH(TRUE(),\n        EsVentas,\n            CALCULATE(\n                SUM(Fact_Ventas[Monto]),\n                FILTER(\n                    ALL(DimTiempo),\n                    DimTiempo[Anio] = AnioSeleccionado - 1 &&\n                    DimTiempo[Mes] <= MesSeleccionado\n                )\n            ),\n        EsCompras,\n            CALCULATE(\n                SUM(Fact_Compras[Monto]),\n                FILTER(\n                    ALL(DimTiempo),\n                    DimTiempo[Anio] = AnioSeleccionado - 1 &&\n                    DimTiempo[Mes] <= MesSeleccionado\n                )\n            ),\n        BLANK()\n    )\n\nRETURN\nIF(\n    AnioSeleccionado = FechaMinima,\n    0,\n    IF(\n        NOT ISBLANK(ValorAnterior) && ValorAnterior <> 0,\n        DIVIDE(ValorActual - ValorAnterior, ValorAnterior),\n        BLANK()\n    )\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "ColorT YTD",
+        "formato": "",
+        "dax": "IF([Variacion% YTD] >= 0, \"Green\", \"Red\")"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Categoria Seleccionada",
+        "formato": "",
+        "dax": "SELECTEDVALUE(DimOperacion[NombreOperacion], \"Seleccione una categoría\")"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Fecha Referencia",
+        "formato": "dd/mm/yyyy",
+        "dax": "-- Último mes CON DATOS dentro de la selección de Año y Mes (ignora Provincia, Tipo, etc.)\n-- Se mueve solo cuando se cargan nuevos meses en las tablas de hechos.\nVAR CategoriaKey = SELECTEDVALUE(DimOperacion[OperacionKey])\nVAR EsVentas = CategoriaKey IN {1, 2, 3, 7}\nVAR EsCompras = CategoriaKey IN {4, 5, 6}\nVAR AniosSel = ALLSELECTED(DimTiempo[Anio])\nVAR MesesSel = ALLSELECTED(DimTiempo[Mes])\nVAR ClavesVentas = CALCULATETABLE(VALUES(Fact_Ventas[TiempoKey]), REMOVEFILTERS())\nVAR ClavesCompras = CALCULATETABLE(VALUES(Fact_Compras[TiempoKey]), REMOVEFILTERS())\nVAR FechaVentas =\n    CALCULATE(\n        MAX(DimTiempo[Fecha]),\n        REMOVEFILTERS(DimTiempo),\n        AniosSel,\n        MesesSel,\n        TREATAS(ClavesVentas, DimTiempo[TiempoKey])\n    )\nVAR FechaCompras =\n    CALCULATE(\n        MAX(DimTiempo[Fecha]),\n        REMOVEFILTERS(DimTiempo),\n        AniosSel,\n        MesesSel,\n        TREATAS(ClavesCompras, DimTiempo[TiempoKey])\n    )\nRETURN\nSWITCH(TRUE(),\n    EsVentas, FechaVentas,\n    EsCompras, FechaCompras,\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Anio Referencia",
+        "formato": "0",
+        "dax": "IF(ISBLANK([Fecha Referencia]), BLANK(), YEAR([Fecha Referencia]))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Mes Referencia",
+        "formato": "0",
+        "dax": "IF(ISBLANK([Fecha Referencia]), BLANK(), MONTH([Fecha Referencia]))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Nombre Mes Referencia",
+        "formato": "",
+        "dax": "SWITCH([Mes Referencia],\n    1, \"enero\", 2, \"febrero\", 3, \"marzo\", 4, \"abril\",\n    5, \"mayo\", 6, \"junio\", 7, \"julio\", 8, \"agosto\",\n    9, \"septiembre\", 10, \"octubre\", 11, \"noviembre\", 12, \"diciembre\",\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Titulo Pagina",
+        "formato": "",
+        "dax": "[Categoria Seleccionada] & \" · Ecuador\""
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Subtitulo Pagina",
+        "formato": "",
+        "dax": "VAR Anio = [Anio Referencia]\nVAR Mes = [Mes Referencia]\nRETURN\nIF(\n    ISBLANK(Anio),\n    \"Sin datos para la selección\",\n    IF(\n        Mes = 1,\n        \"Enero \" & Anio & \" vs enero \" & (Anio - 1),\n        \"Enero–\" & [Nombre Mes Referencia] & \" \" & Anio & \" vs mismo período \" & (Anio - 1)\n    )\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Titulo Mensual",
+        "formato": "",
+        "dax": "[Categoria Seleccionada] & \" mensuales USD\""
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Titulo Anualizado",
+        "formato": "",
+        "dax": "[Categoria Seleccionada] & \" anualizadas USD · últimos 12 meses\""
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI Mes Valor",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR a = [Anio Referencia]\nVAR m = [Mes Referencia]\nRETURN\nIF(\n    ISBLANK(a),\n    BLANK(),\n    CALCULATE(\n        [Monto Dinámico],\n        REMOVEFILTERS(DimTiempo),\n        DimTiempo[Anio] = a,\n        DimTiempo[Mes] = m\n    ) / 1000000\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI Mes Anterior",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR a = [Anio Referencia]\nVAR m = [Mes Referencia]\nRETURN\nIF(\n    ISBLANK(a),\n    BLANK(),\n    CALCULATE(\n        [Monto Dinámico],\n        REMOVEFILTERS(DimTiempo),\n        DimTiempo[Anio] = a - 1,\n        DimTiempo[Mes] = m\n    ) / 1000000\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI YTD Valor",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR a = [Anio Referencia]\nVAR m = [Mes Referencia]\nRETURN\nIF(\n    ISBLANK(a),\n    BLANK(),\n    CALCULATE(\n        [YTD Total],\n        REMOVEFILTERS(DimTiempo),\n        DimTiempo[Anio] = a,\n        DimTiempo[Mes] = m\n    ) / 1000000\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI YTD Anterior",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR a = [Anio Referencia]\nVAR m = [Mes Referencia]\nRETURN\nIF(\n    ISBLANK(a),\n    BLANK(),\n    CALCULATE(\n        [LYTD Total],\n        REMOVEFILTERS(DimTiempo),\n        DimTiempo[Anio] = a,\n        DimTiempo[Mes] = m\n    ) / 1000000\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI 12M Valor",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR a = [Anio Referencia]\nVAR m = [Mes Referencia]\nRETURN\nIF(\n    ISBLANK(a),\n    BLANK(),\n    CALCULATE(\n        [Ult12 Ms],\n        REMOVEFILTERS(DimTiempo),\n        DimTiempo[Anio] = a,\n        DimTiempo[Mes] = m\n    ) / 1000000\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI 12M Anterior",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR a = [Anio Referencia]\nVAR m = [Mes Referencia]\nRETURN\nIF(\n    ISBLANK(a),\n    BLANK(),\n    CALCULATE(\n        [Ult12 Ms],\n        REMOVEFILTERS(DimTiempo),\n        DimTiempo[Anio] = a - 1,\n        DimTiempo[Mes] = m\n    ) / 1000000\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI Mes Var",
+        "formato": "0.0\\ %;-0.0\\ %;0.0\\ %",
+        "dax": "DIVIDE([KPI Mes Valor] - [KPI Mes Anterior], [KPI Mes Anterior])"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI YTD Var",
+        "formato": "0.0\\ %;-0.0\\ %;0.0\\ %",
+        "dax": "DIVIDE([KPI YTD Valor] - [KPI YTD Anterior], [KPI YTD Anterior])"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI 12M Var",
+        "formato": "0.0\\ %;-0.0\\ %;0.0\\ %",
+        "dax": "DIVIDE([KPI 12M Valor] - [KPI 12M Anterior], [KPI 12M Anterior])"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI Mes Titulo",
+        "formato": "",
+        "dax": "IF(ISBLANK([Anio Referencia]), [Categoria Seleccionada], [Categoria Seleccionada] & \" · \" & [Nombre Mes Referencia] & \" \" & [Anio Referencia])"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI YTD Titulo",
+        "formato": "",
+        "dax": "IF(ISBLANK([Anio Referencia]), [Categoria Seleccionada], [Categoria Seleccionada] & \" · acumulado \" & IF([Mes Referencia] = 1, \"ene\", \"ene–\" & LEFT([Nombre Mes Referencia], 3)) & \" \" & [Anio Referencia])"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI 12M Titulo",
+        "formato": "",
+        "dax": "IF(ISBLANK([Anio Referencia]), [Categoria Seleccionada], [Categoria Seleccionada] & \" · anualizado (12 meses a \" & LEFT([Nombre Mes Referencia], 3) & \" \" & [Anio Referencia] & \")\")"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI Mes Var Texto",
+        "formato": "",
+        "dax": "VAR v = [KPI Mes Var]\nRETURN\nIF(\n    ISBLANK(v),\n    \"Sin comparativo\",\n    IF(v >= 0, \"▲ \", \"▼ \") & FORMAT(ABS(v), \"0.0%\") & \" vs \" & [Nombre Mes Referencia] & \" \" & ([Anio Referencia] - 1)\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI YTD Var Texto",
+        "formato": "",
+        "dax": "VAR v = [KPI YTD Var]\nRETURN\nIF(\n    ISBLANK(v),\n    \"Sin comparativo\",\n    IF(v >= 0, \"▲ \", \"▼ \") & FORMAT(ABS(v), \"0.0%\") & \" vs \" & IF([Mes Referencia] = 1, \"ene\", \"ene–\" & LEFT([Nombre Mes Referencia], 3)) & \" \" & ([Anio Referencia] - 1)\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI 12M Var Texto",
+        "formato": "",
+        "dax": "VAR v = [KPI 12M Var]\nRETURN\nIF(\n    ISBLANK(v),\n    \"Sin comparativo\",\n    IF(v >= 0, \"▲ \", \"▼ \") & FORMAT(ABS(v), \"0.0%\") & \" vs \" & \"12 meses a \" & LEFT([Nombre Mes Referencia], 3) & \" \" & ([Anio Referencia] - 1)\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI Mes Var Color",
+        "formato": "",
+        "dax": "VAR v = [KPI Mes Var]\nRETURN\nIF(ISBLANK(v), \"#5F5E5A\", IF(v >= 0, \"#17804A\", \"#C0392B\"))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI YTD Var Color",
+        "formato": "",
+        "dax": "VAR v = [KPI YTD Var]\nRETURN\nIF(ISBLANK(v), \"#5F5E5A\", IF(v >= 0, \"#17804A\", \"#C0392B\"))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "KPI 12M Var Color",
+        "formato": "",
+        "dax": "VAR v = [KPI 12M Var]\nRETURN\nIF(ISBLANK(v), \"#5F5E5A\", IF(v >= 0, \"#17804A\", \"#C0392B\"))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Monto del mes (M USD)",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR rk = SELECTEDVALUE(RankAnio[Rank])\nVAR ar = [Anio Referencia]\nVAR ya = ar - rk\nVAR sel = CALCULATETABLE(VALUES(DimTiempo[Anio]), ALLSELECTED(DimTiempo))\nRETURN\nIF(\n    NOT ISBLANK(rk) && NOT ISBLANK(ar) && ya IN sel,\n    CALCULATE([Monto Dinámico], DimTiempo[Anio] = ya) / 1000000\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Anualizado 12 meses",
+        "formato": "",
+        "dax": "[Ult12 Ms] / 1000000"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Anualizado 12M (M USD)",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "[Ult12 Ms] / 1000000"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Ventas 12M (M USD)",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "[Ult12 Ventas Detalle] / 1000000"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Exportaciones 12M (M USD)",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "[Ult12 Export Detalle] / 1000000"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Titulo Panel Tabla",
+        "formato": "",
+        "dax": "[Categoria Seleccionada] & \" · datos mensuales y acumulado\""
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "T Mensual Ant M",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR ar = [Anio Referencia]\nVAR mr = [Mes Referencia]\nVAR m = SELECTEDVALUE(DimTiempo[Mes])\nRETURN\nIF(\n    ISBLANK(m),\n    CALCULATE([Monto Dinámico], DimTiempo[Anio] = ar - 1, KEEPFILTERS(DimTiempo[Mes] <= mr)),\n    CALCULATE([Monto Dinámico], DimTiempo[Anio] = ar - 1)\n) / 1000000"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "T Mensual Ref M",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR ar = [Anio Referencia]\nVAR mr = [Mes Referencia]\nVAR m = SELECTEDVALUE(DimTiempo[Mes])\nRETURN\nIF(\n    ISBLANK(m),\n    CALCULATE([Monto Dinámico], DimTiempo[Anio] = ar, KEEPFILTERS(DimTiempo[Mes] <= mr)),\n    CALCULATE([Monto Dinámico], DimTiempo[Anio] = ar)\n) / 1000000"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "T Mensual Var",
+        "formato": "0.00%;-0.00%;0.00%",
+        "dax": "VAR a = [T Mensual Ant M]\nVAR r = [T Mensual Ref M]\nRETURN\nIF(ISBLANK(a) || ISBLANK(r) || a = 0, BLANK(), DIVIDE(r - a, a))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "T Mensual Estado",
+        "formato": "",
+        "dax": "VAR v = [T Mensual Var]\nRETURN\nIF(ISBLANK(v), BLANK(), IF(v < 0, \"Red\", \"Green\"))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "T YTD Ant M",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR ar = [Anio Referencia]\nVAR mr = [Mes Referencia]\nVAR m = SELECTEDVALUE(DimTiempo[Mes])\nVAR k = IF(ISBLANK(m), mr, m)\nVAR hayDato = IF(ISBLANK(m), TRUE(), NOT ISBLANK(CALCULATE([Monto Dinámico], DimTiempo[Anio] = ar - 1)))\nRETURN\nIF(\n    hayDato && NOT ISBLANK(k),\n    CALCULATE([Monto Dinámico], REMOVEFILTERS(DimTiempo), DimTiempo[Mes] <= k, DimTiempo[Anio] = ar - 1) / 1000000,\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "T YTD Ref M",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "VAR ar = [Anio Referencia]\nVAR mr = [Mes Referencia]\nVAR m = SELECTEDVALUE(DimTiempo[Mes])\nVAR k = IF(ISBLANK(m), mr, m)\nVAR hayDato = IF(ISBLANK(m), TRUE(), NOT ISBLANK(CALCULATE([Monto Dinámico], DimTiempo[Anio] = ar)))\nRETURN\nIF(\n    hayDato && NOT ISBLANK(k),\n    CALCULATE([Monto Dinámico], REMOVEFILTERS(DimTiempo), DimTiempo[Mes] <= k, DimTiempo[Anio] = ar) / 1000000,\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "T YTD Var",
+        "formato": "0.00%;-0.00%;0.00%",
+        "dax": "VAR a = [T YTD Ant M]\nVAR r = [T YTD Ref M]\nRETURN\nIF(ISBLANK(a) || ISBLANK(r) || a = 0, BLANK(), DIVIDE(r - a, a))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "T YTD Estado",
+        "formato": "",
+        "dax": "VAR v = [T YTD Var]\nRETURN\nIF(ISBLANK(v), BLANK(), IF(v < 0, \"Red\", \"Green\"))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Titulo Tabla",
+        "formato": "",
+        "dax": "IF(\n    ISBLANK([Anio Referencia]),\n    \"Comparativo · millones USD\",\n    \"Variación \" & [Rango Años Tabla] & \" · Mensual - YTD · millones USD\"\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Nota Tabla",
+        "formato": "",
+        "dax": "IF(\n    ISBLANK([Anio Referencia]),\n    \"\",\n    \"El total compara el mismo período (\" & IF([Mes Referencia] = 1, \"ene\", \"ene–\" & LEFT([Nombre Mes Referencia], 3)) & \") de \" & ([Anio Referencia] - 1) & \" y \" & [Anio Referencia] & \". Los meses del último año sin datos quedan vacíos hasta que se carguen.\"\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Tabla Estado",
+        "formato": "",
+        "dax": "VAR v =\n    SWITCH(\n        SELECTEDVALUE(ColsTabla[Tipo]),\n        \"VM\", [Tabla Var Mensual],\n        \"VY\", [Tabla Var YTD],\n        BLANK()\n    )\nRETURN\nIF(ISBLANK(v), BLANK(), IF(v < 0, \"Red\", \"Green\"))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Crecimiento vs mismo mes año anterior",
+        "formato": "",
+        "dax": "VAR rk = SELECTEDVALUE(RankAnio[Rank])\nVAR ar = [Anio Referencia]\nVAR ya = ar - rk\nVAR sel = CALCULATETABLE(VALUES(DimTiempo[Anio]), ALLSELECTED(DimTiempo))\nRETURN\nIF(\n    NOT ISBLANK(rk) && NOT ISBLANK(ar) && ya IN sel,\n    CALCULATE([Monto Dinámico], DimTiempo[Anio] = ya) / 1000000\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Año del dato",
+        "formato": "0",
+        "dax": "VAR rk = SELECTEDVALUE(RankAnio[Rank])\nVAR ar = [Anio Referencia]\nRETURN\nIF(ISBLANK(rk) || ISBLANK(ar), BLANK(), ar - rk)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Subtitulo Mensual",
+        "formato": "",
+        "dax": "IF(\n    ISBLANK([Anio Referencia]),\n    \"Millones USD\",\n    \"Millones USD · vino = \" & [Anio Referencia] & \" (último año) · grises = años anteriores · etiqueta = crecimiento vs el mismo mes del año anterior\" & IF(COUNTROWS(CALCULATETABLE(VALUES(DimTiempo[Anio]), ALLSELECTED(DimTiempo))) > 4, \" (con 5 o más años solo se rotula el último)\", \"\")\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Tabla Valor",
+        "formato": "",
+        "dax": "VAR tipo = SELECTEDVALUE(ColsTabla[Tipo])\nVAR ac = SELECTEDVALUE(ColsTabla[AnioCol])\nVAR ar = [Anio Referencia]\nVAR mr = [Mes Referencia]\nVAR m = SELECTEDVALUE(DimTiempo[Mes])\nVAR sel = CALCULATETABLE(VALUES(DimTiempo[Anio]), ALLSELECTED(DimTiempo))\nVAR mostrar = NOT ISBLANK(ar) && ac <= ar && (ac = ar - 1 || ac IN sel)\nVAR enFila = ISINSCOPE(DimTiempo[NombreMes])\nVAR k = IF(ISBLANK(m), mr, m)\nRETURN\nSWITCH(\n    tipo,\n    \"M\",\n        IF(\n            mostrar,\n            -- el total del pie es la suma de los meses mostrados (mismo contexto que las filas)\n            CALCULATE([Monto Dinámico], DimTiempo[Anio] = ac) / 1000000\n        ),\n    \"Y\",\n        IF(\n            mostrar && enFila && NOT ISBLANK(CALCULATE([Monto Dinámico], DimTiempo[Anio] = ac)),\n            CALCULATE([Monto Dinámico], REMOVEFILTERS(DimTiempo), DimTiempo[Mes] <= k, DimTiempo[Anio] = ac) / 1000000\n        ),\n    \"VM\", [Tabla Var Mensual],\n    \"VY\", [Tabla Var YTD],\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Subtitulo Cifras",
+        "formato": "",
+        "dax": "\"Cifras en USD\""
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Monto 12 meses",
+        "formato": "\\$#,0\\ \\M",
+        "dax": "[Anualizado 12M (M USD)]"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Variación 12M %",
+        "formato": "+0.0%;-0.0%;0.0%",
+        "dax": "[Variacion Anual %]"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Decrecimiento 12M",
+        "formato": "+0.0%;-0.0%;0.0%",
+        "dax": "VAR v = [Variación 12M %]\nRETURN\nIF(NOT ISBLANK(v) && v < 0, v)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Línea de cero",
+        "formato": "0%",
+        "dax": "IF(NOT ISBLANK([Variación 12M %]), 0)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Margen inferior eje",
+        "formato": "",
+        "dax": "-- Solo se evalúa en el último mes con datos (los demás puntos quedan en blanco)\nVAR fr = [Fecha Referencia]\nVAR esUlt = NOT ISBLANK(fr) && SELECTEDVALUE(DimTiempo[Anio]) = YEAR(fr) && SELECTEDVALUE(DimTiempo[Mes]) = MONTH(fr)\nRETURN\nIF(\n    esUlt,\n    -- CALCULATETABLE + ALLSELECTED quita el filtro del punto (Anio/MesCorto) y deja solo el de los slicers\n    VAR t = CALCULATETABLE(ADDCOLUMNS(SUMMARIZE(DimTiempo, DimTiempo[Anio], DimTiempo[Mes]), \"vv\", [Variacion Anual %]), ALLSELECTED(DimTiempo))\n    VAR mn = MIN(0, MINX(t, [vv]))\n    VAR mx = MAX(0, MAXX(t, [vv]))\n    VAR pad = MAX(0.03, (mx - mn) * 0.2)\n    RETURN\n    mn - pad\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Margen superior eje",
+        "formato": "",
+        "dax": "-- Solo se evalúa en el último mes con datos (los demás puntos quedan en blanco)\nVAR fr = [Fecha Referencia]\nVAR esUlt = NOT ISBLANK(fr) && SELECTEDVALUE(DimTiempo[Anio]) = YEAR(fr) && SELECTEDVALUE(DimTiempo[Mes]) = MONTH(fr)\nRETURN\nIF(\n    esUlt,\n    -- CALCULATETABLE + ALLSELECTED quita el filtro del punto (Anio/MesCorto) y deja solo el de los slicers\n    VAR t = CALCULATETABLE(ADDCOLUMNS(SUMMARIZE(DimTiempo, DimTiempo[Anio], DimTiempo[Mes]), \"vv\", [Variacion Anual %]), ALLSELECTED(DimTiempo))\n    VAR mn = MIN(0, MINX(t, [vv]))\n    VAR mx = MAX(0, MAXX(t, [vv]))\n    VAR pad = MAX(0.03, (mx - mn) * 0.2)\n    RETURN\n    mx + pad * 0.6\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Tabla Var Mensual",
+        "formato": "0.00%;-0.00%;0.00%",
+        "dax": "VAR ac = SELECTEDVALUE(ColsTabla[AnioCol])\nVAR p = ac - 1\nVAR ar = [Anio Referencia]\nVAR mr = [Mes Referencia]\nVAR m = SELECTEDVALUE(DimTiempo[Mes])\nVAR sel = CALCULATETABLE(VALUES(DimTiempo[Anio]), ALLSELECTED(DimTiempo))\n-- el año ac se muestra y se compara con ac-1 solo si ac-1 tambien se muestra (el ultimo año siempre se compara con su anterior)\nVAR ok =\n    NOT ISBLANK(ar) && NOT ISBLANK(ac)\n    && ac <= ar\n    && (ac = ar - 1 || ac IN sel)\n    && (ac = ar || p IN sel)\n-- en el pie: total de los meses mostrados del año vs total de los meses mostrados del año anterior\nVAR cur = CALCULATE([Monto Dinámico], DimTiempo[Anio] = ac)\nVAR prev = CALCULATE([Monto Dinámico], DimTiempo[Anio] = p)\nRETURN\nIF(ok && NOT ISBLANK(cur) && NOT ISBLANK(prev) && prev <> 0, DIVIDE(cur - prev, prev))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Tabla Var YTD",
+        "formato": "0.00%;-0.00%;0.00%",
+        "dax": "VAR ac = SELECTEDVALUE(ColsTabla[AnioCol])\nVAR p = ac - 1\nVAR ar = [Anio Referencia]\nVAR mr = [Mes Referencia]\nVAR m = SELECTEDVALUE(DimTiempo[Mes])\nVAR sel = CALCULATETABLE(VALUES(DimTiempo[Anio]), ALLSELECTED(DimTiempo))\n-- el año ac se muestra y se compara con ac-1 solo si ac-1 tambien se muestra (el ultimo año siempre se compara con su anterior)\nVAR ok =\n    NOT ISBLANK(ar) && NOT ISBLANK(ac)\n    && ac <= ar\n    && (ac = ar - 1 || ac IN sel)\n    && (ac = ar || p IN sel)\nVAR enFila = ISINSCOPE(DimTiempo[NombreMes])\nVAR hayDato = NOT ISBLANK(CALCULATE([Monto Dinámico], DimTiempo[Anio] = ac))\nVAR cur = CALCULATE([Monto Dinámico], REMOVEFILTERS(DimTiempo), DimTiempo[Mes] <= m, DimTiempo[Anio] = ac)\nVAR prev = CALCULATE([Monto Dinámico], REMOVEFILTERS(DimTiempo), DimTiempo[Mes] <= m, DimTiempo[Anio] = p)\nRETURN\nIF(enFila && ok && hayDato && NOT ISBLANK(cur) && NOT ISBLANK(prev) && prev <> 0, DIVIDE(cur - prev, prev))"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Tabla Fondo",
+        "formato": "",
+        "dax": "VAR tipo = SELECTEDVALUE(ColsTabla[Tipo])\nVAR impar = MOD(COALESCE(SELECTEDVALUE(DimTiempo[Mes]), 0), 2) = 1\nRETURN\nSWITCH(\n    tipo,\n    \"M\", IF(impar, \"#EFECE7\", \"#E8E5DF\"),\n    \"VM\", IF(impar, \"#EFECE7\", \"#E8E5DF\"),\n    \"Y\", IF(impar, \"#FBF3F4\", \"#F5E6E9\"),\n    \"VY\", IF(impar, \"#FBF3F4\", \"#F5E6E9\"),\n    BLANK()\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Rango Años Tabla",
+        "formato": "",
+        "dax": "VAR ar = [Anio Referencia]\nVAR sel = CALCULATETABLE(VALUES(DimTiempo[Anio]), ALLSELECTED(DimTiempo))\nVAR y0 = MINX(FILTER(sel, DimTiempo[Anio] <= ar), DimTiempo[Anio])\nVAR a = IF(ISBLANK(y0), ar - 1, MIN(y0, ar - 1))\nRETURN\nIF(ISBLANK(ar), BLANK(), a & \" - \" & ar)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Titulo Tabla Mensual",
+        "formato": "",
+        "dax": "IF(\n    ISBLANK([Anio Referencia]),\n    \"Mensual · millones USD\",\n    \"Mensual · \" & [Rango Años Tabla] & \" · millones USD · %Var. = vs el mismo mes del año anterior\"\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Titulo Tabla YTD",
+        "formato": "",
+        "dax": "IF(\n    ISBLANK([Anio Referencia]),\n    \"Acumulado del año (YTD) · millones USD\",\n    \"Acumulado del año (YTD) · \" & [Rango Años Tabla] & \" · millones USD · %Var. = vs el mismo acumulado del año anterior\"\n)"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Tabla Valor Mensual",
+        "formato": "",
+        "dax": "IF(SELECTEDVALUE(ColsTabla[Tipo]) IN {\"M\", \"VM\"}, [Tabla Valor])"
+      },
+      {
+        "tabla": "Medidas",
+        "medida": "Tabla Valor YTD",
+        "formato": "",
+        "dax": "IF(SELECTEDVALUE(ColsTabla[Tipo]) IN {\"Y\", \"VY\"}, [Tabla Valor])"
+      }
+    ],
+    "paginas_operativas": [
+      {
+        "id": "87149df2fca4c8ff9549",
+        "titulo": "Consolidado",
+        "visuales": 30
+      },
+      {
+        "id": "21e35d534bc00eedcbbe",
+        "titulo": "YTD",
+        "visuales": 20
+      },
+      {
+        "id": "8afd70881417147bd050",
+        "titulo": "Principal",
+        "visuales": 19
+      },
+      {
+        "id": "bd3ec5cdb65a5494c764",
+        "titulo": "Categorías",
+        "visuales": 17
+      },
+      {
+        "id": "ad132a681cd668edcf02",
+        "titulo": "Variación Anual",
+        "visuales": 16
+      },
+      {
+        "id": "8226030f9bc7e1b02eb0",
+        "titulo": "VariaciónAnual 12Ult Meses",
+        "visuales": 18
+      },
+      {
+        "id": "dfd3efba0ab20ee66011",
+        "titulo": "Top 20",
+        "visuales": 29
+      },
+      {
+        "id": "c0f222c1ccd712d3d7c0",
+        "titulo": "Top 20 Ult 12 Meses",
+        "visuales": 29
+      },
+      {
+        "id": "85ce0476a2dacf2eeeb8",
+        "titulo": "Margen Bruto Mensual",
+        "visuales": 16
+      },
+      {
+        "id": "2740977197fd91c6315e",
+        "titulo": "Margen Bruto AE",
+        "visuales": 17
+      },
+      {
+        "id": "6860b9e0cbc72ec7a050",
+        "titulo": "Análisis Por Sector CIIU 1",
+        "visuales": 17
+      },
+      {
+        "id": "29f4b98dc4181fddce0e",
+        "titulo": "Análisis Por Sector CIIU 4",
+        "visuales": 17
+      },
+      {
+        "id": "f189e8118d8d71a77968",
+        "titulo": "Por Empresa",
+        "visuales": 19
+      },
+      {
+        "id": "73187bdf56b3fda4d153",
+        "titulo": "Detalle",
+        "visuales": 2
+      }
+    ],
+    "paginas_excluidas": [
+      {
+        "id": "7c5f99b0ca28c05d6de4",
+        "titulo": "Prueba",
+        "visuales": 15
+      },
+      {
+        "id": "a1e192f62b57461625a6",
+        "titulo": "Duplicado de Posición Competitiva",
+        "visuales": 6
+      }
+    ],
+    "bookmarks": [
+      {
+        "id": "1c9506798b82227513e6",
+        "titulo": "Vista_CIIU1"
+      },
+      {
+        "id": "9351e94b41405c3bd879",
+        "titulo": "Vista_CIIU4"
+      },
+      {
+        "id": "9cefe4de0b73f5af89b0",
+        "titulo": "Vista_CIIU6"
+      },
+      {
+        "id": "622d4ecbf80a53492cca",
+        "titulo": "Vista_Canton"
+      },
+      {
+        "id": "3898846aa99986cfcc91",
+        "titulo": "Ult12CIIU1"
+      },
+      {
+        "id": "7a6d3ccb8c11f9b40af3",
+        "titulo": "Ult12CIIU4"
+      },
+      {
+        "id": "895b352d3579799eb68d",
+        "titulo": "Ult12CIIU6"
+      },
+      {
+        "id": "194a00420988efca7689",
+        "titulo": "Ult12Cantón"
+      },
+      {
+        "id": "5d8af1e16d112be1bc0a",
+        "titulo": "MB_AE_CIIU1"
+      },
+      {
+        "id": "dc77779c703c5b13b0ee",
+        "titulo": "MB_AE_CIIU4"
+      },
+      {
+        "id": "515e5ec2d90b7d64d455",
+        "titulo": "MB_AE_CIIU6"
+      }
+    ]
+  }
+}

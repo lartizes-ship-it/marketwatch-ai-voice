@@ -1,0 +1,27 @@
+# Secretos y credenciales locales (NUNCA incluir en la imagen)
+.env
+.env.*
+!.env.example
+.pbi_token_cache.bin
+03_config/usuarios_demo.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Logs y archivos temporales
+logs/
+*.log
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.git/
+.gitignore
+01_insumos/
+INICIAR_MARKETWATCH_VOZ.bat
+INICIAR_MARKETWATCH_VOZ.vbs
+DETENER_MARKETWATCH_VOZ.bat
+AUDITORIA_FINAL_MVP.md

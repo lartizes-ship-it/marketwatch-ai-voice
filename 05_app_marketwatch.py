@@ -12,6 +12,7 @@ Estructura estricta en 5 bloques verticales apilados (sin columnas 70/30):
 from __future__ import annotations
 
 import asyncio
+import base64
 import concurrent.futures
 import hashlib
 import html
@@ -195,6 +196,116 @@ st.html(
         .mw-clr-es { color: #1E40AF; }
         .mw-clr-mi { color: #92400E; }
         .mw-clr-co { color: #0F172A; }
+        /* Co-Branding Ejecutivo: Market Watch (#9E2A2B/#7A7A7A) × AI Studio — Human Prime (#0D0E12/#D4AF37) */
+        .mw-cobrand-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-bottom: 3px solid #D4AF37;
+            border-radius: 14px;
+            padding: 0.75rem 1.25rem;
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+            margin-bottom: 0.55rem;
+        }
+        .mw-brand-left {
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+        }
+        .mw-brand-left img {
+            height: 62px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+        .mw-brand-title-block {
+            border-left: 3px solid #9E2A2B;
+            padding-left: 0.85rem;
+        }
+        .mw-brand-main {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #9E2A2B;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+        .mw-brand-sub {
+            font-size: 0.82rem;
+            color: #7A7A7A;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .mw-brand-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #0D0E12;
+            border: 1px solid #D4AF37;
+            border-radius: 12px;
+            padding: 0.45rem 0.9rem;
+        }
+        .mw-brand-right img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .mw-ai-caption {
+            font-size: 0.72rem;
+            color: #F5E6C4;
+            font-weight: 600;
+            line-height: 1.25;
+            text-align: right;
+        }
+        .mw-ai-caption span {
+            color: #D4AF37;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        @keyframes mw-gold-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.75); opacity: 1; }
+            70% { box-shadow: 0 0 0 9px rgba(212, 175, 55, 0); opacity: 0.85; }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); opacity: 1; }
+        }
+        .mw-voice-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.22rem 0.72rem;
+            border-radius: 999px;
+            background: #0D0E12;
+            color: #F5E6C4;
+            border: 1px solid #D4AF37;
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+        .mw-pulse-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #D4AF37;
+            display: inline-block;
+            animation: mw-gold-pulse 2.2s infinite;
+        }
+        .mw-pulse-dot.listening {
+            background: #F5E6C4;
+            animation: mw-gold-pulse 0.9s infinite;
+        }
+        .mw-est-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-top: 3px solid #D4AF37;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            overflow-wrap: break-word;
+        }
         button[kind="secondary"],
         button[data-testid="stBaseButton-secondary"],
         div[data-testid="stPopover"] > button {
@@ -297,6 +408,44 @@ def cargar_seguridad():
 @st.cache_data(ttl=2700, show_spinner=False)
 def obtener_embed_cacheado(_pbi_connector, refresh_nonce: int = 0) -> dict[str, Any]:
     return _pbi_connector.obtener_info_embed(force_refresh=(refresh_nonce > 0))
+
+
+@st.cache_data(show_spinner=False)
+def _cargar_imagen_b64(path_str: str) -> str:
+    p = Path(path_str)
+    if not p.exists():
+        return ""
+    return base64.b64encode(p.read_bytes()).decode("ascii")
+
+
+@st.cache_data(show_spinner=False)
+def cargar_biblioteca_prompts() -> list[dict[str, Any]]:
+    ruta = BASE_DIR / "data" / "prompts_sectoriales.json"
+    if not ruta.exists():
+        return []
+    try:
+        data = json.loads(ruta.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+@st.cache_resource(show_spinner=False)
+def cargar_modulos_fase2() -> dict[str, Any]:
+    """Carga desacoplada de los módulos Fase 2 (Orquestador, 6 Gráficos Élite y PDF 3 Hojas)."""
+    if str(BASE_DIR) not in sys.path:
+        sys.path.insert(0, str(BASE_DIR))
+    from agents.orchestrator import cargar_estado_radar, ejecutar_pipeline_completo
+    from reports.pdf_generator_elite import generar_pdf_ejecutivo_3_hojas
+    from visuals.elite_charts import construir_6_graficos_elite, exportar_6_graficos_png_300dpi
+
+    return {
+        "cargar_estado_radar": cargar_estado_radar,
+        "ejecutar_pipeline_completo": ejecutar_pipeline_completo,
+        "construir_6_graficos_elite": construir_6_graficos_elite,
+        "exportar_6_graficos_png_300dpi": exportar_6_graficos_png_300dpi,
+        "generar_pdf_ejecutivo_3_hojas": generar_pdf_ejecutivo_3_hojas,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1544,36 +1693,76 @@ with st.sidebar:
 
 
 # ===========================================================================
-# BLOQUE 1 — CABECERA MINIMALISTA MARKET WATCH (100 % ANCHO)
+# BLOQUE 1 — CABECERA EJECUTIVA CO-BRANDED (MARKET WATCH × AI STUDIO)
 # ===========================================================================
 report_name = embed_info.get("report_name") or "Ventas SRI Pro"
 filtros_activos = st.session_state.pbi_filtros_sync or {}
 
+logo_mw_b64 = _cargar_imagen_b64(str(BASE_DIR / "assets" / "logo_marketwatch.jpg"))
+logo_ai_file = (
+    BASE_DIR / "assets" / "logo_ai_studio.jpg"
+    if (BASE_DIR / "assets" / "logo_ai_studio.jpg").exists()
+    else BASE_DIR / "assets" / "AI STUDIO LOGO.png"
+)
+logo_ai_b64 = _cargar_imagen_b64(str(logo_ai_file))
+logo_ai_mime = "image/jpeg" if logo_ai_file.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+
+chips: list[str] = []
+if filtros_activos.get("anios"):
+    chips.append("Año " + ",".join(str(x) for x in filtros_activos["anios"]))
+if filtros_activos.get("provincias"):
+    chips.extend(str(x) for x in filtros_activos["provincias"])
+if filtros_activos.get("cantones"):
+    chips.extend(str(x) for x in filtros_activos["cantones"])
+if filtros_activos.get("sectores_ciiu_n1"):
+    for s in filtros_activos["sectores_ciiu_n1"]:
+        s_str = str(s)
+        chips.append(s_str[:28] + "…" if len(s_str) > 30 else s_str)
+chips_html = " ".join(f'<span class="mw-badge">{html.escape(c)}</span>' for c in chips)
+
+img_mw_html = (
+    f'<img src="data:image/jpeg;base64,{logo_mw_b64}" alt="Market Watch" />'
+    if logo_mw_b64
+    else ""
+)
+img_ai_html = (
+    f'<img src="data:{logo_ai_mime};base64,{logo_ai_b64}" alt="AI Studio Human Prime" />'
+    if logo_ai_b64
+    else ""
+)
+
+st.html(
+    f'<div class="mw-cobrand-banner">'
+    f'  <div class="mw-brand-left">'
+    f"    {img_mw_html}"
+    f'    <div class="mw-brand-title-block">'
+    f'      <div class="mw-brand-main">Market Watch · Inteligencia Económica Multi-Agente</div>'
+    f'      <div class="mw-brand-sub">Modelo Power BI ({html.escape(report_name)}) · Radar Quincenal × Playbook McKinsey</div>'
+    f'      <div style="margin-top:4px; display:flex; flex-wrap:wrap; gap:0.35rem;">{chips_html}</div>'
+    f"    </div>"
+    f"  </div>"
+    f'  <div class="mw-brand-right">'
+    f'    <div class="mw-ai-caption">Desarrollado por<br/><span>AI Studio — Human Prime</span><br/>Arquitectura de IA</div>'
+    f"    {img_ai_html}"
+    f"  </div>"
+    f"</div>"
+)
+
 if REQUIRE_LOGIN:
-    b1_tit, b1_pag, b1_clr, b1_out = st.columns([3.0, 1.8, 1.0, 0.85], vertical_alignment="center")
+    b1_tit, b1_pag, b1_clr, b1_out = st.columns([2.6, 2.2, 1.0, 0.85], vertical_alignment="center")
 else:
-    b1_tit, b1_pag, b1_clr = st.columns([3.4, 1.9, 1.0], vertical_alignment="center")
+    b1_tit, b1_pag, b1_clr = st.columns([3.0, 2.3, 1.0], vertical_alignment="center")
     b1_out = None
 
 with b1_tit:
-    chips: list[str] = []
-    if filtros_activos.get("anios"):
-        chips.append("Año " + ",".join(str(x) for x in filtros_activos["anios"]))
-    if filtros_activos.get("provincias"):
-        chips.extend(str(x) for x in filtros_activos["provincias"])
-    if filtros_activos.get("cantones"):
-        chips.extend(str(x) for x in filtros_activos["cantones"])
-    if filtros_activos.get("sectores_ciiu_n1"):
-        for s in filtros_activos["sectores_ciiu_n1"]:
-            s_str = str(s)
-            chips.append(s_str[:28] + "…" if len(s_str) > 30 else s_str)
-    chips_html = " ".join(f'<span class="mw-badge">{c}</span>' for c in chips)
-
+    escuchando_estado = bool(st.session_state.get("consulta_en_curso") or st.session_state.get("ultima_transcripcion"))
+    clase_pulso = "mw-pulse-dot listening" if escuchando_estado else "mw-pulse-dot"
+    txt_pulso = "Copiloto de Voz · Activo" if escuchando_estado else "Copiloto de Voz · Listo"
     st.html(
         f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">'
-        f'<span class="mw-top-bar-title">Market Watch</span>'
-        f'<span class="mw-top-bar-sub">· Inteligencia de Mercado ({report_name})</span>'
-        f"{chips_html}</div>"
+        f'<span class="mw-voice-status"><span class="{clase_pulso}"></span>{txt_pulso}</span>'
+        f'<span class="mw-top-bar-sub">13 páginas Power BI · 4 Agentes IA · 6 Gráficos 300 DPI</span>'
+        f"</div>"
     )
 
 with b1_pag:
@@ -1942,6 +2131,44 @@ with st.container(border=True):
             if _ejecutar_consulta_completa(pregunta_rapida):
                 st.rerun()
 
+        # Selector en cascada de Biblioteca de Prompts Sectoriales (>= 200 cruces, @st.cache_data)
+        prompts_lib = cargar_biblioteca_prompts()
+        if prompts_lib:
+            with st.expander(f"📚 Biblioteca de Prompts Ejecutivos ({len(prompts_lib)} cruces reales Power BI — Ejecución en 1 clic)", expanded=False):
+                ventanas_disp = list(dict.fromkeys(p["ventana_pbi"] for p in prompts_lib))
+                p_c1, p_c2, p_c3, p_c4 = st.columns([1.2, 1.7, 1.5, 1.0], vertical_alignment="bottom")
+                with p_c1:
+                    vent_sel = st.selectbox("Ventana PBI", options=ventanas_disp, key="cascade_ventana_pbi")
+                macros_disp = list(
+                    dict.fromkeys(p["macrosector_ciiu"] for p in prompts_lib if p["ventana_pbi"] == vent_sel)
+                )
+                with p_c2:
+                    macro_sel = st.selectbox(
+                        "Macrosector CIIU",
+                        options=macros_disp,
+                        format_func=lambda s: s[:48] + "…" if len(s) > 50 else s,
+                        key="cascade_macro_ciiu",
+                    )
+                cruces_disp = [
+                    p
+                    for p in prompts_lib
+                    if p["ventana_pbi"] == vent_sel and p["macrosector_ciiu"] == macro_sel
+                ]
+                with p_c3:
+                    cruce_idx = st.selectbox(
+                        "Tipo de Cruce",
+                        options=list(range(len(cruces_disp))),
+                        format_func=lambda i: cruces_disp[i]["tipo_cruce"],
+                        key="cascade_tipo_cruce",
+                    )
+                prompt_elegido = cruces_disp[cruce_idx]
+                with p_c4:
+                    if st.button("⚡ Ejecutar", type="primary", width="stretch", key="btn_exec_prompt_cascada"):
+                        st.session_state.ultima_transcripcion = None
+                        if _ejecutar_consulta_completa(prompt_elegido["prompt"]):
+                            st.rerun()
+                st.caption(f"**Prompt seleccionado:** {prompt_elegido['prompt']}")
+
         # Fila 3 (visible cuando hay respuesta): Voz + Resumen corto (3 líneas) + Reflejar en Power BI
         activo = st.session_state.turno_activo
         if activo is not None:
@@ -2089,6 +2316,231 @@ try:
                         st.warning(f"No se pudo renderizar Gráfico 3: {mod_seg.sanitizar_salida(str(exc_g3))}")
 except Exception as exc_graf:
     st.error(f"Error protegido en el Panel Analítico: {mod_seg.sanitizar_salida(str(exc_graf))}")
+
+
+# ===========================================================================
+# BLOQUE 4B — ZONA ANALÍTICA DE ÉLITE (6 GRÁFICOS 300 DPI) + RADAR MULTI-AGENTE + PDF 3 HOJAS
+# ===========================================================================
+try:
+    f2_mods = cargar_modulos_fase2()
+    estado_radar = f2_mods["cargar_estado_radar"]()
+    df_pbi_activo = (
+        (activo.get("payload") or {}).get("df_numerico")
+        if isinstance(activo, dict)
+        else None
+    )
+
+    with st.container(border=True):
+        rh_l, rh_r1, rh_r2, rh_r3 = st.columns([2.6, 1.15, 1.25, 1.35], vertical_alignment="center")
+        with rh_l:
+            fecha_rad = (
+                estado_radar["radar_raw"].fecha_corte
+                if estado_radar.get("radar_raw") is not None
+                else "Sin corte"
+            )
+            n_aprob = (
+                estado_radar["radar_tamizado"].total_aprobados
+                if estado_radar.get("radar_tamizado") is not None
+                else 0
+            )
+            st.html(
+                f'<div class="mw-section-title" style="margin:0;">🏛️ Inteligencia Económica Multi-Agente · 6 Gráficos de Élite</div>'
+                f'<div style="font-size:0.80rem; color:#475569;">Corte Radar Quincenal: <b>{html.escape(str(fecha_rad))}</b> · '
+                f'Alertas verificadas (≥7.0): <b>{n_aprob}</b> · Separación probatoria <code>[DATO DURO PBI/SRI]</code> vs. <code>[CONTEXTO RADAR VERIFICADO]</code></div>'
+            )
+        with rh_r1:
+            if st.button("🔄 Actualizar Radar", width="stretch", key="btn_actualizar_radar_f2"):
+                with st.spinner("Ejecutando pipeline de 4 agentes (Radar → Tamizado → Fusión → McKinsey)..."):
+                    f2_mods["ejecutar_pipeline_completo"](
+                        force_radar=True,
+                        df_pbi=df_pbi_activo,
+                        filtros_corte=st.session_state.pbi_filtros_sync or {},
+                        usar_llm=True,
+                    )
+                st.rerun()
+        with rh_r2:
+            if st.button("🔊 Escuchar Resumen Ejecutivo", width="stretch", key="btn_audio_resumen_30s"):
+                mat_aud = estado_radar.get("matriz_estrategica")
+                guion_30s = (
+                    mat_aud.guion_audio_ejecutivo_30s
+                    if mat_aud is not None
+                    else (
+                        (activo.get("payload") or {}).get("guion_voz", "")
+                        if isinstance(activo, dict)
+                        else ""
+                    )
+                )
+                if guion_30s:
+                    with st.spinner("Sintetizando resumen ejecutivo (20–30 s)..."):
+                        aud_b, aud_eng = sintetizar_voz_mp3(guion_30s, voz=voz_ecuador)
+                    st.session_state["audio_resumen_ejecutivo_bytes"] = aud_b
+                    st.session_state["audio_resumen_ejecutivo_eng"] = aud_eng
+                else:
+                    st.warning("Ejecuta 'Actualizar Radar' primero para sintetizar el resumen ejecutivo.")
+        with rh_r3:
+            if st.button("📄 Preparar PDF 3 Hojas (300 DPI)", type="primary", width="stretch", key="btn_prep_pdf3_f2"):
+                if not estado_radar.get("disponible"):
+                    estado_radar = f2_mods["ejecutar_pipeline_completo"](
+                        force_radar=False,
+                        df_pbi=df_pbi_activo,
+                        filtros_corte=st.session_state.pbi_filtros_sync or {},
+                        usar_llm=False,
+                    )
+                with st.spinner("Renderizando 6 gráficos en 300 DPI (Kaleido) y PDF editorial de 3 hojas..."):
+                    pack_pdf = f2_mods["construir_6_graficos_elite"](
+                        df_pbi=df_pbi_activo,
+                        radar_tamizado=estado_radar.get("radar_tamizado"),
+                    )
+                    pngs_300 = f2_mods["exportar_6_graficos_png_300dpi"](pack_pdf["figuras"])
+                    pdf3_bytes = f2_mods["generar_pdf_ejecutivo_3_hojas"](
+                        matriz=estado_radar["matriz_estrategica"],
+                        graficos_png=pngs_300,
+                        kpis=pack_pdf["kpis"],
+                        filtros_corte=st.session_state.pbi_filtros_sync or {},
+                    )
+                    st.session_state["pdf_elite_3_hojas_bytes"] = pdf3_bytes
+
+        if st.session_state.get("audio_resumen_ejecutivo_bytes"):
+            st.audio(
+                st.session_state["audio_resumen_ejecutivo_bytes"],
+                format="audio/mp3",
+                autoplay=True,
+                alt="Resumen ejecutivo hablado (20–30 s)",
+            )
+        if st.session_state.get("pdf_elite_3_hojas_bytes"):
+            st.download_button(
+                label="⬇️ Descargar PDF Ejecutivo Élite (3 Hojas · 300 DPI)",
+                data=st.session_state["pdf_elite_3_hojas_bytes"],
+                file_name=f"MarketWatch_Informe_Elite_3Hojas_{estado_radar['matriz_estrategica'].fecha_corte if estado_radar.get('matriz_estrategica') else 'corte'}.pdf",
+                mime="application/pdf",
+                type="primary",
+                width="stretch",
+                key="dl_pdf_elite_3_hojas",
+            )
+
+        pack_elite = f2_mods["construir_6_graficos_elite"](
+            df_pbi=df_pbi_activo,
+            radar_tamizado=estado_radar.get("radar_tamizado"),
+        )
+        kpis_e = pack_elite["kpis"]
+        ek1, ek2, ek3, ek4 = st.columns(4)
+        ek1.metric("KPI Mes", kpis_e["kpi_mes_valor"], kpis_e["kpi_mes_var"])
+        ek2.metric("KPI YTD", kpis_e["kpi_ytd_valor"], kpis_e["kpi_ytd_var"])
+        ek3.metric("KPI 12M (Ult12 Ms)", kpis_e["kpi_12m_valor"], kpis_e["kpi_12m_var"])
+        ek4.metric("% Margen Operativo", kpis_e["margen_operativo"], "Modelo PBI SRI Pro")
+
+        tab_6g, tab_radar, tab_fusion, tab_mck = st.tabs(
+            [
+                "📈 6 Gráficos de Élite",
+                "📡 Radar Quincenal & Tamizado (≥7.0)",
+                "🔗 Fusión PBI + Radar",
+                "♟️ Matriz 5×5×5 & Playbook 9 Estrategias",
+            ]
+        )
+
+        with tab_6g:
+            figs_e = pack_elite["figuras"]
+            r1a, r1b = st.columns(2, gap="medium")
+            with r1a:
+                st.plotly_chart(figs_e["g1_cascada_yoy"], width="stretch", key="elite_g1")
+            with r1b:
+                st.plotly_chart(figs_e["g2_matriz_bcg"], width="stretch", key="elite_g2")
+            r2a, r2b = st.columns(2, gap="medium")
+            with r2a:
+                st.plotly_chart(figs_e["g3_pareto_8020"], width="stretch", key="elite_g3")
+            with r2b:
+                st.plotly_chart(figs_e["g4_heatmap_estacional"], width="stretch", key="elite_g4")
+            r3a, r3b = st.columns(2, gap="medium")
+            with r3a:
+                st.plotly_chart(figs_e["g5_bullet_ytd"], width="stretch", key="elite_g5")
+            with r3b:
+                st.plotly_chart(figs_e["g6_serie_radar_overlay"], width="stretch", key="elite_g6")
+
+        with tab_radar:
+            tam_obj = estado_radar.get("radar_tamizado")
+            if tam_obj and tam_obj.eventos_aprobados:
+                st.caption(
+                    f"Evaluados: **{tam_obj.total_evaluados}** · Aprobados (≥ {tam_obj.umbral_minimo}): "
+                    f"**{tam_obj.total_aprobados}** · Descartados por ruido: **{tam_obj.total_descartados}**"
+                )
+                for ev in tam_obj.eventos_aprobados[:12]:
+                    pol_badge = "🟢" if ev.polaridad == "Positiva" else ("🔴" if ev.polaridad == "Negativa" else "🟡")
+                    st.markdown(
+                        f"{pol_badge} **[{ev.score_relevancia:.1f}/10 · {ev.polaridad}]** "
+                        f"[{ev.titular}]({ev.url}) — *{ev.fuente} ({ev.fecha})*  \n"
+                        f"Sector: `{ev.Nivel1_Descripcion[:55]}` · Subsector: `{ev.Nivel4_Descripcion[:55]}` · {ev.impacto_esperado}"
+                    )
+            else:
+                st.info("Haz clic en **🔄 Actualizar Radar** para poblar eventos verificados de Ecuador.")
+
+        with tab_fusion:
+            fus_obj = estado_radar.get("fusion_evidencia")
+            if fus_obj and fus_obj.hallazgos:
+                for h in fus_obj.hallazgos:
+                    st.markdown(f"**{h.id} · {h.macrosector_ciiu}** ({h.territorio}) — _{h.relacion_probatoria}_")
+                    st.markdown(f"- {h.dato_duro_pbi}")
+                    st.markdown(f"- {h.contexto_radar_verificado}")
+                    if h.citas_radar:
+                        links = " · ".join(f"[{c.fuente} ({c.fecha_publicacion})]({c.url})" for c in h.citas_radar)
+                        st.caption(f"Fuentes verificadas: {links}")
+                    st.divider()
+            else:
+                st.info("Sin hallazgos fusionados todavía. Ejecuta **🔄 Actualizar Radar**.")
+
+        with tab_mck:
+            mat_obj = estado_radar.get("matriz_estrategica")
+            if mat_obj is not None:
+                st.info(mat_obj.sintesis_directiva)
+                mc1, mc2, mc3 = st.columns(3, gap="small")
+                with mc1:
+                    st.html(
+                        _card_semantica(
+                            "mw-sem-ri",
+                            "mw-clr-ri",
+                            "5 Riesgos Críticos",
+                            [f"**{r.id} ({r.probabilidad}/{r.impacto}):** {r.titulo} — {r.variable_pbi_afectada}" for r in mat_obj.riesgos_criticos],
+                        )
+                    )
+                with mc2:
+                    st.html(
+                        _card_semantica(
+                            "mw-sem-mi",
+                            "mw-clr-mi",
+                            "5 Mitigaciones (1 a 1)",
+                            [f"**{m.id}→{m.riesgo_id}:** {m.titulo} ({m.responsable} · {m.plazo})" for m in mat_obj.mitigaciones_accionables],
+                        )
+                    )
+                with mc3:
+                    st.html(
+                        _card_semantica(
+                            "mw-sem-op",
+                            "mw-clr-op",
+                            "5 Oportunidades Alto Retorno",
+                            [f"**{o.id}:** {o.titulo} ({o.territorio} · {o.ventana_captura})" for o in mat_obj.oportunidades_alto_retorno],
+                        )
+                    )
+
+                st.markdown("#### Playbook Estratégico Detallado — 9 Estrategias Profundas")
+                for hor in ("Corto Plazo (0–90 días)", "Mediano Plazo (3–12 meses)", "Largo Plazo (12–36 meses)"):
+                    st.markdown(f"##### {hor}")
+                    ests_h = [e for e in mat_obj.estrategias_profundas if e.horizonte == hor]
+                    ecols = st.columns(3, gap="small")
+                    for col_e, est in zip(ecols, ests_h):
+                        with col_e:
+                            st.html(
+                                f'<div class="mw-est-card">'
+                                f'<div style="font-weight:700; color:#9E2A2B; margin-bottom:4px;">{html.escape(est.id)}. {html.escape(est.titulo_ejecutivo)}</div>'
+                                f'<div><b>Qué y por qué:</b> {html.escape(est.que_y_por_que_hacerlo)}</div>'
+                                f'<div style="margin-top:4px;"><b>Cómo:</b> {html.escape(est.como_hacerlo)}</div>'
+                                f'<div style="margin-top:4px;"><b>Cuándo:</b> {html.escape(est.cuando_hacerlo)}</div>'
+                                f'<div style="margin-top:4px;"><b>Dónde:</b> {html.escape(est.donde_hacerlo)}</div>'
+                                f'<div style="margin-top:4px; color:#0D0E12;"><b>KPI y Dueño:</b> {html.escape(est.kpi_y_responsable)}</div>'
+                                f"</div>"
+                            )
+            else:
+                st.info("Haz clic en **🔄 Actualizar Radar** para generar la Matriz 5×5×5 y las 9 Estrategias.")
+except Exception as exc_f2:
+    st.warning(f"Módulo Multi-Agente en espera: {mod_seg.sanitizar_salida(str(exc_f2))}")
 
 
 # ===========================================================================

@@ -1,0 +1,3480 @@
+[
+  {
+    "id": "PRM-001",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Analiza el desempeño consolidado de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-002",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-003",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Industrias Manufactureras.",
+    "prompt": "Analiza el desempeño consolidado de Industrias Manufactureras. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-004",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Industrias Manufactureras.",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Industrias Manufactureras. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-005",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Analiza el desempeño consolidado de Agricultura, Ganadería, Silvicultura Y Pesca. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-006",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Agricultura, Ganadería, Silvicultura Y Pesca. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-007",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Transporte Y Almacenamiento.",
+    "prompt": "Analiza el desempeño consolidado de Transporte Y Almacenamiento. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-008",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Transporte Y Almacenamiento.",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Transporte Y Almacenamiento. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-009",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Actividades Profesionales, Científic",
+    "prompt": "Analiza el desempeño consolidado de Actividades Profesionales, Científicas Y Técnicas. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-010",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Actividades Profesionales, Científic",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Actividades Profesionales, Científicas Y Técnicas. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-011",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Actividades Financieras Y De Seguros",
+    "prompt": "Analiza el desempeño consolidado de Actividades Financieras Y De Seguros. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-012",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Actividades Financieras Y De Seguros",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Actividades Financieras Y De Seguros. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-013",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Construcción.",
+    "prompt": "Analiza el desempeño consolidado de Construcción. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-014",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Construcción.",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Construcción. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-015",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Actividades De Atención De La Salud ",
+    "prompt": "Analiza el desempeño consolidado de Actividades De Atención De La Salud Humana Y De Asistencia Social. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-016",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Actividades De Atención De La Salud ",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Actividades De Atención De La Salud Humana Y De Asistencia Social. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-017",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Explotación De Minas Y Canteras.",
+    "prompt": "Analiza el desempeño consolidado de Explotación De Minas Y Canteras. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-018",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Explotación De Minas Y Canteras.",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Explotación De Minas Y Canteras. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-019",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Información Y Comunicación.",
+    "prompt": "Analiza el desempeño consolidado de Información Y Comunicación. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-020",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Información Y Comunicación.",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Información Y Comunicación. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-021",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Actividades De Servicios Administrat",
+    "prompt": "Analiza el desempeño consolidado de Actividades De Servicios Administrativos Y De Apoyo. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-022",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Actividades De Servicios Administrat",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Actividades De Servicios Administrativos Y De Apoyo. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-023",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Analiza el desempeño consolidado de Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-024",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-025",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Actividades De Alojamiento Y De Serv",
+    "prompt": "Analiza el desempeño consolidado de Actividades De Alojamiento Y De Servicio De Comidas. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-026",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Actividades De Alojamiento Y De Serv",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Actividades De Alojamiento Y De Servicio De Comidas. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-027",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Evolución Consolidada + Territorio",
+    "titulo_corto": "Evolución Consolidada + Territorio · Otras Actividades De Servicios.",
+    "prompt": "Analiza el desempeño consolidado de Otras Actividades De Servicios. en Monto Dinámico y Ult12 Ms por ProvinciaCanton (enfoque Pichincha, Guayas y Azuay) comparando Total Ventas vs. Total Compras.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ms",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-028",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Balanza Ventas vs. Compras",
+    "titulo_corto": "Balanza Ventas vs. Compras · Otras Actividades De Servicios.",
+    "prompt": "Cruza Fact_Ventas (OperacionKey=1) y Fact_Compras (OperacionKey=4) en Otras Actividades De Servicios. para cuantificar el saldo comercial neto y la brecha entre Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Exportaciones",
+      "Total Compras Importaciones"
+    ]
+  },
+  {
+    "id": "PRM-029",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-030",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-031",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Industrias Manufactureras.",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Industrias Manufactureras., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-032",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Industrias Manufactureras.",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Industrias Manufactureras. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-033",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Agricultura, Ganadería, Silvicultura Y Pesca., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-034",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Agricultura, Ganadería, Silvicultura Y Pesca. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-035",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Transporte Y Almacenamiento.",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Transporte Y Almacenamiento., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-036",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Transporte Y Almacenamiento.",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Transporte Y Almacenamiento. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-037",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Actividades Profesionales, Científic",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Actividades Profesionales, Científicas Y Técnicas., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-038",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Actividades Profesionales, Científic",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Actividades Profesionales, Científicas Y Técnicas. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-039",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Actividades Financieras Y De Seguros",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Actividades Financieras Y De Seguros., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-040",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Actividades Financieras Y De Seguros",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Actividades Financieras Y De Seguros. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-041",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Construcción.",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Construcción., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-042",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Construcción.",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Construcción. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-043",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Actividades De Atención De La Salud ",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Actividades De Atención De La Salud Humana Y De Asistencia Social., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-044",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Actividades De Atención De La Salud ",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Actividades De Atención De La Salud Humana Y De Asistencia Social. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-045",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Explotación De Minas Y Canteras.",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Explotación De Minas Y Canteras., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-046",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Explotación De Minas Y Canteras.",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Explotación De Minas Y Canteras. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-047",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Información Y Comunicación.",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Información Y Comunicación., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-048",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Información Y Comunicación.",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Información Y Comunicación. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-049",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Actividades De Servicios Administrat",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Actividades De Servicios Administrativos Y De Apoyo., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-050",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Actividades De Servicios Administrat",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Actividades De Servicios Administrativos Y De Apoyo. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-051",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-052",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-053",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Actividades De Alojamiento Y De Serv",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Actividades De Alojamiento Y De Servicio De Comidas., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-054",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Actividades De Alojamiento Y De Serv",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Actividades De Alojamiento Y De Servicio De Comidas. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-055",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Brecha YTD vs. LYTD",
+    "titulo_corto": "Brecha YTD vs. LYTD · Otras Actividades De Servicios.",
+    "prompt": "Evalúa YTD Total frente a LYTD Total y Dif % YTD vs LYTD en Otras Actividades De Servicios., identificando los 5 cantones con mayor aceleración y los 3 con mayor contracción acumulada.",
+    "medidas_dax": [
+      "YTD Total",
+      "LYTD Total",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-056",
+    "ventana_pbi": "YTD",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "KPI YTD Sectorial",
+    "titulo_corto": "KPI YTD Sectorial · Otras Actividades De Servicios.",
+    "prompt": "Calcula KPI YTD Valor y KPI YTD Var para Otras Actividades De Servicios. desagregado por TipoContribuyente (Sociedades vs. Personas Naturales) y señala alertas de desaceleración.",
+    "medidas_dax": [
+      "KPI YTD Valor",
+      "KPI YTD Var",
+      "Dif % YTD vs LYTD"
+    ]
+  },
+  {
+    "id": "PRM-057",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas., destacando la contribución porcentual del subsector líder 'Mantenimiento Y Reparación De Vehículos Automotores.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-058",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Descompone Monto Dinámico de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-059",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Industrias Manufactureras.",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Industrias Manufactureras., destacando la contribución porcentual del subsector líder 'Actividades De Impresión.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-060",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Industrias Manufactureras.",
+    "prompt": "Descompone Monto Dinámico de Industrias Manufactureras. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-061",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Agricultura, Ganadería, Silvicultura Y Pesca., destacando la contribución porcentual del subsector líder 'Actividades De Apoyo A La Agricultura.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-062",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Descompone Monto Dinámico de Agricultura, Ganadería, Silvicultura Y Pesca. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-063",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Transporte Y Almacenamiento.",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Transporte Y Almacenamiento., destacando la contribución porcentual del subsector líder 'Actividades De Mensajería.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-064",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Transporte Y Almacenamiento.",
+    "prompt": "Descompone Monto Dinámico de Transporte Y Almacenamiento. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-065",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Actividades Profesionales, Científic",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Actividades Profesionales, Científicas Y Técnicas., destacando la contribución porcentual del subsector líder 'Actividades De Arquitectura E Ingeniería Y Actividades Conexas De Consultoría Té'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-066",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Actividades Profesionales, Científic",
+    "prompt": "Descompone Monto Dinámico de Actividades Profesionales, Científicas Y Técnicas. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-067",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Actividades Financieras Y De Seguros",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Actividades Financieras Y De Seguros., destacando la contribución porcentual del subsector líder 'Actividades De Gestión De Fondos.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-068",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Actividades Financieras Y De Seguros",
+    "prompt": "Descompone Monto Dinámico de Actividades Financieras Y De Seguros. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-069",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Construcción.",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Construcción., destacando la contribución porcentual del subsector líder 'Construcción De Carreteras Y Líneas De Ferrocarril.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-070",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Construcción.",
+    "prompt": "Descompone Monto Dinámico de Construcción. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-071",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Actividades De Atención De La Salud ",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Actividades De Atención De La Salud Humana Y De Asistencia Social., destacando la contribución porcentual del subsector líder 'Actividades De Asistencia Social Sin Alojamiento Para Personas De Edad Y Persona'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-072",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Actividades De Atención De La Salud ",
+    "prompt": "Descompone Monto Dinámico de Actividades De Atención De La Salud Humana Y De Asistencia Social. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-073",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Explotación De Minas Y Canteras.",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Explotación De Minas Y Canteras., destacando la contribución porcentual del subsector líder 'Actividades De Apoyo Para La Explotación De Otras Minas Y Canteras.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-074",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Explotación De Minas Y Canteras.",
+    "prompt": "Descompone Monto Dinámico de Explotación De Minas Y Canteras. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-075",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Información Y Comunicación.",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Información Y Comunicación., destacando la contribución porcentual del subsector líder 'Actividades De Agencias De Noticias.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-076",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Información Y Comunicación.",
+    "prompt": "Descompone Monto Dinámico de Información Y Comunicación. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-077",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Actividades De Servicios Administrat",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Actividades De Servicios Administrativos Y De Apoyo., destacando la contribución porcentual del subsector líder 'Actividades Administrativas Y De Apoyo De Oficina Y Otras Actividades De Apoyo A'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-078",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Actividades De Servicios Administrat",
+    "prompt": "Descompone Monto Dinámico de Actividades De Servicios Administrativos Y De Apoyo. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-079",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado., destacando la contribución porcentual del subsector líder 'Fabricación De Gas; Distribución De Combustibles Gaseosos Por Tuberías.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-080",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Descompone Monto Dinámico de Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-081",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Actividades De Alojamiento Y De Serv",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Actividades De Alojamiento Y De Servicio De Comidas., destacando la contribución porcentual del subsector líder 'Actividades De Alojamiento Para Estancias Cortas.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-082",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Actividades De Alojamiento Y De Serv",
+    "prompt": "Descompone Monto Dinámico de Actividades De Alojamiento Y De Servicio De Comidas. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-083",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Tablero Principal KPIs Maestros",
+    "titulo_corto": "Tablero Principal KPIs Maestros · Otras Actividades De Servicios.",
+    "prompt": "Resume KPI Mes Valor, KPI Mes Var, KPI YTD Valor y KPI 12M Valor para Otras Actividades De Servicios., destacando la contribución porcentual del subsector líder 'Actividades De Asociaciones Empresariales Y De Empleadores.'.",
+    "medidas_dax": [
+      "KPI Mes Valor",
+      "KPI Mes Var",
+      "KPI YTD Valor",
+      "KPI 12M Valor"
+    ]
+  },
+  {
+    "id": "PRM-084",
+    "ventana_pbi": "Principal",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Estructura Operativa por Operación",
+    "titulo_corto": "Estructura Operativa por Operación · Otras Actividades De Servicios.",
+    "prompt": "Descompone Monto Dinámico de Otras Actividades De Servicios. por DimOperacion[NombreOperacion] (Total Ventas, Total Exportaciones, Total Compras e Importaciones) en el último corte anual.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Ult12 Ventas",
+      "Ult12 Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-085",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-086",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-087",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Industrias Manufactureras.",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Industrias Manufactureras., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-088",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Industrias Manufactureras.",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Industrias Manufactureras. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-089",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Agricultura, Ganadería, Silvicultura Y Pesca., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-090",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Agricultura, Ganadería, Silvicultura Y Pesca. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-091",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Transporte Y Almacenamiento.",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Transporte Y Almacenamiento., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-092",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Transporte Y Almacenamiento.",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Transporte Y Almacenamiento. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-093",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Actividades Profesionales, Científic",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Actividades Profesionales, Científicas Y Técnicas., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-094",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Actividades Profesionales, Científic",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Actividades Profesionales, Científicas Y Técnicas. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-095",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Actividades Financieras Y De Seguros",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Actividades Financieras Y De Seguros., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-096",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Actividades Financieras Y De Seguros",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Actividades Financieras Y De Seguros. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-097",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Construcción.",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Construcción., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-098",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Construcción.",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Construcción. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-099",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Actividades De Atención De La Salud ",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Actividades De Atención De La Salud Humana Y De Asistencia Social., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-100",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Actividades De Atención De La Salud ",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Actividades De Atención De La Salud Humana Y De Asistencia Social. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-101",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Explotación De Minas Y Canteras.",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Explotación De Minas Y Canteras., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-102",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Explotación De Minas Y Canteras.",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Explotación De Minas Y Canteras. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-103",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Información Y Comunicación.",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Información Y Comunicación., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-104",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Información Y Comunicación.",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Información Y Comunicación. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-105",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Actividades De Servicios Administrat",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Actividades De Servicios Administrativos Y De Apoyo., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-106",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Actividades De Servicios Administrat",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Actividades De Servicios Administrativos Y De Apoyo. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-107",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-108",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-109",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Actividades De Alojamiento Y De Serv",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Actividades De Alojamiento Y De Servicio De Comidas., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-110",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Actividades De Alojamiento Y De Serv",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Actividades De Alojamiento Y De Servicio De Comidas. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-111",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Mix Ventas vs. Exportaciones",
+    "titulo_corto": "Mix Ventas vs. Exportaciones · Otras Actividades De Servicios.",
+    "prompt": "Compara Total Ventas frente a Total Exportaciones (OperacionKey 1 vs. 2) en Otras Actividades De Servicios., identificando qué provincias sostienen el flujo exportador.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Ult12 Exportaciones",
+      "Total Ventas Exportaciones"
+    ]
+  },
+  {
+    "id": "PRM-112",
+    "ventana_pbi": "Categorías",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Dependencia de Importaciones",
+    "titulo_corto": "Dependencia de Importaciones · Otras Actividades De Servicios.",
+    "prompt": "Cuantifica la razón Total Compras Importaciones sobre Total Ventas en Otras Actividades De Servicios. para medir exposición cambiaria, arancelaria y logística en Ecuador.",
+    "medidas_dax": [
+      "Total Compras Importaciones",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-113",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Calcula Variacion Anual % de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-114",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-115",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Industrias Manufactureras.",
+    "prompt": "Calcula Variacion Anual % de Industrias Manufactureras. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-116",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Industrias Manufactureras.",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Industrias Manufactureras. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-117",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Calcula Variacion Anual % de Agricultura, Ganadería, Silvicultura Y Pesca. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-118",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Agricultura, Ganadería, Silvicultura Y Pesca. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-119",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Transporte Y Almacenamiento.",
+    "prompt": "Calcula Variacion Anual % de Transporte Y Almacenamiento. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-120",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Transporte Y Almacenamiento.",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Transporte Y Almacenamiento. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-121",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Actividades Profesionales, Científic",
+    "prompt": "Calcula Variacion Anual % de Actividades Profesionales, Científicas Y Técnicas. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-122",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Actividades Profesionales, Científic",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Actividades Profesionales, Científicas Y Técnicas. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-123",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Actividades Financieras Y De Seguros",
+    "prompt": "Calcula Variacion Anual % de Actividades Financieras Y De Seguros. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-124",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Actividades Financieras Y De Seguros",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Actividades Financieras Y De Seguros. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-125",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Construcción.",
+    "prompt": "Calcula Variacion Anual % de Construcción. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-126",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Construcción.",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Construcción. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-127",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Actividades De Atención De La Salud ",
+    "prompt": "Calcula Variacion Anual % de Actividades De Atención De La Salud Humana Y De Asistencia Social. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-128",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Actividades De Atención De La Salud ",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Actividades De Atención De La Salud Humana Y De Asistencia Social. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-129",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Explotación De Minas Y Canteras.",
+    "prompt": "Calcula Variacion Anual % de Explotación De Minas Y Canteras. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-130",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Explotación De Minas Y Canteras.",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Explotación De Minas Y Canteras. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-131",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Información Y Comunicación.",
+    "prompt": "Calcula Variacion Anual % de Información Y Comunicación. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-132",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Información Y Comunicación.",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Información Y Comunicación. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-133",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Actividades De Servicios Administrat",
+    "prompt": "Calcula Variacion Anual % de Actividades De Servicios Administrativos Y De Apoyo. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-134",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Actividades De Servicios Administrat",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Actividades De Servicios Administrativos Y De Apoyo. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-135",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Calcula Variacion Anual % de Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-136",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-137",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Actividades De Alojamiento Y De Serv",
+    "prompt": "Calcula Variacion Anual % de Actividades De Alojamiento Y De Servicio De Comidas. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-138",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Actividades De Alojamiento Y De Serv",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Actividades De Alojamiento Y De Servicio De Comidas. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-139",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Descomposición YoY por Provincia",
+    "titulo_corto": "Descomposición YoY por Provincia · Otras Actividades De Servicios.",
+    "prompt": "Calcula Variacion Anual % de Otras Actividades De Servicios. por DimUbicacion[Provincia] entre 2023 y 2025 y construye el ranking de aporte neto al crecimiento nacional.",
+    "medidas_dax": [
+      "Variacion Anual %",
+      "Monto Dinámico"
+    ]
+  },
+  {
+    "id": "PRM-140",
+    "ventana_pbi": "Variación Anual",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Ciclo Anual 2021–2025",
+    "titulo_corto": "Ciclo Anual 2021–2025 · Otras Actividades De Servicios.",
+    "prompt": "Traza la trayectoria anual de Monto Dinámico y Variacion Anual % en Otras Actividades De Servicios. desde 2021 hasta 2025 distinguiendo Sociedades y Personas Naturales.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Variacion Anual %"
+    ]
+  },
+  {
+    "id": "PRM-141",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-142",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-143",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Industrias Manufactureras.",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Industrias Manufactureras. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-144",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Industrias Manufactureras.",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Industrias Manufactureras. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-145",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Agricultura, Ganadería, Silvicultura Y Pesca. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-146",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Agricultura, Ganadería, Silvicultura Y Pesca. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-147",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Transporte Y Almacenamiento.",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Transporte Y Almacenamiento. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-148",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Transporte Y Almacenamiento.",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Transporte Y Almacenamiento. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-149",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Actividades Profesionales, Científic",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Actividades Profesionales, Científicas Y Técnicas. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-150",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Actividades Profesionales, Científic",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Actividades Profesionales, Científicas Y Técnicas. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-151",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Actividades Financieras Y De Seguros",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Actividades Financieras Y De Seguros. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-152",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Actividades Financieras Y De Seguros",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Actividades Financieras Y De Seguros. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-153",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Construcción.",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Construcción. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-154",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Construcción.",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Construcción. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-155",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Actividades De Atención De La Salud ",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Actividades De Atención De La Salud Humana Y De Asistencia Social. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-156",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Actividades De Atención De La Salud ",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Actividades De Atención De La Salud Humana Y De Asistencia Social. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-157",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Explotación De Minas Y Canteras.",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Explotación De Minas Y Canteras. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-158",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Explotación De Minas Y Canteras.",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Explotación De Minas Y Canteras. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-159",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Información Y Comunicación.",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Información Y Comunicación. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-160",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Información Y Comunicación.",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Información Y Comunicación. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-161",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Actividades De Servicios Administrat",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Actividades De Servicios Administrativos Y De Apoyo. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-162",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Actividades De Servicios Administrat",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Actividades De Servicios Administrativos Y De Apoyo. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-163",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-164",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-165",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Actividades De Alojamiento Y De Serv",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Actividades De Alojamiento Y De Servicio De Comidas. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-166",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Actividades De Alojamiento Y De Serv",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Actividades De Alojamiento Y De Servicio De Comidas. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-167",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Momentum Últimos 12 Meses",
+    "titulo_corto": "Momentum Últimos 12 Meses · Otras Actividades De Servicios.",
+    "prompt": "Analiza Ult12 Ms y Variacion%Ult12 en Otras Actividades De Servicios. desglosado por MesAnio para detectar puntos de inflexión recientes frente al año móvil previo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "KPI 12M Var"
+    ]
+  },
+  {
+    "id": "PRM-168",
+    "ventana_pbi": "VariaciónAnual 12Ult Meses",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Velocidad Cantonal 12M",
+    "titulo_corto": "Velocidad Cantonal 12M · Otras Actividades De Servicios.",
+    "prompt": "Identifica los 10 cantones (ProvinciaCanton) con mayor Variacion%Ult12 dentro de Otras Actividades De Servicios. filtrando volúmenes relevantes en Ult12 Ventas.",
+    "medidas_dax": [
+      "Variacion%Ult12",
+      "Ult12 Ventas"
+    ]
+  },
+  {
+    "id": "PRM-169",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-170",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Industrias Manufactureras.",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Industrias Manufactureras. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-171",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Agricultura, Ganadería, Silvicultura Y Pesca. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-172",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Transporte Y Almacenamiento.",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Transporte Y Almacenamiento. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-173",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Actividades Profesionales, Científic",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Actividades Profesionales, Científicas Y Técnicas. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-174",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Actividades Financieras Y De Seguros",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Actividades Financieras Y De Seguros. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-175",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Construcción.",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Construcción. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-176",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Actividades De Atención De La Salud ",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Actividades De Atención De La Salud Humana Y De Asistencia Social. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-177",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Explotación De Minas Y Canteras.",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Explotación De Minas Y Canteras. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-178",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Información Y Comunicación.",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Información Y Comunicación. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-179",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Actividades De Servicios Administrat",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Actividades De Servicios Administrativos Y De Apoyo. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-180",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-181",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Actividades De Alojamiento Y De Serv",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Actividades De Alojamiento Y De Servicio De Comidas. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-182",
+    "ventana_pbi": "Top 20",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Concentración Pareto Top 20",
+    "titulo_corto": "Concentración Pareto Top 20 · Otras Actividades De Servicios.",
+    "prompt": "Calcula el peso acumulado del Top 20 de empresas (DimEmpresaDetalle[RUC_NombreEmpresa]) dentro de Otras Actividades De Servicios. en Monto Dinámico y evalúa el riesgo de concentración.",
+    "medidas_dax": [
+      "Monto Dinámico",
+      "Total Ventas Reales"
+    ]
+  },
+  {
+    "id": "PRM-183",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-184",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Industrias Manufactureras.",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Industrias Manufactureras. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-185",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Agricultura, Ganadería, Silvicultura Y Pesca. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-186",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Transporte Y Almacenamiento.",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Transporte Y Almacenamiento. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-187",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Actividades Profesionales, Científic",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Actividades Profesionales, Científicas Y Técnicas. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-188",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Actividades Financieras Y De Seguros",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Actividades Financieras Y De Seguros. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-189",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Construcción.",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Construcción. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-190",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Actividades De Atención De La Salud ",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Actividades De Atención De La Salud Humana Y De Asistencia Social. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-191",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Explotación De Minas Y Canteras.",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Explotación De Minas Y Canteras. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-192",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Información Y Comunicación.",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Información Y Comunicación. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-193",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Actividades De Servicios Administrat",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Actividades De Servicios Administrativos Y De Apoyo. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-194",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-195",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Actividades De Alojamiento Y De Serv",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Actividades De Alojamiento Y De Servicio De Comidas. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-196",
+    "ventana_pbi": "Top 20 Ult 12 Meses",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Líderes Móviles 12M",
+    "titulo_corto": "Líderes Móviles 12M · Otras Actividades De Servicios.",
+    "prompt": "Genera el Top 20 Ult 12 Meses en Otras Actividades De Servicios. ordenando por Ult12 Ventas y Variacion%Ult12, resaltando qué empresas ganaron o perdieron cuota en el último año móvil.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Variacion%Ult12"
+    ]
+  },
+  {
+    "id": "PRM-197",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-198",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Industrias Manufactureras.",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Industrias Manufactureras. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-199",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Agricultura, Ganadería, Silvicultura Y Pesca. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-200",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Transporte Y Almacenamiento.",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Transporte Y Almacenamiento. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-201",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Actividades Profesionales, Científic",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Actividades Profesionales, Científicas Y Técnicas. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-202",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Actividades Financieras Y De Seguros",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Actividades Financieras Y De Seguros. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-203",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Construcción.",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Construcción. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-204",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Actividades De Atención De La Salud ",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Actividades De Atención De La Salud Humana Y De Asistencia Social. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-205",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Explotación De Minas Y Canteras.",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Explotación De Minas Y Canteras. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-206",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Información Y Comunicación.",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Información Y Comunicación. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-207",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Actividades De Servicios Administrat",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Actividades De Servicios Administrativos Y De Apoyo. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-208",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-209",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Actividades De Alojamiento Y De Serv",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Actividades De Alojamiento Y De Servicio De Comidas. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-210",
+    "ventana_pbi": "Margen Bruto Mensual",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Estacionalidad de Margen Mensual",
+    "titulo_corto": "Estacionalidad de Margen Mensual · Otras Actividades De Servicios.",
+    "prompt": "Analiza la evolución mes a mes (NombreMes) de % Margen Operativo en Otras Actividades De Servicios. para identificar meses de compresión de márgenes y picos de rentabilidad.",
+    "medidas_dax": [
+      "% Margen Operativo",
+      "KPI Mes Valor"
+    ]
+  },
+  {
+    "id": "PRM-211",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-212",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Industrias Manufactureras.",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Industrias Manufactureras. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-213",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Agricultura, Ganadería, Silvicultura Y Pesca. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-214",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Transporte Y Almacenamiento.",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Transporte Y Almacenamiento. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-215",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Actividades Profesionales, Científic",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Actividades Profesionales, Científicas Y Técnicas. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-216",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Actividades Financieras Y De Seguros",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Actividades Financieras Y De Seguros. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-217",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Construcción.",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Construcción. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-218",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Actividades De Atención De La Salud ",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Actividades De Atención De La Salud Humana Y De Asistencia Social. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-219",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Explotación De Minas Y Canteras.",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Explotación De Minas Y Canteras. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-220",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Información Y Comunicación.",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Información Y Comunicación. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-221",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Actividades De Servicios Administrat",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Actividades De Servicios Administrativos Y De Apoyo. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-222",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-223",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Actividades De Alojamiento Y De Serv",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Actividades De Alojamiento Y De Servicio De Comidas. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-224",
+    "ventana_pbi": "Margen Bruto AE",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Matriz BCG (Margen vs. Crecimiento)",
+    "titulo_corto": "Matriz BCG (Margen vs. Crecimiento) · Otras Actividades De Servicios.",
+    "prompt": "Cruza Margen Bruto Scatter (% Margen Operativo), Variacion%Ult12 y Tamaño Burbuja Scatter dentro de Otras Actividades De Servicios. para clasificar sus subsectores en Estrellas, Vacas Lecheras, Interrogantes y Riesgo.",
+    "medidas_dax": [
+      "Margen Bruto Scatter",
+      "Variacion%Ult12",
+      "Tamaño Burbuja Scatter"
+    ]
+  },
+  {
+    "id": "PRM-225",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Compara Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-226",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Industrias Manufactureras.",
+    "prompt": "Compara Industrias Manufactureras. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-227",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Compara Agricultura, Ganadería, Silvicultura Y Pesca. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-228",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Transporte Y Almacenamiento.",
+    "prompt": "Compara Transporte Y Almacenamiento. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-229",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Actividades Profesionales, Científic",
+    "prompt": "Compara Actividades Profesionales, Científicas Y Técnicas. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-230",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Actividades Financieras Y De Seguros",
+    "prompt": "Compara Actividades Financieras Y De Seguros. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-231",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Construcción.",
+    "prompt": "Compara Construcción. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-232",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Actividades De Atención De La Salud ",
+    "prompt": "Compara Actividades De Atención De La Salud Humana Y De Asistencia Social. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-233",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Explotación De Minas Y Canteras.",
+    "prompt": "Compara Explotación De Minas Y Canteras. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-234",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Información Y Comunicación.",
+    "prompt": "Compara Información Y Comunicación. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-235",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Actividades De Servicios Administrat",
+    "prompt": "Compara Actividades De Servicios Administrativos Y De Apoyo. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-236",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Compara Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-237",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Actividades De Alojamiento Y De Serv",
+    "prompt": "Compara Actividades De Alojamiento Y De Servicio De Comidas. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-238",
+    "ventana_pbi": "Análisis Por Sector CIIU 1",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Benchmark Intersectorial Nivel 1",
+    "titulo_corto": "Benchmark Intersectorial Nivel 1 · Otras Actividades De Servicios.",
+    "prompt": "Compara Otras Actividades De Servicios. frente al promedio nacional de DimCIIU[Nivel1_Descripcion] en Ult12 Ms, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-239",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Desagrega Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. por DimCIIU[Nivel4_Descripcion] (destacando 'Mantenimiento Y Reparación De Vehículos Automotores.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-240",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Industrias Manufactureras.",
+    "prompt": "Desagrega Industrias Manufactureras. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Impresión.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-241",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Desagrega Agricultura, Ganadería, Silvicultura Y Pesca. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Apoyo A La Agricultura.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-242",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Transporte Y Almacenamiento.",
+    "prompt": "Desagrega Transporte Y Almacenamiento. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Mensajería.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-243",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Actividades Profesionales, Científic",
+    "prompt": "Desagrega Actividades Profesionales, Científicas Y Técnicas. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Arquitectura E Ingeniería Y Actividades Conexas De Consultoría Té') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-244",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Actividades Financieras Y De Seguros",
+    "prompt": "Desagrega Actividades Financieras Y De Seguros. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Gestión De Fondos.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-245",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Construcción.",
+    "prompt": "Desagrega Construcción. por DimCIIU[Nivel4_Descripcion] (destacando 'Construcción De Carreteras Y Líneas De Ferrocarril.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-246",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Actividades De Atención De La Salud ",
+    "prompt": "Desagrega Actividades De Atención De La Salud Humana Y De Asistencia Social. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Asistencia Social Sin Alojamiento Para Personas De Edad Y Persona') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-247",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Explotación De Minas Y Canteras.",
+    "prompt": "Desagrega Explotación De Minas Y Canteras. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Apoyo Para La Explotación De Otras Minas Y Canteras.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-248",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Información Y Comunicación.",
+    "prompt": "Desagrega Información Y Comunicación. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Agencias De Noticias.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-249",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Actividades De Servicios Administrat",
+    "prompt": "Desagrega Actividades De Servicios Administrativos Y De Apoyo. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades Administrativas Y De Apoyo De Oficina Y Otras Actividades De Apoyo A') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-250",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Desagrega Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado. por DimCIIU[Nivel4_Descripcion] (destacando 'Fabricación De Gas; Distribución De Combustibles Gaseosos Por Tuberías.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-251",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Actividades De Alojamiento Y De Serv",
+    "prompt": "Desagrega Actividades De Alojamiento Y De Servicio De Comidas. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Alojamiento Para Estancias Cortas.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-252",
+    "ventana_pbi": "Análisis Por Sector CIIU 4",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Radiografía Subsector Nivel 4",
+    "titulo_corto": "Radiografía Subsector Nivel 4 · Otras Actividades De Servicios.",
+    "prompt": "Desagrega Otras Actividades De Servicios. por DimCIIU[Nivel4_Descripcion] (destacando 'Actividades De Asociaciones Empresariales Y De Empleadores.') para detectar los 8 subsectores con mejor combinación de volumen Ult12 Ms y Variacion%Ult12.",
+    "medidas_dax": [
+      "Ult12 Ms",
+      "Variacion%Ult12",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-253",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Comercio Al Por Mayor Y Al Por Menor",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-254",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Industrias Manufactureras.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Industrias Manufactureras.",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Industrias Manufactureras., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-255",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Agricultura, Ganadería, Silvicultura",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Agricultura, Ganadería, Silvicultura Y Pesca., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-256",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Transporte Y Almacenamiento.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Transporte Y Almacenamiento.",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Transporte Y Almacenamiento., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-257",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Actividades Profesionales, Científic",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Actividades Profesionales, Científicas Y Técnicas., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-258",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Actividades Financieras Y De Seguros",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Actividades Financieras Y De Seguros., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-259",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Construcción.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Construcción.",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Construcción., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-260",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Actividades De Atención De La Salud Humana Y De Asistencia Social.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Actividades De Atención De La Salud ",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Actividades De Atención De La Salud Humana Y De Asistencia Social., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-261",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Explotación De Minas Y Canteras.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Explotación De Minas Y Canteras.",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Explotación De Minas Y Canteras., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-262",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Información Y Comunicación.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Información Y Comunicación.",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Información Y Comunicación., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-263",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Actividades De Servicios Administrativos Y De Apoyo.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Actividades De Servicios Administrat",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Actividades De Servicios Administrativos Y De Apoyo., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-264",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Suministro De Electricidad, Gas, Vap",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Suministro De Electricidad, Gas, Vapor Y Aire Acondicionado., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-265",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Actividades De Alojamiento Y De Servicio De Comidas.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Actividades De Alojamiento Y De Serv",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Actividades De Alojamiento Y De Servicio De Comidas., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-266",
+    "ventana_pbi": "Por Empresa",
+    "macrosector_ciiu": "Otras Actividades De Servicios.",
+    "tipo_cruce": "Ejecución Real vs. Pronóstico",
+    "titulo_corto": "Ejecución Real vs. Pronóstico · Otras Actividades De Servicios.",
+    "prompt": "Evalúa Total Ventas Reales frente a Total Pronosticos y Ventas Reales vs Pronosticos en las empresas clave de Otras Actividades De Servicios., priorizando brechas negativas > 5%.",
+    "medidas_dax": [
+      "Total Ventas Reales",
+      "Total Pronosticos",
+      "Ventas Reales vs Pronosticos"
+    ]
+  },
+  {
+    "id": "PRM-267",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Todos los Macrosectores (Nacional)",
+    "tipo_cruce": "Zoom Territorial · Pichincha",
+    "titulo_corto": "Radiografía Provincial: Pichincha",
+    "prompt": "Realiza un diagnóstico integral de la provincia de Pichincha (DimUbicacion[Provincia]) cruzando los 5 macrosectores CIIU líderes en Ult12 Ventas, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-268",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Todos los Macrosectores (Nacional)",
+    "tipo_cruce": "Zoom Territorial · Guayas",
+    "titulo_corto": "Radiografía Provincial: Guayas",
+    "prompt": "Realiza un diagnóstico integral de la provincia de Guayas (DimUbicacion[Provincia]) cruzando los 5 macrosectores CIIU líderes en Ult12 Ventas, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-269",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Todos los Macrosectores (Nacional)",
+    "tipo_cruce": "Zoom Territorial · Azuay",
+    "titulo_corto": "Radiografía Provincial: Azuay",
+    "prompt": "Realiza un diagnóstico integral de la provincia de Azuay (DimUbicacion[Provincia]) cruzando los 5 macrosectores CIIU líderes en Ult12 Ventas, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-270",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Todos los Macrosectores (Nacional)",
+    "tipo_cruce": "Zoom Territorial · Manabí",
+    "titulo_corto": "Radiografía Provincial: Manabí",
+    "prompt": "Realiza un diagnóstico integral de la provincia de Manabí (DimUbicacion[Provincia]) cruzando los 5 macrosectores CIIU líderes en Ult12 Ventas, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-271",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Todos los Macrosectores (Nacional)",
+    "tipo_cruce": "Zoom Territorial · El Oro",
+    "titulo_corto": "Radiografía Provincial: El Oro",
+    "prompt": "Realiza un diagnóstico integral de la provincia de El Oro (DimUbicacion[Provincia]) cruzando los 5 macrosectores CIIU líderes en Ult12 Ventas, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-272",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Todos los Macrosectores (Nacional)",
+    "tipo_cruce": "Zoom Territorial · Tungurahua",
+    "titulo_corto": "Radiografía Provincial: Tungurahua",
+    "prompt": "Realiza un diagnóstico integral de la provincia de Tungurahua (DimUbicacion[Provincia]) cruzando los 5 macrosectores CIIU líderes en Ult12 Ventas, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-273",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Todos los Macrosectores (Nacional)",
+    "tipo_cruce": "Zoom Territorial · Los Ríos",
+    "titulo_corto": "Radiografía Provincial: Los Ríos",
+    "prompt": "Realiza un diagnóstico integral de la provincia de Los Ríos (DimUbicacion[Provincia]) cruzando los 5 macrosectores CIIU líderes en Ult12 Ventas, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  },
+  {
+    "id": "PRM-274",
+    "ventana_pbi": "Consolidado",
+    "macrosector_ciiu": "Todos los Macrosectores (Nacional)",
+    "tipo_cruce": "Zoom Territorial · Santo Domingo de los Tsáchilas",
+    "titulo_corto": "Radiografía Provincial: Santo Domingo de los Tsáchilas",
+    "prompt": "Realiza un diagnóstico integral de la provincia de Santo Domingo de los Tsáchilas (DimUbicacion[Provincia]) cruzando los 5 macrosectores CIIU líderes en Ult12 Ventas, Dif % YTD vs LYTD y % Margen Operativo.",
+    "medidas_dax": [
+      "Ult12 Ventas",
+      "Dif % YTD vs LYTD",
+      "% Margen Operativo"
+    ]
+  }
+]

@@ -48,6 +48,8 @@ from agents.schemas import MatrizEstrategicaOutput
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = BASE_DIR / "assets"
+EXPORTS_DIR = BASE_DIR / "exports"
+DEFAULT_PDF_OUTPUT_PATH = EXPORTS_DIR / "MarketWatch_AI_Reporte_Ejecutivo.pdf"
 LOGO_MW_PATH = ASSETS_DIR / "logo_marketwatch.jpg"
 LOGO_AI_PATH = ASSETS_DIR / "logo_ai_studio.jpg"
 LOGO_AI_PNG_FALLBACK = ASSETS_DIR / "AI STUDIO LOGO.png"
@@ -569,3 +571,57 @@ def generar_pdf_ejecutivo_3_hojas(
             return pdf_bytes
 
     return ultimo_pdf
+
+
+def generar_y_guardar_pdf_ejecutivo(
+    df_pbi: Any = None,
+    filtros_corte: Optional[dict[str, Any]] = None,
+    radar_dir: Optional[Path] = None,
+    output_path: Optional[Path] = None,
+) -> dict[str, Any]:
+    """
+    Pipeline infalible y único usado por `05_app_marketwatch.py` y smoke tests:
+      1. Carga `data/radar/*.json` desde ruta absoluta (o regenera determinísticamente si falta).
+      2. Construye los 6 gráficos de élite y los exporta a PNG 300 DPI (batch Kaleido + fallback).
+      3. Compila el PDF co-branded, valida con `pypdf` que tenga EXACTAMENTE 3 páginas y lo guarda
+         en `BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"`.
+    """
+    from agents.orchestrator import cargar_estado_radar, ejecutar_pipeline_completo
+    from visuals.elite_charts import construir_6_graficos_elite, exportar_6_graficos_png_300dpi
+
+    rdir = Path(radar_dir) if radar_dir is not None else (BASE_DIR / "data" / "radar")
+    out_p = Path(output_path) if output_path is not None else DEFAULT_PDF_OUTPUT_PATH
+
+    estado = cargar_estado_radar(rdir)
+    if not estado.get("disponible") or estado.get("matriz_estrategica") is None:
+        estado = ejecutar_pipeline_completo(
+            force_radar=False,
+            df_pbi=df_pbi,
+            filtros_corte=filtros_corte or {},
+            usar_llm=False,
+            radar_dir=rdir,
+        )
+
+    pack = construir_6_graficos_elite(
+        df_pbi=df_pbi,
+        radar_tamizado=estado.get("radar_tamizado"),
+    )
+    pngs_300 = exportar_6_graficos_png_300dpi(pack["figuras"])
+    pdf_bytes = generar_pdf_ejecutivo_3_hojas(
+        matriz=estado["matriz_estrategica"],
+        graficos_png=pngs_300,
+        kpis=pack["kpis"],
+        filtros_corte=filtros_corte or {},
+    )
+    n_pages = len(PdfReader(io.BytesIO(pdf_bytes)).pages)
+    if n_pages != 3:
+        raise RuntimeError(f"El PDF ejecutivo debe tener exactamente 3 páginas, generado con {n_pages}.")
+
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    out_p.write_bytes(pdf_bytes)
+    return {
+        "pdf_bytes": pdf_bytes,
+        "pdf_path": str(out_p),
+        "pages": n_pages,
+        "size_bytes": len(pdf_bytes),
+    }

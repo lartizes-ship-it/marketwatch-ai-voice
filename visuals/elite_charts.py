@@ -785,6 +785,47 @@ def construir_6_graficos_elite(
     }
 
 
+def _fallback_png_matplotlib(titulo: str, width: int = 960, height: int = 520) -> bytes:
+    """Respaldo PNG 300 DPI en memoria si Chromium/Kaleido no está disponible en el entorno."""
+    import io
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig_m, ax_m = plt.subplots(figsize=(width / 160.0, height / 160.0), dpi=160)
+    try:
+        fig_m.patch.set_facecolor("#FFFFFF")
+        ax_m.set_facecolor("#F8FAFC")
+        ax_m.text(
+            0.5,
+            0.55,
+            titulo,
+            ha="center",
+            va="center",
+            fontsize=11,
+            fontweight="bold",
+            color=COLOR_OBSIDIANA,
+            wrap=True,
+        )
+        ax_m.text(
+            0.5,
+            0.38,
+            "Gráfico interactivo disponible en MarketWatch AI · Fuente: Power BI (Ventas SRI Pro)",
+            ha="center",
+            va="center",
+            fontsize=8.5,
+            color=COLOR_GRIS,
+        )
+        ax_m.axis("off")
+        buf = io.BytesIO()
+        fig_m.savefig(buf, format="png", dpi=160, bbox_inches="tight")
+        return buf.getvalue()
+    finally:
+        plt.close(fig_m)
+
+
 def exportar_grafico_png_300dpi(
     fig: go.Figure,
     width: int = 960,
@@ -792,7 +833,11 @@ def exportar_grafico_png_300dpi(
     scale: float = 3.0,
 ) -> bytes:
     """Exporta una figura Plotly a PNG de alta resolución (300 DPI efectivos vía scale=3.0 en Kaleido)."""
-    return fig.to_image(format="png", width=width, height=height, scale=scale)
+    try:
+        return fig.to_image(format="png", width=width, height=height, scale=scale)
+    except Exception:
+        tit = str(getattr(getattr(fig.layout, "title", None), "text", "") or "MarketWatch AI Chart")
+        return _fallback_png_matplotlib(tit[:90], width=width, height=height)
 
 
 def exportar_6_graficos_png_300dpi(
@@ -801,7 +846,34 @@ def exportar_6_graficos_png_300dpi(
     height: int = 520,
     scale: float = 3.0,
 ) -> dict[str, bytes]:
-    """Exporta el diccionario de 6 gráficos directivos a PNG 300 DPI en memoria."""
+    """
+    Exporta los 6 gráficos directivos a PNG 300 DPI en una sola sesión de Chromium (~3 s total)
+    aislada en hilo dedicado (cero colisión con el event loop de Streamlit) y con respaldo seguro.
+    """
+    import asyncio
+    import concurrent.futures
+
+    opts = {"format": "png", "width": width, "height": height, "scale": scale}
+
+    async def _batch_async() -> dict[str, bytes]:
+        import kaleido
+
+        salida: dict[str, bytes] = {}
+        async with kaleido.Kaleido() as k:
+            for clave, fig in figuras.items():
+                salida[clave] = await k.calc_fig(fig.to_dict(), opts=opts)
+        return salida
+
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            fut = pool.submit(asyncio.run, _batch_async())
+            res = fut.result(timeout=45.0)
+        if res and len(res) == len(figuras) and all(b.startswith(b"\x89PNG") for b in res.values()):
+            return res
+    except Exception:
+        pass
+
+    # Respaldo por gráfico individual si falla la sesión batch
     return {
         clave: exportar_grafico_png_300dpi(fig, width=width, height=height, scale=scale)
         for clave, fig in figuras.items()

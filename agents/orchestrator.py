@@ -37,6 +37,7 @@ def cargar_estado_radar(radar_dir: Path = RADAR_DIR) -> dict[str, Any]:
     """
     estado: dict[str, Any] = {
         "disponible": False,
+        "error": None,
         "necesita_actualizacion": necesita_actualizacion_radar(radar_dir / "01_radar_raw.json"),
         "radar_raw": None,
         "radar_tamizado": None,
@@ -61,8 +62,9 @@ def cargar_estado_radar(radar_dir: Path = RADAR_DIR) -> dict[str, Any]:
             estado[k] is not None
             for k in ("radar_raw", "radar_tamizado", "fusion_evidencia", "matriz_estrategica")
         )
-    except Exception:
+    except Exception as exc:
         estado["disponible"] = False
+        estado["error"] = f"{type(exc).__name__}: {exc}"
 
     return estado
 

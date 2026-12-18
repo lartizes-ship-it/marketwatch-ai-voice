@@ -430,13 +430,47 @@ def cargar_biblioteca_prompts() -> list[dict[str, Any]]:
         return []
 
 
+def _mtime_modulos_fase2() -> float:
+    rutas = [
+        BASE_DIR / "agents" / "schemas.py",
+        BASE_DIR / "agents" / "agent_04_estrategia.py",
+        BASE_DIR / "agents" / "orchestrator.py",
+        BASE_DIR / "visuals" / "elite_charts.py",
+        BASE_DIR / "reports" / "pdf_generator_elite.py",
+    ]
+    return max((r.stat().st_mtime for r in rutas if r.exists()), default=0.0)
+
+
 @st.cache_resource(show_spinner=False)
-def cargar_modulos_fase2() -> dict[str, Any]:
-    """Carga desacoplada de los módulos Fase 2 (Orquestador, 6 Gráficos Élite y PDF 3 Hojas)."""
+def cargar_modulos_fase2(fase2_mtime: float = 0.0) -> dict[str, Any]:
+    """Carga desacoplada de los módulos Fase 2 con recarga automática ante cambios en disco."""
+    _ = fase2_mtime
+    import importlib
+
     if str(BASE_DIR) not in sys.path:
         sys.path.insert(0, str(BASE_DIR))
+    for mod_name in (
+        "agents.schemas",
+        "agents.pbi_schema",
+        "agents.agent_01_radar",
+        "agents.agent_02_tamizado",
+        "agents.agent_03_fusion",
+        "agents.agent_04_estrategia",
+        "agents.orchestrator",
+        "visuals.elite_charts",
+        "reports.pdf_generator_elite",
+    ):
+        if mod_name in sys.modules:
+            try:
+                importlib.reload(sys.modules[mod_name])
+            except Exception:
+                pass
     from agents.orchestrator import cargar_estado_radar, ejecutar_pipeline_completo
-    from reports.pdf_generator_elite import generar_pdf_ejecutivo_3_hojas
+    from reports.pdf_generator_elite import (
+        DEFAULT_PDF_OUTPUT_PATH,
+        generar_pdf_ejecutivo_3_hojas,
+        generar_y_guardar_pdf_ejecutivo,
+    )
     from visuals.elite_charts import construir_6_graficos_elite, exportar_6_graficos_png_300dpi
 
     return {
@@ -445,6 +479,8 @@ def cargar_modulos_fase2() -> dict[str, Any]:
         "construir_6_graficos_elite": construir_6_graficos_elite,
         "exportar_6_graficos_png_300dpi": exportar_6_graficos_png_300dpi,
         "generar_pdf_ejecutivo_3_hojas": generar_pdf_ejecutivo_3_hojas,
+        "generar_y_guardar_pdf_ejecutivo": generar_y_guardar_pdf_ejecutivo,
+        "DEFAULT_PDF_OUTPUT_PATH": DEFAULT_PDF_OUTPUT_PATH,
     }
 
 
@@ -1419,6 +1455,9 @@ _DEFAULTS_STATE: dict[str, Any] = {
     "pbi_refresh_nonce": 0,
     "temp_dax_val": 0.0,
     "temp_voz_val": 0.3,
+    "pdf_ejecutivo_bytes": None,
+    "pdf_ejecutivo_path": str(BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"),
+    "pdf_ejecutivo_pages": None,
 }
 for _k, _v in _DEFAULTS_STATE.items():
     if _k not in st.session_state:
@@ -2232,20 +2271,41 @@ with st.container(border=True):
 
 # ===========================================================================
 # BLOQUE 4 — PANEL ANALÍTICO: 6 GRÁFICOS EN VIVO (3 FILAS × 2 COLUMNAS, height=480)
-#            + INTELIGENCIA MULTI-AGENTE + MATRIZ PONDERADA + PDF 3 HOJAS (300 DPI)
 # ===========================================================================
+RADAR_DIR_ABS = BASE_DIR / "data" / "radar"
+PDF_EXPORT_ABS = BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"
+
 activo = st.session_state.turno_activo
+f2_mods = None
+estado_radar: dict[str, Any] = {"disponible": False, "error": None}
+df_pbi_activo = (
+    (activo.get("payload") or {}).get("df_numerico")
+    if isinstance(activo, dict)
+    else None
+)
+pack_elite: Optional[dict[str, Any]] = None
+
 try:
-    f2_mods = cargar_modulos_fase2()
-    estado_radar = f2_mods["cargar_estado_radar"]()
-    df_pbi_activo = (
-        (activo.get("payload") or {}).get("df_numerico")
-        if isinstance(activo, dict)
-        else None
+    f2_mods = cargar_modulos_fase2(_mtime_modulos_fase2())
+    estado_radar = f2_mods["cargar_estado_radar"](RADAR_DIR_ABS)
+    if estado_radar.get("error"):
+        st.error(f"Error leyendo caché de Radar en {RADAR_DIR_ABS}: {estado_radar['error']}")
+    if not estado_radar.get("disponible"):
+        estado_radar = f2_mods["ejecutar_pipeline_completo"](
+            force_radar=False,
+            df_pbi=df_pbi_activo,
+            filtros_corte=st.session_state.pbi_filtros_sync or {},
+            usar_llm=False,
+            radar_dir=RADAR_DIR_ABS,
+        )
+
+    pack_elite = f2_mods["construir_6_graficos_elite"](
+        df_pbi=df_pbi_activo,
+        radar_tamizado=estado_radar.get("radar_tamizado"),
     )
 
     with st.container(border=True):
-        rh_l, rh_r1, rh_r2, rh_r3 = st.columns([2.6, 1.15, 1.25, 1.35], vertical_alignment="center")
+        rh_l, rh_r1, rh_r2, rh_r3 = st.columns([2.4, 1.15, 1.3, 1.45], vertical_alignment="center")
         with rh_l:
             fecha_rad = (
                 estado_radar["radar_raw"].fecha_corte
@@ -2258,7 +2318,7 @@ try:
                 else 0
             )
             st.html(
-                f'<div class="mw-section-title" style="margin:0;">📊 Panel Analítico — 6 Gráficos en Vivo · Inteligencia Multi-Agente</div>'
+                f'<div class="mw-section-title" style="margin:0;">📊 Panel Analítico — 6 Gráficos en Vivo (3×2 · 300 DPI)</div>'
                 f'<div style="font-size:0.80rem; color:#475569;">Corte Radar Quincenal: <b>{html.escape(str(fecha_rad))}</b> · '
                 f'Alertas verificadas (≥7.0): <b>{n_aprob}</b> · Separación probatoria <code>[DATO DURO PBI/SRI]</code> vs. <code>[CONTEXTO RADAR VERIFICADO]</code></div>'
             )
@@ -2270,6 +2330,7 @@ try:
                         df_pbi=df_pbi_activo,
                         filtros_corte=st.session_state.pbi_filtros_sync or {},
                         usar_llm=True,
+                        radar_dir=RADAR_DIR_ABS,
                     )
                 st.rerun()
         with rh_r2:
@@ -2292,27 +2353,57 @@ try:
                 else:
                     st.warning("Ejecuta 'Actualizar Radar' primero para sintetizar el resumen ejecutivo.")
         with rh_r3:
-            if st.button("📄 Preparar PDF 3 Hojas (300 DPI)", type="primary", width="stretch", key="btn_prep_pdf3_f2"):
-                if not estado_radar.get("disponible"):
-                    estado_radar = f2_mods["ejecutar_pipeline_completo"](
-                        force_radar=False,
-                        df_pbi=df_pbi_activo,
-                        filtros_corte=st.session_state.pbi_filtros_sync or {},
-                        usar_llm=False,
-                    )
-                with st.spinner("Renderizando 6 gráficos en 300 DPI (Kaleido) y PDF editorial de 3 hojas..."):
-                    pack_pdf = f2_mods["construir_6_graficos_elite"](
-                        df_pbi=df_pbi_activo,
-                        radar_tamizado=estado_radar.get("radar_tamizado"),
-                    )
-                    pngs_300 = f2_mods["exportar_6_graficos_png_300dpi"](pack_pdf["figuras"])
-                    pdf3_bytes = f2_mods["generar_pdf_ejecutivo_3_hojas"](
-                        matriz=estado_radar["matriz_estrategica"],
-                        graficos_png=pngs_300,
-                        kpis=pack_pdf["kpis"],
-                        filtros_corte=st.session_state.pbi_filtros_sync or {},
-                    )
-                    st.session_state["pdf_elite_3_hojas_bytes"] = pdf3_bytes
+            if st.button(
+                "📄 Generar PDF Ejecutivo (3 Páginas)",
+                type="primary",
+                width="stretch",
+                key="btn_generar_pdf_3p_top",
+            ):
+                with st.spinner("Generando 6 gráficos en 300 DPI y compilando PDF Ejecutivo de 3 páginas..."):
+                    try:
+                        res_pdf = f2_mods["generar_y_guardar_pdf_ejecutivo"](
+                            df_pbi=df_pbi_activo,
+                            filtros_corte=st.session_state.pbi_filtros_sync or {},
+                            radar_dir=RADAR_DIR_ABS,
+                            output_path=PDF_EXPORT_ABS,
+                        )
+                        st.session_state["pdf_ejecutivo_bytes"] = res_pdf["pdf_bytes"]
+                        st.session_state["pdf_ejecutivo_path"] = res_pdf["pdf_path"]
+                        st.session_state["pdf_ejecutivo_pages"] = res_pdf["pages"]
+                        st.success(
+                            f"PDF Ejecutivo validado ({res_pdf['pages']} páginas exactas · "
+                            f"{res_pdf['size_bytes'] / 1024:.1f} KB) guardado en exports/."
+                        )
+                    except Exception as exc_pdf_top:
+                        st.error(f"Error generando PDF Ejecutivo (3 Páginas): {exc_pdf_top}")
+
+        # Botones persistentes FUERA del if st.button (descarga + abrir en visor local Windows)
+        if st.session_state.get("pdf_ejecutivo_bytes"):
+            p_dl, p_open = st.columns([2.2, 1.4], gap="small")
+            with p_dl:
+                st.download_button(
+                    label="⬇️ Descargar PDF Ejecutivo (3 Páginas)",
+                    data=st.session_state["pdf_ejecutivo_bytes"],
+                    file_name="MarketWatch_AI_Inteligencia_Economica.pdf",
+                    mime="application/pdf",
+                    type="primary",
+                    width="stretch",
+                    key="dl_pdf_ejecutivo_3p_top",
+                )
+            with p_open:
+                if st.button("📂 Abrir PDF en visor local", width="stretch", key="btn_abrir_pdf_local_top"):
+                    ruta_pdf_local = Path(st.session_state.get("pdf_ejecutivo_path") or str(PDF_EXPORT_ABS))
+                    try:
+                        if not ruta_pdf_local.exists():
+                            ruta_pdf_local.parent.mkdir(parents=True, exist_ok=True)
+                            ruta_pdf_local.write_bytes(st.session_state["pdf_ejecutivo_bytes"])
+                        if hasattr(os, "startfile"):
+                            os.startfile(str(ruta_pdf_local))
+                            st.info(f"Abriendo PDF en visor local: {ruta_pdf_local.name}")
+                        else:
+                            st.info("Usa el botón 'Descargar PDF Ejecutivo (3 Páginas)' en este entorno.")
+                    except Exception as exc_open:
+                        st.error(f"No se pudo abrir el visor local: {exc_open}")
 
         if st.session_state.get("audio_resumen_ejecutivo_bytes"):
             st.audio(
@@ -2321,21 +2412,7 @@ try:
                 autoplay=True,
                 alt="Resumen ejecutivo hablado (20–30 s)",
             )
-        if st.session_state.get("pdf_elite_3_hojas_bytes"):
-            st.download_button(
-                label="⬇️ Descargar PDF Ejecutivo Élite (3 Hojas · 300 DPI)",
-                data=st.session_state["pdf_elite_3_hojas_bytes"],
-                file_name=f"MarketWatch_Informe_Elite_3Hojas_{estado_radar['matriz_estrategica'].fecha_corte if estado_radar.get('matriz_estrategica') else 'corte'}.pdf",
-                mime="application/pdf",
-                type="primary",
-                width="stretch",
-                key="dl_pdf_elite_3_hojas",
-            )
 
-        pack_elite = f2_mods["construir_6_graficos_elite"](
-            df_pbi=df_pbi_activo,
-            radar_tamizado=estado_radar.get("radar_tamizado"),
-        )
         kpis_e = pack_elite["kpis"]
         ek1, ek2, ek3, ek4 = st.columns(4)
         ek1.metric("KPI Mes", kpis_e["kpi_mes_valor"], kpis_e["kpi_mes_var"])
@@ -2343,308 +2420,345 @@ try:
         ek3.metric("KPI 12M (Ult12 Ms)", kpis_e["kpi_12m_valor"], kpis_e["kpi_12m_var"])
         ek4.metric("% Margen Operativo", kpis_e["margen_operativo"], "Modelo PBI SRI Pro")
 
-        tab_6g, tab_radar, tab_fusion, tab_mck = st.tabs(
-            [
-                "📈 6 Gráficos en Vivo (3×2)",
-                "📡 Radar Quincenal & Tamizado (≥7.0)",
-                "🔗 Fusión PBI + Radar",
-                "♟️ Matriz Ponderada (100%) & Playbook 9 Estrategias",
-            ]
-        )
+        # Rejilla espaciosa de 3 filas × 2 columnas (gap="large", height=480, cero solapamientos)
+        figs_e = pack_elite["figuras"]
+        r1a, r1b = st.columns(2, gap="large")
+        with r1a:
+            with st.container(border=True):
+                st.plotly_chart(figs_e["g1_cascada_yoy"], width="stretch", key="elite_g1")
+        with r1b:
+            with st.container(border=True):
+                st.plotly_chart(figs_e["g2_pareto_8020"], width="stretch", key="elite_g2")
 
-        with tab_6g:
-            figs_e = pack_elite["figuras"]
-            # Rejilla espaciosa de 3 filas × 2 columnas (gap="large", height=480, cero solapamientos)
-            r1a, r1b = st.columns(2, gap="large")
-            with r1a:
-                with st.container(border=True):
-                    st.plotly_chart(figs_e["g1_cascada_yoy"], width="stretch", key="elite_g1")
-            with r1b:
-                with st.container(border=True):
-                    st.plotly_chart(figs_e["g2_pareto_8020"], width="stretch", key="elite_g2")
+        r2a, r2b = st.columns(2, gap="large")
+        with r2a:
+            with st.container(border=True):
+                st.plotly_chart(figs_e["g3_brecha_promedio"], width="stretch", key="elite_g3")
+        with r2b:
+            with st.container(border=True):
+                st.plotly_chart(figs_e["g4_matriz_bcg"], width="stretch", key="elite_g4")
 
-            r2a, r2b = st.columns(2, gap="large")
-            with r2a:
-                with st.container(border=True):
-                    st.plotly_chart(figs_e["g3_brecha_promedio"], width="stretch", key="elite_g3")
-            with r2b:
-                with st.container(border=True):
-                    st.plotly_chart(figs_e["g4_matriz_bcg"], width="stretch", key="elite_g4")
-
-            r3a, r3b = st.columns(2, gap="large")
-            with r3a:
-                with st.container(border=True):
-                    st.plotly_chart(figs_e["g5_heatmap_ytd"], width="stretch", key="elite_g5")
-            with r3b:
-                with st.container(border=True):
-                    st.plotly_chart(figs_e["g6_serie_radar_overlay"], width="stretch", key="elite_g6")
-
-        with tab_radar:
-            tam_obj = estado_radar.get("radar_tamizado")
-            if tam_obj and tam_obj.eventos_aprobados:
-                st.caption(
-                    f"Evaluados: **{tam_obj.total_evaluados}** · Aprobados (≥ {tam_obj.umbral_minimo}): "
-                    f"**{tam_obj.total_aprobados}** · Descartados por ruido: **{tam_obj.total_descartados}**"
-                )
-                for ev in tam_obj.eventos_aprobados[:12]:
-                    pol_badge = "🟢" if ev.polaridad == "Positiva" else ("🔴" if ev.polaridad == "Negativa" else "🟡")
-                    st.markdown(
-                        f"{pol_badge} **[{ev.score_relevancia:.1f}/10 · {ev.polaridad}]** "
-                        f"[{ev.titular}]({ev.url}) — *{ev.fuente} ({ev.fecha})*  \n"
-                        f"Sector: `{ev.Nivel1_Descripcion[:55]}` · Subsector: `{ev.Nivel4_Descripcion[:55]}` · {ev.impacto_esperado}"
-                    )
-            else:
-                st.info("Haz clic en **🔄 Actualizar Radar** para poblar eventos verificados de Ecuador.")
-
-        with tab_fusion:
-            fus_obj = estado_radar.get("fusion_evidencia")
-            if fus_obj and fus_obj.hallazgos:
-                for h in fus_obj.hallazgos:
-                    st.markdown(f"**{h.id} · {h.macrosector_ciiu}** ({h.territorio}) — _{h.relacion_probatoria}_")
-                    st.markdown(f"- {h.dato_duro_pbi}")
-                    st.markdown(f"- {h.contexto_radar_verificado}")
-                    if h.citas_radar:
-                        links = " · ".join(f"[{c.fuente} ({c.fecha_publicacion})]({c.url})" for c in h.citas_radar)
-                        st.caption(f"Fuentes verificadas: {links}")
-                    st.divider()
-            else:
-                st.info("Sin hallazgos fusionados todavía. Ejecuta **🔄 Actualizar Radar**.")
-
-        with tab_mck:
-            mat_obj = estado_radar.get("matriz_estrategica")
-            if mat_obj is not None:
-                st.info(mat_obj.sintesis_directiva)
-
-                # Bloque Ejecutivo Destacado: Conclusiones y Recomendaciones Extensas
-                st.markdown("#### Conclusiones Ejecutivas y Recomendaciones Directivas Extensas")
-                col_conc, col_rec = st.columns(2, gap="large")
-                with col_conc:
-                    with st.container(border=True):
-                        st.markdown("##### 📌 Conclusiones Ejecutivas (Análisis Cruzado)")
-                        st.markdown(_escapar_dolar_markdown(mat_obj.conclusiones_ejecutivas_extensas))
-                with col_rec:
-                    with st.container(border=True):
-                        st.markdown("##### 🎯 Recomendaciones Directivas (Gerencia General / Comercial)")
-                        st.markdown(_escapar_dolar_markdown(mat_obj.recomendaciones_directivas_extensas))
-
-                # Tabla Consolidada de Ponderaciones y Priorización (4 categorías al 100.0% c/u)
-                st.markdown("#### Tabla Consolidada de Ponderaciones y Priorización (100.0% por Categoría)")
-                _badge_prio = lambda p: f"🔴 {p}" if p == "CRÍTICO" else (f"🟠 {p}" if p == "ALTO" else f"🟡 {p}")
-                filas_cons: list[dict[str, Any]] = []
-                for r in sorted(mat_obj.riesgos_criticos, key=lambda x: -x.score_ponderado):
-                    filas_cons.append({
-                        "Categoría": "Riesgos",
-                        "Factor/Iniciativa": f"#{r.ranking_importancia} {r.id} · {r.titulo}",
-                        "Peso %": f"{r.peso_pct:.1f}%",
-                        "Impacto": f"{r.impacto_1_10:.1f}",
-                        "Prob./Urg.": f"{r.urgencia_o_probabilidad_1_10:.1f}",
-                        "Score": f"{r.score_ponderado:.2f}",
-                        "Prioridad": _badge_prio(r.nivel_prioridad),
-                    })
-                for o in sorted(mat_obj.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado):
-                    filas_cons.append({
-                        "Categoría": "Oportunidades",
-                        "Factor/Iniciativa": f"#{o.ranking_importancia} {o.id} · {o.titulo}",
-                        "Peso %": f"{o.peso_pct:.1f}%",
-                        "Impacto": f"{o.impacto_1_10:.1f}",
-                        "Prob./Urg.": f"{o.urgencia_o_probabilidad_1_10:.1f}",
-                        "Score": f"{o.score_ponderado:.2f}",
-                        "Prioridad": _badge_prio(o.nivel_prioridad),
-                    })
-                for m in sorted(mat_obj.mitigaciones_accionables, key=lambda x: -x.score_ponderado):
-                    filas_cons.append({
-                        "Categoría": "Mitigaciones",
-                        "Factor/Iniciativa": f"#{m.ranking_importancia} {m.id}→{m.riesgo_id} · {m.titulo}",
-                        "Peso %": f"{m.peso_pct:.1f}%",
-                        "Impacto": f"{m.impacto_1_10:.1f}",
-                        "Prob./Urg.": f"{m.urgencia_o_probabilidad_1_10:.1f}",
-                        "Score": f"{m.score_ponderado:.2f}",
-                        "Prioridad": _badge_prio(m.nivel_prioridad),
-                    })
-                for e in sorted(mat_obj.estrategias_profundas, key=lambda x: -x.score_ponderado):
-                    filas_cons.append({
-                        "Categoría": f"Estrategias ({e.horizonte.split(' ')[0]})",
-                        "Factor/Iniciativa": f"#{e.ranking_importancia} {e.id} · {e.titulo_ejecutivo}",
-                        "Peso %": f"{e.peso_pct:.1f}%",
-                        "Impacto": f"{e.impacto_1_10:.1f}",
-                        "Prob./Urg.": f"{e.urgencia_o_probabilidad_1_10:.1f}",
-                        "Score": f"{e.score_ponderado:.2f}",
-                        "Prioridad": _badge_prio(e.nivel_prioridad),
-                    })
-                st.dataframe(pd.DataFrame(filas_cons), width="stretch", hide_index=True)
-
-                mc1, mc2, mc3 = st.columns(3, gap="small")
-                with mc1:
-                    st.html(
-                        _card_semantica(
-                            "mw-sem-ri",
-                            "mw-clr-ri",
-                            "5 Riesgos Críticos (Ranking · 100%)",
-                            [
-                                f"**#{r.ranking_importancia} {r.id} [{r.peso_pct:.1f}% · Score {r.score_ponderado:.2f} · {r.nivel_prioridad}]:** "
-                                f"{r.titulo} (Imp {r.impacto_1_10:.1f} / Prob {r.urgencia_o_probabilidad_1_10:.1f})"
-                                for r in sorted(mat_obj.riesgos_criticos, key=lambda x: -x.score_ponderado)
-                            ],
-                        )
-                    )
-                with mc2:
-                    st.html(
-                        _card_semantica(
-                            "mw-sem-mi",
-                            "mw-clr-mi",
-                            "5 Mitigaciones 1 a 1 (Ranking · 100%)",
-                            [
-                                f"**#{m.ranking_importancia} {m.id}→{m.riesgo_id} [{m.peso_pct:.1f}% · Score {m.score_ponderado:.2f} · {m.nivel_prioridad}]:** "
-                                f"{m.titulo} ({m.responsable} · {m.plazo})"
-                                for m in sorted(mat_obj.mitigaciones_accionables, key=lambda x: -x.score_ponderado)
-                            ],
-                        )
-                    )
-                with mc3:
-                    st.html(
-                        _card_semantica(
-                            "mw-sem-op",
-                            "mw-clr-op",
-                            "5 Oportunidades Alto Retorno (Ranking · 100%)",
-                            [
-                                f"**#{o.ranking_importancia} {o.id} [{o.peso_pct:.1f}% · Score {o.score_ponderado:.2f} · {o.nivel_prioridad}]:** "
-                                f"{o.titulo} ({o.territorio} · Imp {o.impacto_1_10:.1f} / Urg {o.urgencia_o_probabilidad_1_10:.1f})"
-                                for o in sorted(mat_obj.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado)
-                            ],
-                        )
-                    )
-
-                st.markdown("#### Playbook Estratégico Ponderado — 9 Estrategias Profundas (Suma = 100.0%)")
-                for hor in ("Corto Plazo (0–90 días)", "Mediano Plazo (3–12 meses)", "Largo Plazo (12–36 meses)"):
-                    st.markdown(f"##### {hor}")
-                    ests_h = sorted(
-                        [e for e in mat_obj.estrategias_profundas if e.horizonte == hor],
-                        key=lambda x: -x.score_ponderado,
-                    )
-                    ecols = st.columns(3, gap="small")
-                    for col_e, est in zip(ecols, ests_h):
-                        with col_e:
-                            st.html(
-                                f'<div class="mw-est-card">'
-                                f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">'
-                                f'  <span style="font-weight:700; color:#9E2A2B;">#{est.ranking_importancia} · {html.escape(est.id)} · {html.escape(est.nivel_prioridad)}</span>'
-                                f'  <span class="mw-badge mw-badge-brand">Peso {est.peso_pct:.1f}% · Score {est.score_ponderado:.2f}/10</span>'
-                                f"</div>"
-                                f'<div style="font-weight:700; color:#0D0E12; margin-bottom:4px;">{html.escape(est.titulo_ejecutivo)}</div>'
-                                f'<div style="font-size:0.78rem; color:#475569; margin-bottom:4px;">Impacto: <b>{est.impacto_1_10:.1f}/10</b> · Urgencia: <b>{est.urgencia_o_probabilidad_1_10:.1f}/10</b></div>'
-                                f'<div><b>Qué y por qué:</b> {html.escape(est.que_y_por_que_hacerlo)}</div>'
-                                f'<div style="margin-top:4px;"><b>Cómo:</b> {html.escape(est.como_hacerlo)}</div>'
-                                f'<div style="margin-top:4px;"><b>Cuándo:</b> {html.escape(est.cuando_hacerlo)}</div>'
-                                f'<div style="margin-top:4px;"><b>Dónde:</b> {html.escape(est.donde_hacerlo)}</div>'
-                                f'<div style="margin-top:4px; color:#0D0E12;"><b>KPI y Dueño:</b> {html.escape(est.kpi_y_responsable)}</div>'
-                                f"</div>"
-                            )
-            else:
-                st.info("Haz clic en **🔄 Actualizar Radar** para generar la Matriz Ponderada y las 9 Estrategias.")
+        r3a, r3b = st.columns(2, gap="large")
+        with r3a:
+            with st.container(border=True):
+                st.plotly_chart(figs_e["g5_heatmap_ytd"], width="stretch", key="elite_g5")
+        with r3b:
+            with st.container(border=True):
+                st.plotly_chart(figs_e["g6_serie_radar_overlay"], width="stretch", key="elite_g6")
 except Exception as exc_f2:
-    st.warning(f"Módulo Multi-Agente en espera: {mod_seg.sanitizar_salida(str(exc_f2))}")
+    st.error(f"Error en el Panel de 6 Gráficos: {exc_f2}")
 
 
 # ===========================================================================
-# BLOQUE 5 — INFORME EJECUTIVO (100 % ANCHO, DEBAJO DE LOS 3 GRÁFICOS)
+# BLOQUE 5 — RADAR ESTRATÉGICO Y MATRIZ DE DECISIÓN (SIEMPRE VISIBLE EN FLUJO PRINCIPAL)
+# ===========================================================================
+with st.container(border=True):
+    st.markdown("### 🏛️ Radar Estratégico y Matriz de Decisión")
+
+    # Controles directos del PDF Ejecutivo (3 Páginas) siempre accesibles en el Dossier
+    pdf_c1, pdf_c2 = st.columns([2.6, 1.5], vertical_alignment="center")
+    with pdf_c1:
+        st.caption(
+            "Dossier Ejecutivo Multi-Agente — Power BI (Ventas SRI Pro) × Radar Quincenal · "
+            "MarketWatch × AI Studio — Human Prime"
+        )
+    with pdf_c2:
+        if st.button(
+            "📄 Generar PDF Ejecutivo (3 Páginas)",
+            type="primary",
+            width="stretch",
+            key="btn_generar_pdf_3p_dossier",
+        ):
+            if f2_mods is None:
+                st.error("Módulos Fase 2 no inicializados.")
+            else:
+                with st.spinner("Generando 6 gráficos en 300 DPI y PDF Ejecutivo de 3 páginas..."):
+                    try:
+                        res_pdf_d = f2_mods["generar_y_guardar_pdf_ejecutivo"](
+                            df_pbi=df_pbi_activo,
+                            filtros_corte=st.session_state.pbi_filtros_sync or {},
+                            radar_dir=RADAR_DIR_ABS,
+                            output_path=PDF_EXPORT_ABS,
+                        )
+                        st.session_state["pdf_ejecutivo_bytes"] = res_pdf_d["pdf_bytes"]
+                        st.session_state["pdf_ejecutivo_path"] = res_pdf_d["pdf_path"]
+                        st.session_state["pdf_ejecutivo_pages"] = res_pdf_d["pages"]
+                        st.success(
+                            f"PDF listo ({res_pdf_d['pages']} páginas exactas · "
+                            f"{res_pdf_d['size_bytes'] / 1024:.1f} KB)."
+                        )
+                    except Exception as exc_pdf_d:
+                        st.error(f"Error generando PDF Ejecutivo (3 Páginas): {exc_pdf_d}")
+
+    # Descarga y apertura local persistentes (siempre FUERA del if st.button)
+    if st.session_state.get("pdf_ejecutivo_bytes"):
+        d_dl, d_open = st.columns([2.2, 1.4], gap="small")
+        with d_dl:
+            st.download_button(
+                label="Descargar PDF Ejecutivo (3 Páginas)",
+                data=st.session_state["pdf_ejecutivo_bytes"],
+                file_name="MarketWatch_AI_Inteligencia_Economica.pdf",
+                mime="application/pdf",
+                type="primary",
+                width="stretch",
+                key="dl_pdf_ejecutivo_3p_dossier",
+            )
+        with d_open:
+            if st.button("📂 Abrir PDF en visor local", width="stretch", key="btn_abrir_pdf_local_dossier"):
+                ruta_d = Path(st.session_state.get("pdf_ejecutivo_path") or str(PDF_EXPORT_ABS))
+                try:
+                    if not ruta_d.exists():
+                        ruta_d.parent.mkdir(parents=True, exist_ok=True)
+                        ruta_d.write_bytes(st.session_state["pdf_ejecutivo_bytes"])
+                    if hasattr(os, "startfile"):
+                        os.startfile(str(ruta_d))
+                        st.info(f"Abriendo PDF en visor local: {ruta_d.name}")
+                    else:
+                        st.info("Usa el botón 'Descargar PDF Ejecutivo (3 Páginas)' en este entorno.")
+                except Exception as exc_od:
+                    st.error(f"No se pudo abrir el visor local: {exc_od}")
+
+    st.divider()
+
+    mat_obj = estado_radar.get("matriz_estrategica") if isinstance(estado_radar, dict) else None
+    if mat_obj is None:
+        st.error(
+            f"No se pudo cargar `04_matriz_estrategica.json` desde {RADAR_DIR_ABS}. "
+            f"Detalle: {estado_radar.get('error') or 'archivo ausente'}. "
+            "Haz clic en '🔄 Actualizar Radar' para regenerarlo."
+        )
+    else:
+        st.info(mat_obj.sintesis_directiva)
+
+        # (a) TABLA CONSOLIDADA DE PONDERACIONES Y PRIORIZACIÓN (7 COLUMNAS · 100.0% POR CATEGORÍA)
+        st.markdown("#### a) Tabla Consolidada de Ponderaciones y Priorización (100.0% por Categoría)")
+        _badge_prio = lambda p: f"🔴 {p}" if p == "CRÍTICO" else (f"🟠 {p}" if p == "ALTO" else f"🟡 {p}")
+        filas_cons: list[dict[str, Any]] = []
+        for o in sorted(mat_obj.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado):
+            filas_cons.append({
+                "Categoría": "Oportunidades",
+                "Factor/Iniciativa": f"#{o.ranking_importancia} {o.id} · {o.titulo}",
+                "Peso %": f"{o.peso_pct:.1f}%",
+                "Impacto": f"{o.impacto_1_10:.1f}",
+                "Prob./Urg.": f"{o.urgencia_o_probabilidad_1_10:.1f}",
+                "Score": f"{o.score_ponderado:.2f}",
+                "Prioridad": _badge_prio(o.nivel_prioridad),
+            })
+        for r in sorted(mat_obj.riesgos_criticos, key=lambda x: -x.score_ponderado):
+            filas_cons.append({
+                "Categoría": "Riesgos",
+                "Factor/Iniciativa": f"#{r.ranking_importancia} {r.id} · {r.titulo}",
+                "Peso %": f"{r.peso_pct:.1f}%",
+                "Impacto": f"{r.impacto_1_10:.1f}",
+                "Prob./Urg.": f"{r.urgencia_o_probabilidad_1_10:.1f}",
+                "Score": f"{r.score_ponderado:.2f}",
+                "Prioridad": _badge_prio(r.nivel_prioridad),
+            })
+        for m in sorted(mat_obj.mitigaciones_accionables, key=lambda x: -x.score_ponderado):
+            filas_cons.append({
+                "Categoría": "Mitigaciones",
+                "Factor/Iniciativa": f"#{m.ranking_importancia} {m.id}→{m.riesgo_id} · {m.titulo}",
+                "Peso %": f"{m.peso_pct:.1f}%",
+                "Impacto": f"{m.impacto_1_10:.1f}",
+                "Prob./Urg.": f"{m.urgencia_o_probabilidad_1_10:.1f}",
+                "Score": f"{m.score_ponderado:.2f}",
+                "Prioridad": _badge_prio(m.nivel_prioridad),
+            })
+        for e in sorted(mat_obj.estrategias_profundas, key=lambda x: -x.score_ponderado):
+            filas_cons.append({
+                "Categoría": f"Estrategias ({e.horizonte.split(' ')[0]})",
+                "Factor/Iniciativa": f"#{e.ranking_importancia} {e.id} · {e.titulo_ejecutivo}",
+                "Peso %": f"{e.peso_pct:.1f}%",
+                "Impacto": f"{e.impacto_1_10:.1f}",
+                "Prob./Urg.": f"{e.urgencia_o_probabilidad_1_10:.1f}",
+                "Score": f"{e.score_ponderado:.2f}",
+                "Prioridad": _badge_prio(e.nivel_prioridad),
+            })
+        st.dataframe(pd.DataFrame(filas_cons), width="stretch", hide_index=True)
+
+        # (b) 4 BLOQUES EXPANDIDOS Y VISIBLES: OPORTUNIDADES, RIESGOS, MITIGACIONES Y 9 ESTRATEGIAS
+        st.markdown("#### b) Matriz de Oportunidades, Riesgos, Mitigaciones y Playbook de 9 Estrategias Accionables")
+        c_op, c_ri = st.columns(2, gap="medium")
+        with c_op:
+            st.markdown("##### Oportunidades de Alto Retorno (5 · Suma 100.0%)")
+            st.html(
+                _card_semantica(
+                    "mw-sem-op",
+                    "mw-clr-op",
+                    "Oportunidades (Ranking · 100%)",
+                    [
+                        f"**#{o.ranking_importancia} {o.id} [{o.peso_pct:.1f}% · Score {o.score_ponderado:.2f} · {o.nivel_prioridad}]:** "
+                        f"{o.titulo} ({o.territorio} · {o.ventana_captura}) — {o.tamano_estimado_pbi}"
+                        for o in sorted(mat_obj.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado)
+                    ],
+                )
+            )
+        with c_ri:
+            st.markdown("##### Riesgos Críticos (5 · Suma 100.0%)")
+            st.html(
+                _card_semantica(
+                    "mw-sem-ri",
+                    "mw-clr-ri",
+                    "Riesgos Críticos (Ranking · 100%)",
+                    [
+                        f"**#{r.ranking_importancia} {r.id} [{r.peso_pct:.1f}% · Score {r.score_ponderado:.2f} · {r.nivel_prioridad}]:** "
+                        f"{r.titulo} — Var: {r.variable_pbi_afectada} · Señal: {r.senal_temprana}"
+                        for r in sorted(mat_obj.riesgos_criticos, key=lambda x: -x.score_ponderado)
+                    ],
+                )
+            )
+
+        st.markdown("##### Estrategias de Mitigación 1 a 1 (5 · Suma 100.0%)")
+        st.html(
+            _card_semantica(
+                "mw-sem-mi",
+                "mw-clr-mi",
+                "Estrategias de Mitigación (Vinculadas R1–R5 · 100%)",
+                [
+                    f"**#{m.ranking_importancia} {m.id}→{m.riesgo_id} [{m.peso_pct:.1f}% · Score {m.score_ponderado:.2f} · {m.nivel_prioridad}]:** "
+                    f"{m.titulo} — {m.accion_concreta} ({m.responsable} · {m.plazo})"
+                    for m in sorted(mat_obj.mitigaciones_accionables, key=lambda x: -x.score_ponderado)
+                ],
+            )
+        )
+
+        st.markdown("##### Playbook de 9 Estrategias Accionables (Corto, Mediano y Largo Plazo · Suma 100.0%)")
+        for hor in ("Corto Plazo (0–90 días)", "Mediano Plazo (3–12 meses)", "Largo Plazo (12–36 meses)"):
+            st.markdown(f"**{hor}**")
+            ests_h = sorted(
+                [e for e in mat_obj.estrategias_profundas if e.horizonte == hor],
+                key=lambda x: -x.score_ponderado,
+            )
+            ecols = st.columns(3, gap="small")
+            for col_e, est in zip(ecols, ests_h):
+                with col_e:
+                    st.html(
+                        f'<div class="mw-est-card">'
+                        f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">'
+                        f'  <span style="font-weight:700; color:#9E2A2B;">#{est.ranking_importancia} · {html.escape(est.id)} · {html.escape(est.nivel_prioridad)}</span>'
+                        f'  <span class="mw-badge mw-badge-brand">Peso {est.peso_pct:.1f}% · Score {est.score_ponderado:.2f}/10</span>'
+                        f"</div>"
+                        f'<div style="font-weight:700; color:#0D0E12; margin-bottom:4px;">{html.escape(est.titulo_ejecutivo)}</div>'
+                        f'<div style="font-size:0.78rem; color:#475569; margin-bottom:4px;">Impacto: <b>{est.impacto_1_10:.1f}/10</b> · Urgencia: <b>{est.urgencia_o_probabilidad_1_10:.1f}/10</b></div>'
+                        f'<div><b>Qué y por qué:</b> {html.escape(est.que_y_por_que_hacerlo)}</div>'
+                        f'<div style="margin-top:4px;"><b>Cómo:</b> {html.escape(est.como_hacerlo)}</div>'
+                        f'<div style="margin-top:4px;"><b>Cuándo:</b> {html.escape(est.cuando_hacerlo)}</div>'
+                        f'<div style="margin-top:4px;"><b>Dónde:</b> {html.escape(est.donde_hacerlo)}</div>'
+                        f'<div style="margin-top:4px; color:#0D0E12;"><b>KPI y Dueño:</b> {html.escape(est.kpi_y_responsable)}</div>'
+                        f"</div>"
+                    )
+
+        # (c) CONCLUSIONES EJECUTIVAS EXTENSAS Y RECOMENDACIONES DIRECTIVAS EXTENSAS
+        st.markdown("#### c) Conclusiones Ejecutivas Extensas y Recomendaciones Directivas Extensas")
+        col_conc, col_rec = st.columns(2, gap="large")
+        with col_conc:
+            with st.container(border=True):
+                st.markdown("##### Conclusiones Ejecutivas Extensas")
+                st.markdown(_escapar_dolar_markdown(mat_obj.conclusiones_ejecutivas_extensas))
+        with col_rec:
+            with st.container(border=True):
+                st.markdown("##### Recomendaciones Directivas Extensas")
+                st.markdown(_escapar_dolar_markdown(mat_obj.recomendaciones_directivas_extensas))
+
+
+# ===========================================================================
+# BLOQUE 5B — ANEXOS OPERATIVOS (CONSULTA EN VIVO, RADAR/FUSIÓN, TABLA Y AUDITORÍA DAX)
 # ===========================================================================
 try:
     with st.container(border=True):
-        tab_inf, tab_tbl, tab_aud = st.tabs(
-            ["📑 Informe Ejecutivo", "📊 Tabla de Datos", "🔍 Auditoría DAX"]
+        tab_inf, tab_rad_fus, tab_tbl, tab_aud = st.tabs(
+            [
+                "📑 Síntesis de Consulta Viva (Word/Excel)",
+                "📡 Radar Quincenal & 🔗 Fusión PBI + Radar",
+                "📊 Tabla de Datos",
+                "🔍 Auditoría DAX",
+            ]
         )
 
+        with tab_inf:
+            turno = activo["payload"] if isinstance(activo, dict) else None
+            hist_sesion = list(st.session_state.get("historial") or [])
+            idx_uid = len(hist_sesion)
+            if turno and turno.get("ok"):
+                d_lbl, d_doc, d_xls = st.columns([3.4, 1.1, 1.1], vertical_alignment="center")
+                with d_lbl:
+                    st.markdown(f"**Consulta activa:** {_escapar_dolar_markdown(activo['pregunta'])}")
+                try:
+                    docx_bytes = mod_exp.generar_docx_informe(turno)
+                    xlsx_bytes = mod_exp.generar_excel_con_graficos(turno)
+                    with d_doc:
+                        st.download_button(
+                            label="📝 Word",
+                            data=docx_bytes,
+                            file_name=f"marketwatch_informe_{idx_uid}.docx",
+                            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                            width="stretch",
+                            key=f"dl_docx_b5_{idx_uid}",
+                        )
+                    with d_xls:
+                        st.download_button(
+                            label="📊 Excel",
+                            data=xlsx_bytes,
+                            file_name=f"marketwatch_bi_{idx_uid}.xlsx",
+                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                            width="stretch",
+                            key=f"dl_xlsx_b5_{idx_uid}",
+                        )
+                except Exception as exc_exp:
+                    st.error(f"Error generando Word/Excel: {mod_seg.sanitizar_salida(str(exc_exp))}")
+                sec = mod_exp._extraer_secciones_estructuradas(turno)
+                st.markdown("#### 1. Evidencia Cuantitativa de la Consulta (Datos Reales Power BI)")
+                st.markdown(_escapar_dolar_markdown(sec["evidencia_cuantitativa"]))
+                st.markdown("#### 2. Cruce de Variables e Impacto Sectorial")
+                st.markdown(_escapar_dolar_markdown(sec["cruce_variables"]))
+            else:
+                st.caption("Ejecuta una consulta por voz o texto en el Copiloto superior para ver su evidencia específica y exportar Word/Excel.")
+
+        # --- Tab 2: Radar Quincenal & Fusión PBI + Radar ---
+        with tab_rad_fus:
+            tam_obj = estado_radar.get("radar_tamizado")
+            fus_obj = estado_radar.get("fusion_evidencia")
+            r_col, f_col = st.columns(2, gap="large")
+            with r_col:
+                st.markdown("##### 📡 Alertas Verificadas del Radar Quincenal (Score ≥ 7.0)")
+                if tam_obj and tam_obj.eventos_aprobados:
+                    st.caption(
+                        f"Evaluados: **{tam_obj.total_evaluados}** · Aprobados (≥ {tam_obj.umbral_minimo}): "
+                        f"**{tam_obj.total_aprobados}** · Descartados: **{tam_obj.total_descartados}**"
+                    )
+                    for ev in tam_obj.eventos_aprobados[:12]:
+                        pol_badge = "🟢" if ev.polaridad == "Positiva" else ("🔴" if ev.polaridad == "Negativa" else "🟡")
+                        st.markdown(
+                            f"{pol_badge} **[{ev.score_relevancia:.1f}/10 · {ev.polaridad}]** "
+                            f"[{ev.titular}]({ev.url}) — *{ev.fuente} ({ev.fecha})*  \n"
+                            f"Sector: `{ev.Nivel1_Descripcion[:55]}` · {ev.impacto_esperado}"
+                        )
+                else:
+                    st.info("Haz clic en **🔄 Actualizar Radar** para poblar eventos verificados.")
+            with f_col:
+                st.markdown("##### 🔗 Fusión de Evidencia (`[DATO DURO PBI/SRI]` vs. `[CONTEXTO RADAR VERIFICADO]`)")
+                if fus_obj and fus_obj.hallazgos:
+                    for h in fus_obj.hallazgos:
+                        st.markdown(f"**{h.id} · {h.macrosector_ciiu}** ({h.territorio}) — _{h.relacion_probatoria}_")
+                        st.markdown(f"- {h.dato_duro_pbi}")
+                        st.markdown(f"- {h.contexto_radar_verificado}")
+                        if h.citas_radar:
+                            links = " · ".join(f"[{c.fuente} ({c.fecha_publicacion})]({c.url})" for c in h.citas_radar)
+                            st.caption(f"Fuentes verificadas: {links}")
+                        st.divider()
+                else:
+                    st.info("Sin hallazgos fusionados todavía.")
+
         if activo is None:
-            with tab_inf:
-                st.caption(
-                    "El Informe Estratégico Ejecutivo (Evidencia Cuantitativa, Cruce de Variables, "
-                    "Oportunidades, Riesgos, Estrategias, Mitigaciones y Conclusiones/Recomendaciones) "
-                    "junto con las descargas PDF, Word y Excel aparecerá aquí tras ejecutar una consulta."
-                )
             with tab_tbl:
-                st.caption("Sin datos todavía. Ejecuta una consulta en el Copiloto superior.")
+                st.caption("Sin tabla de consulta viva todavía. Ejecuta una consulta en el Copiloto superior.")
             with tab_aud:
-                st.caption("Sin telemetría todavía.")
+                st.caption("Sin telemetría de consulta viva todavía.")
         else:
             turno = activo["payload"]
             tel = turno.get("telemetria") or {}
             hist_sesion = list(st.session_state.get("historial") or [])
             idx_uid = len(hist_sesion)
-
-            # --- Tab 1: Informe Ejecutivo + Exportadores protegidos ---
-            with tab_inf:
-                if not turno.get("ok"):
-                    st.error(turno.get("respuesta_ejecutiva") or "No se pudo completar el informe.")
-                else:
-                    try:
-                        pdf_bytes = mod_exp.generar_pdf_informe(turno)
-                        docx_bytes = mod_exp.generar_docx_informe(turno)
-                        xlsx_bytes = mod_exp.generar_excel_con_graficos(turno)
-
-                        d_lbl, d_pdf, d_doc, d_xls = st.columns([2.8, 1.1, 1.2, 1.1], vertical_alignment="center")
-                        with d_lbl:
-                            st.markdown(f"**Consulta analizada:** {_escapar_dolar_markdown(activo['pregunta'])}")
-                        with d_pdf:
-                            st.download_button(
-                                label="📄 PDF (2 hojas)",
-                                data=pdf_bytes,
-                                file_name=f"marketwatch_informe_{idx_uid}.pdf",
-                                mime="application/pdf",
-                                width="stretch",
-                                key=f"dl_pdf_b5_{idx_uid}",
-                            )
-                        with d_doc:
-                            st.download_button(
-                                label="📝 Word / Docs",
-                                data=docx_bytes,
-                                file_name=f"marketwatch_informe_{idx_uid}.docx",
-                                mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                                width="stretch",
-                                key=f"dl_docx_b5_{idx_uid}",
-                            )
-                        with d_xls:
-                            st.download_button(
-                                label="📊 Excel",
-                                data=xlsx_bytes,
-                                file_name=f"marketwatch_bi_{idx_uid}.xlsx",
-                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                                width="stretch",
-                                key=f"dl_xlsx_b5_{idx_uid}",
-                            )
-                    except Exception as exc_exp:
-                        st.warning(f"Error protegido generando archivos descargables: {mod_seg.sanitizar_salida(str(exc_exp))}")
-
-                    st.divider()
-                    sec = mod_exp._extraer_secciones_estructuradas(turno)
-
-                    # Evidencia Cuantitativa y Cruce de Variables
-                    st.markdown("#### 1. Evidencia Cuantitativa (Datos Reales Power BI)")
-                    st.markdown(_escapar_dolar_markdown(sec["evidencia_cuantitativa"]))
-
-                    st.markdown("#### 2. Cruce de Variables e Impacto Sectorial")
-                    st.markdown(_escapar_dolar_markdown(sec["cruce_variables"]))
-
-                    # Cuadrícula 2x2 estilo consultoría (fondo pastel suave + borde izquierdo semántico)
-                    c_op, c_ri = st.columns(2, gap="medium")
-                    with c_op:
-                        st.html(_card_semantica("mw-sem-op", "mw-clr-op", "3A. Oportunidades", sec["oportunidades"]))
-                    with c_ri:
-                        st.html(_card_semantica("mw-sem-ri", "mw-clr-ri", "3B. Riesgos", sec["riesgos"]))
-
-                    c_es, c_mi = st.columns(2, gap="medium")
-                    with c_es:
-                        st.html(_card_semantica("mw-sem-es", "mw-clr-es", "4A. Estrategias Accionables", sec["estrategias"]))
-                    with c_mi:
-                        st.html(_card_semantica("mw-sem-mi", "mw-clr-mi", "4B. Acciones de Mitigación", sec["mitigaciones"]))
-
-                    st.html(
-                        _card_semantica(
-                            "mw-sem-co",
-                            "mw-clr-co",
-                            "5. Conclusiones y Recomendaciones Gerenciales",
-                            sec["conclusiones_recomendaciones"],
-                        )
-                    )
 
             # --- Tab 2: Tabla de Datos (tope 500 filas en pantalla; Excel conserva completo) ---
             with tab_tbl:

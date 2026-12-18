@@ -13,6 +13,7 @@ STREAMLIT_SECRETS_LOCAL.toml
 
 # Logs de auditoría y temporales
 logs/
+exports/
 *.log
 *.zip
 

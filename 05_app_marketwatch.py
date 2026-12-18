@@ -2231,96 +2231,10 @@ with st.container(border=True):
 
 
 # ===========================================================================
-# BLOQUE 4 — PANEL ANALÍTICO CON 3 GRÁFICOS GRANDES (100 % ANCHO, height=440)
+# BLOQUE 4 — PANEL ANALÍTICO: 6 GRÁFICOS EN VIVO (3 FILAS × 2 COLUMNAS, height=480)
+#            + INTELIGENCIA MULTI-AGENTE + MATRIZ PONDERADA + PDF 3 HOJAS (300 DPI)
 # ===========================================================================
-st.markdown(
-    '<div class="mw-section-title">📊 Panel Analítico — 3 Gráficos en Vivo</div>',
-    unsafe_allow_html=True,
-)
-
 activo = st.session_state.turno_activo
-try:
-    if activo is None:
-        with st.container(border=True):
-            st.caption(
-                "Los 3 gráficos analíticos (Evolución/Ranking Multivariable, Concentración de Mercado y "
-                "Radar de Desempeño Estratégico) se poblarán al 100 % del ancho "
-                "en cuanto ejecutes tu consulta en el Copiloto superior."
-            )
-    else:
-        payload = activo.get("payload") or {}
-        df_num_raw = payload.get("df_numerico")
-        df_leg = payload.get("df")
-        tipo_sug = payload.get("tipo_grafico", "barras")
-
-        panel = _construir_panel_3_graficos(df_num_raw, tipo_sug=tipo_sug, df_leg=df_leg)
-        if not panel.get("ok"):
-            with st.container(border=True):
-                st.caption(panel.get("error_msg") or "No hay datos numéricos suficientes para graficar.")
-        else:
-            if panel.get("fue_recortado"):
-                st.caption(
-                    f"Mostrando las primeras 25 filas de {panel.get('total_filas_raw', 25)} para agilizar la visualización "
-                    "(el archivo Excel descargable conserva el 100 % de los registros)."
-                )
-
-            def _render_hdr_grafico(titulo: str, trazabilidad: str) -> None:
-                st.html(
-                    f'<div style="margin-bottom:0.25rem;">'
-                    f'<div style="font-size:0.95rem; font-weight:700; color:#0F172A; line-height:1.25;">'
-                    f"{html.escape(titulo)}</div>"
-                    f'<div style="font-size:12px; color:#475569; margin-top:2px; line-height:1.3;">'
-                    f"{html.escape(trazabilidad)}</div>"
-                    f"</div>"
-                )
-
-            g1, g2, g3 = st.columns(3, gap="medium")
-
-            # Gráfico 1: Evolución / Ranking Multivariable
-            with g1:
-                with st.container(border=True):
-                    try:
-                        p1 = panel["g1"]
-                        _render_hdr_grafico(p1["titulo"], p1["trazabilidad"])
-                        st.plotly_chart(p1["fig"], width="stretch", key="chart_v_1")
-                    except Exception as exc_g1:
-                        st.warning(f"No se pudo renderizar Gráfico 1: {mod_seg.sanitizar_salida(str(exc_g1))}")
-
-            # Gráfico 2: Concentración de Mercado (Dona Ejecutiva)
-            with g2:
-                with st.container(border=True):
-                    try:
-                        p2 = panel["g2"]
-                        _render_hdr_grafico(p2["titulo"], p2["trazabilidad"])
-                        if p2.get("fig") is not None:
-                            st.plotly_chart(p2["fig"], width="stretch", key="chart_v_2")
-                        else:
-                            st.caption(p2.get("vacio_msg") or "Sin valores positivos para distribución porcentual.")
-                    except Exception as exc_g2:
-                        st.warning(f"No se pudo renderizar Gráfico 2: {mod_seg.sanitizar_salida(str(exc_g2))}")
-
-            # Gráfico 3: Radar de Desempeño Estratégico (Variación % o Brecha vs. Media)
-            with g3:
-                with st.container(border=True):
-                    try:
-                        p3 = panel["g3"]
-                        _render_hdr_grafico(p3["titulo"], p3["trazabilidad"])
-                        if p3.get("fig") is not None:
-                            st.plotly_chart(p3["fig"], width="stretch", key="chart_v_3")
-                        elif p3.get("metric_fallback"):
-                            mf = p3["metric_fallback"]
-                            st.metric(label=mf["label"], value=mf["value"], delta=mf["delta"])
-                        else:
-                            st.caption("Sin datos suficientes para radar de desempeño.")
-                    except Exception as exc_g3:
-                        st.warning(f"No se pudo renderizar Gráfico 3: {mod_seg.sanitizar_salida(str(exc_g3))}")
-except Exception as exc_graf:
-    st.error(f"Error protegido en el Panel Analítico: {mod_seg.sanitizar_salida(str(exc_graf))}")
-
-
-# ===========================================================================
-# BLOQUE 4B — ZONA ANALÍTICA DE ÉLITE (6 GRÁFICOS 300 DPI) + RADAR MULTI-AGENTE + PDF 3 HOJAS
-# ===========================================================================
 try:
     f2_mods = cargar_modulos_fase2()
     estado_radar = f2_mods["cargar_estado_radar"]()
@@ -2344,7 +2258,7 @@ try:
                 else 0
             )
             st.html(
-                f'<div class="mw-section-title" style="margin:0;">🏛️ Inteligencia Económica Multi-Agente · 6 Gráficos de Élite</div>'
+                f'<div class="mw-section-title" style="margin:0;">📊 Panel Analítico — 6 Gráficos en Vivo · Inteligencia Multi-Agente</div>'
                 f'<div style="font-size:0.80rem; color:#475569;">Corte Radar Quincenal: <b>{html.escape(str(fecha_rad))}</b> · '
                 f'Alertas verificadas (≥7.0): <b>{n_aprob}</b> · Separación probatoria <code>[DATO DURO PBI/SRI]</code> vs. <code>[CONTEXTO RADAR VERIFICADO]</code></div>'
             )
@@ -2431,30 +2345,39 @@ try:
 
         tab_6g, tab_radar, tab_fusion, tab_mck = st.tabs(
             [
-                "📈 6 Gráficos de Élite",
+                "📈 6 Gráficos en Vivo (3×2)",
                 "📡 Radar Quincenal & Tamizado (≥7.0)",
                 "🔗 Fusión PBI + Radar",
-                "♟️ Matriz 5×5×5 & Playbook 9 Estrategias",
+                "♟️ Matriz Ponderada (100%) & Playbook 9 Estrategias",
             ]
         )
 
         with tab_6g:
             figs_e = pack_elite["figuras"]
-            r1a, r1b = st.columns(2, gap="medium")
+            # Rejilla espaciosa de 3 filas × 2 columnas (gap="large", height=480, cero solapamientos)
+            r1a, r1b = st.columns(2, gap="large")
             with r1a:
-                st.plotly_chart(figs_e["g1_cascada_yoy"], width="stretch", key="elite_g1")
+                with st.container(border=True):
+                    st.plotly_chart(figs_e["g1_cascada_yoy"], width="stretch", key="elite_g1")
             with r1b:
-                st.plotly_chart(figs_e["g2_matriz_bcg"], width="stretch", key="elite_g2")
-            r2a, r2b = st.columns(2, gap="medium")
+                with st.container(border=True):
+                    st.plotly_chart(figs_e["g2_pareto_8020"], width="stretch", key="elite_g2")
+
+            r2a, r2b = st.columns(2, gap="large")
             with r2a:
-                st.plotly_chart(figs_e["g3_pareto_8020"], width="stretch", key="elite_g3")
+                with st.container(border=True):
+                    st.plotly_chart(figs_e["g3_brecha_promedio"], width="stretch", key="elite_g3")
             with r2b:
-                st.plotly_chart(figs_e["g4_heatmap_estacional"], width="stretch", key="elite_g4")
-            r3a, r3b = st.columns(2, gap="medium")
+                with st.container(border=True):
+                    st.plotly_chart(figs_e["g4_matriz_bcg"], width="stretch", key="elite_g4")
+
+            r3a, r3b = st.columns(2, gap="large")
             with r3a:
-                st.plotly_chart(figs_e["g5_bullet_ytd"], width="stretch", key="elite_g5")
+                with st.container(border=True):
+                    st.plotly_chart(figs_e["g5_heatmap_ytd"], width="stretch", key="elite_g5")
             with r3b:
-                st.plotly_chart(figs_e["g6_serie_radar_overlay"], width="stretch", key="elite_g6")
+                with st.container(border=True):
+                    st.plotly_chart(figs_e["g6_serie_radar_overlay"], width="stretch", key="elite_g6")
 
         with tab_radar:
             tam_obj = estado_radar.get("radar_tamizado")
@@ -2491,14 +2414,77 @@ try:
             mat_obj = estado_radar.get("matriz_estrategica")
             if mat_obj is not None:
                 st.info(mat_obj.sintesis_directiva)
+
+                # Bloque Ejecutivo Destacado: Conclusiones y Recomendaciones Extensas
+                st.markdown("#### Conclusiones Ejecutivas y Recomendaciones Directivas Extensas")
+                col_conc, col_rec = st.columns(2, gap="large")
+                with col_conc:
+                    with st.container(border=True):
+                        st.markdown("##### 📌 Conclusiones Ejecutivas (Análisis Cruzado)")
+                        st.markdown(_escapar_dolar_markdown(mat_obj.conclusiones_ejecutivas_extensas))
+                with col_rec:
+                    with st.container(border=True):
+                        st.markdown("##### 🎯 Recomendaciones Directivas (Gerencia General / Comercial)")
+                        st.markdown(_escapar_dolar_markdown(mat_obj.recomendaciones_directivas_extensas))
+
+                # Tabla Consolidada de Ponderaciones y Priorización (4 categorías al 100.0% c/u)
+                st.markdown("#### Tabla Consolidada de Ponderaciones y Priorización (100.0% por Categoría)")
+                _badge_prio = lambda p: f"🔴 {p}" if p == "CRÍTICO" else (f"🟠 {p}" if p == "ALTO" else f"🟡 {p}")
+                filas_cons: list[dict[str, Any]] = []
+                for r in sorted(mat_obj.riesgos_criticos, key=lambda x: -x.score_ponderado):
+                    filas_cons.append({
+                        "Categoría": "Riesgos",
+                        "Factor/Iniciativa": f"#{r.ranking_importancia} {r.id} · {r.titulo}",
+                        "Peso %": f"{r.peso_pct:.1f}%",
+                        "Impacto": f"{r.impacto_1_10:.1f}",
+                        "Prob./Urg.": f"{r.urgencia_o_probabilidad_1_10:.1f}",
+                        "Score": f"{r.score_ponderado:.2f}",
+                        "Prioridad": _badge_prio(r.nivel_prioridad),
+                    })
+                for o in sorted(mat_obj.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado):
+                    filas_cons.append({
+                        "Categoría": "Oportunidades",
+                        "Factor/Iniciativa": f"#{o.ranking_importancia} {o.id} · {o.titulo}",
+                        "Peso %": f"{o.peso_pct:.1f}%",
+                        "Impacto": f"{o.impacto_1_10:.1f}",
+                        "Prob./Urg.": f"{o.urgencia_o_probabilidad_1_10:.1f}",
+                        "Score": f"{o.score_ponderado:.2f}",
+                        "Prioridad": _badge_prio(o.nivel_prioridad),
+                    })
+                for m in sorted(mat_obj.mitigaciones_accionables, key=lambda x: -x.score_ponderado):
+                    filas_cons.append({
+                        "Categoría": "Mitigaciones",
+                        "Factor/Iniciativa": f"#{m.ranking_importancia} {m.id}→{m.riesgo_id} · {m.titulo}",
+                        "Peso %": f"{m.peso_pct:.1f}%",
+                        "Impacto": f"{m.impacto_1_10:.1f}",
+                        "Prob./Urg.": f"{m.urgencia_o_probabilidad_1_10:.1f}",
+                        "Score": f"{m.score_ponderado:.2f}",
+                        "Prioridad": _badge_prio(m.nivel_prioridad),
+                    })
+                for e in sorted(mat_obj.estrategias_profundas, key=lambda x: -x.score_ponderado):
+                    filas_cons.append({
+                        "Categoría": f"Estrategias ({e.horizonte.split(' ')[0]})",
+                        "Factor/Iniciativa": f"#{e.ranking_importancia} {e.id} · {e.titulo_ejecutivo}",
+                        "Peso %": f"{e.peso_pct:.1f}%",
+                        "Impacto": f"{e.impacto_1_10:.1f}",
+                        "Prob./Urg.": f"{e.urgencia_o_probabilidad_1_10:.1f}",
+                        "Score": f"{e.score_ponderado:.2f}",
+                        "Prioridad": _badge_prio(e.nivel_prioridad),
+                    })
+                st.dataframe(pd.DataFrame(filas_cons), width="stretch", hide_index=True)
+
                 mc1, mc2, mc3 = st.columns(3, gap="small")
                 with mc1:
                     st.html(
                         _card_semantica(
                             "mw-sem-ri",
                             "mw-clr-ri",
-                            "5 Riesgos Críticos",
-                            [f"**{r.id} ({r.probabilidad}/{r.impacto}):** {r.titulo} — {r.variable_pbi_afectada}" for r in mat_obj.riesgos_criticos],
+                            "5 Riesgos Críticos (Ranking · 100%)",
+                            [
+                                f"**#{r.ranking_importancia} {r.id} [{r.peso_pct:.1f}% · Score {r.score_ponderado:.2f} · {r.nivel_prioridad}]:** "
+                                f"{r.titulo} (Imp {r.impacto_1_10:.1f} / Prob {r.urgencia_o_probabilidad_1_10:.1f})"
+                                for r in sorted(mat_obj.riesgos_criticos, key=lambda x: -x.score_ponderado)
+                            ],
                         )
                     )
                 with mc2:
@@ -2506,8 +2492,12 @@ try:
                         _card_semantica(
                             "mw-sem-mi",
                             "mw-clr-mi",
-                            "5 Mitigaciones (1 a 1)",
-                            [f"**{m.id}→{m.riesgo_id}:** {m.titulo} ({m.responsable} · {m.plazo})" for m in mat_obj.mitigaciones_accionables],
+                            "5 Mitigaciones 1 a 1 (Ranking · 100%)",
+                            [
+                                f"**#{m.ranking_importancia} {m.id}→{m.riesgo_id} [{m.peso_pct:.1f}% · Score {m.score_ponderado:.2f} · {m.nivel_prioridad}]:** "
+                                f"{m.titulo} ({m.responsable} · {m.plazo})"
+                                for m in sorted(mat_obj.mitigaciones_accionables, key=lambda x: -x.score_ponderado)
+                            ],
                         )
                     )
                 with mc3:
@@ -2515,21 +2505,33 @@ try:
                         _card_semantica(
                             "mw-sem-op",
                             "mw-clr-op",
-                            "5 Oportunidades Alto Retorno",
-                            [f"**{o.id}:** {o.titulo} ({o.territorio} · {o.ventana_captura})" for o in mat_obj.oportunidades_alto_retorno],
+                            "5 Oportunidades Alto Retorno (Ranking · 100%)",
+                            [
+                                f"**#{o.ranking_importancia} {o.id} [{o.peso_pct:.1f}% · Score {o.score_ponderado:.2f} · {o.nivel_prioridad}]:** "
+                                f"{o.titulo} ({o.territorio} · Imp {o.impacto_1_10:.1f} / Urg {o.urgencia_o_probabilidad_1_10:.1f})"
+                                for o in sorted(mat_obj.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado)
+                            ],
                         )
                     )
 
-                st.markdown("#### Playbook Estratégico Detallado — 9 Estrategias Profundas")
+                st.markdown("#### Playbook Estratégico Ponderado — 9 Estrategias Profundas (Suma = 100.0%)")
                 for hor in ("Corto Plazo (0–90 días)", "Mediano Plazo (3–12 meses)", "Largo Plazo (12–36 meses)"):
                     st.markdown(f"##### {hor}")
-                    ests_h = [e for e in mat_obj.estrategias_profundas if e.horizonte == hor]
+                    ests_h = sorted(
+                        [e for e in mat_obj.estrategias_profundas if e.horizonte == hor],
+                        key=lambda x: -x.score_ponderado,
+                    )
                     ecols = st.columns(3, gap="small")
                     for col_e, est in zip(ecols, ests_h):
                         with col_e:
                             st.html(
                                 f'<div class="mw-est-card">'
-                                f'<div style="font-weight:700; color:#9E2A2B; margin-bottom:4px;">{html.escape(est.id)}. {html.escape(est.titulo_ejecutivo)}</div>'
+                                f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">'
+                                f'  <span style="font-weight:700; color:#9E2A2B;">#{est.ranking_importancia} · {html.escape(est.id)} · {html.escape(est.nivel_prioridad)}</span>'
+                                f'  <span class="mw-badge mw-badge-brand">Peso {est.peso_pct:.1f}% · Score {est.score_ponderado:.2f}/10</span>'
+                                f"</div>"
+                                f'<div style="font-weight:700; color:#0D0E12; margin-bottom:4px;">{html.escape(est.titulo_ejecutivo)}</div>'
+                                f'<div style="font-size:0.78rem; color:#475569; margin-bottom:4px;">Impacto: <b>{est.impacto_1_10:.1f}/10</b> · Urgencia: <b>{est.urgencia_o_probabilidad_1_10:.1f}/10</b></div>'
                                 f'<div><b>Qué y por qué:</b> {html.escape(est.que_y_por_que_hacerlo)}</div>'
                                 f'<div style="margin-top:4px;"><b>Cómo:</b> {html.escape(est.como_hacerlo)}</div>'
                                 f'<div style="margin-top:4px;"><b>Cuándo:</b> {html.escape(est.cuando_hacerlo)}</div>'
@@ -2538,7 +2540,7 @@ try:
                                 f"</div>"
                             )
             else:
-                st.info("Haz clic en **🔄 Actualizar Radar** para generar la Matriz 5×5×5 y las 9 Estrategias.")
+                st.info("Haz clic en **🔄 Actualizar Radar** para generar la Matriz Ponderada y las 9 Estrategias.")
 except Exception as exc_f2:
     st.warning(f"Módulo Multi-Agente en espera: {mod_seg.sanitizar_salida(str(exc_f2))}")
 

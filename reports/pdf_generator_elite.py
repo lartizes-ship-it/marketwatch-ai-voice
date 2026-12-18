@@ -101,7 +101,8 @@ def _construir_documento_pdf(
     kpis: dict[str, str],
     filtros_corte: dict[str, Any],
     escala_tipografica: float = 1.0,
-    max_chars_estrategia: int = 230,
+    max_chars_estrategia: int = 128,
+    max_chars_extenso: int = 760,
 ) -> bytes:
     buf = io.BytesIO()
     margen_x = 11 * mm
@@ -279,9 +280,9 @@ def _construir_documento_pdf(
     story.append(Spacer(1, 3.5 * mm))
 
     # Gráficos 1 y 2 en alta resolución (300 DPI)
-    story.append(Paragraph("PANORAMA MACRO Y POSICIONAMIENTO SECTORIAL (300 DPI)", st_h2))
+    story.append(Paragraph("PANORAMA MACRO Y CONCENTRACIÓN PARETO 80/20 (300 DPI)", st_h2))
     g1_png = graficos_png.get("g1_cascada_yoy")
-    g2_png = graficos_png.get("g2_matriz_bcg")
+    g2_png = graficos_png.get("g2_pareto_8020")
     if g1_png:
         story.append(_imagen_desde_bytes(g1_png, width_mm=184, height_mm=84))
         story.append(Spacer(1, 2.5 * mm))
@@ -310,17 +311,17 @@ def _construir_documento_pdf(
     story.append(sint_tbl)
 
     # =========================================================================
-    # HOJA 2 — RADIOGRAFÍA SECTORIAL (GRÁFICOS 3–6 EN 2×2) + MATRIZ 5×5×5
+    # HOJA 2 — RADIOGRAFÍA SECTORIAL (GRÁFICOS 3–6 EN 2×2) + TABLA CONSOLIDADA PONDERACIONES
     # =========================================================================
     story.append(PageBreak())
-    story.append(Paragraph("HOJA 2 · RADIOGRAFÍA SECTORIAL, FUSIÓN RADAR Y MATRIZ DE DECISIÓN", st_h2))
-    story.append(HRFlowable(width="100%", thickness=1.0, color=CLR_CHAMPAN, spaceBefore=1, spaceAfter=3))
+    story.append(Paragraph("HOJA 2 · RADIOGRAFÍA SECTORIAL (300 DPI) Y TABLA CONSOLIDADA DE PONDERACIONES", st_h2))
+    story.append(HRFlowable(width="100%", thickness=1.0, color=CLR_CHAMPAN, spaceBefore=1, spaceAfter=2))
 
-    w_q = 91.5
-    h_q = 53.5
-    c3 = _imagen_desde_bytes(graficos_png["g3_pareto_8020"], w_q, h_q) if "g3_pareto_8020" in graficos_png else Paragraph("Gráfico 3", st_meta)
-    c4 = _imagen_desde_bytes(graficos_png["g4_heatmap_estacional"], w_q, h_q) if "g4_heatmap_estacional" in graficos_png else Paragraph("Gráfico 4", st_meta)
-    c5 = _imagen_desde_bytes(graficos_png["g5_bullet_ytd"], w_q, h_q) if "g5_bullet_ytd" in graficos_png else Paragraph("Gráfico 5", st_meta)
+    w_q = 91.0
+    h_q = 44.5
+    c3 = _imagen_desde_bytes(graficos_png["g3_brecha_promedio"], w_q, h_q) if "g3_brecha_promedio" in graficos_png else Paragraph("Gráfico 3", st_meta)
+    c4 = _imagen_desde_bytes(graficos_png["g4_matriz_bcg"], w_q, h_q) if "g4_matriz_bcg" in graficos_png else Paragraph("Gráfico 4", st_meta)
+    c5 = _imagen_desde_bytes(graficos_png["g5_heatmap_ytd"], w_q, h_q) if "g5_heatmap_ytd" in graficos_png else Paragraph("Gráfico 5", st_meta)
     c6 = _imagen_desde_bytes(graficos_png["g6_serie_radar_overlay"], w_q, h_q) if "g6_serie_radar_overlay" in graficos_png else Paragraph("Gráfico 6", st_meta)
 
     grid_2x2 = Table([[c3, c4], [c5, c6]], colWidths=[ancho_util / 2.0, ancho_util / 2.0])
@@ -329,82 +330,138 @@ def _construir_documento_pdf(
             [
                 ("ALIGN", (0, 0), (-1, -1), "CENTER"),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 1.5),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 1.5),
-                ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+                ("LEFTPADDING", (0, 0), (-1, -1), 1.2),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 1.2),
+                ("TOPPADDING", (0, 0), (-1, -1), 1.0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
             ]
         )
     )
     story.append(grid_2x2)
-    story.append(Spacer(1, 3 * mm))
+    story.append(Spacer(1, 2.0 * mm))
 
-    story.append(Paragraph("MATRIZ DE DECISIÓN DIRECTIVA — 5 RIESGOS, 5 OPORTUNIDADES Y 5 MITIGACIONES (1 A 1)", st_h2))
-    mit_by_r = {m.riesgo_id: m for m in matriz.mitigaciones_accionables}
+    story.append(Paragraph("TABLA CONSOLIDADA DE PONDERACIONES Y PRIORIZACIÓN (100.0% POR CATEGORÍA)", st_h2))
+    st_ctbl = ParagraphStyle("CTbl", fontName="Helvetica", fontSize=5.55 * f, leading=6.6 * f, textColor=CLR_TEXTO)
+    st_chdr = ParagraphStyle("CHdr", fontName="Helvetica-Bold", fontSize=5.8 * f, leading=6.9 * f, textColor=colors.white)
 
-    filas_matriz: list[list[Any]] = [
+    def _prio_html(nivel: str) -> str:
+        if nivel == "CRÍTICO":
+            return "<font color='#9E2A2B'><b>CRÍTICO</b></font>"
+        if nivel == "ALTO":
+            return "<font color='#B45309'><b>ALTO</b></font>"
+        return "<font color='#475569'><b>MEDIO</b></font>"
+
+    filas_cons: list[list[Any]] = [
         [
-            Paragraph("5 RIESGOS CRÍTICOS (PBI + RADAR)", st_tbl_hdr),
-            Paragraph("5 MITIGACIONES ACCIONABLES (1 A 1)", st_tbl_hdr),
-            Paragraph("5 OPORTUNIDADES DE ALTO RETORNO", st_tbl_hdr),
+            Paragraph("Categoría", st_chdr),
+            Paragraph("Factor / Iniciativa", st_chdr),
+            Paragraph("Peso %", st_chdr),
+            Paragraph("Imp.", st_chdr),
+            Paragraph("P./Urg.", st_chdr),
+            Paragraph("Score", st_chdr),
+            Paragraph("Prioridad", st_chdr),
         ]
     ]
-    for i in range(5):
-        r = matriz.riesgos_criticos[i]
-        m = mit_by_r.get(r.id) or matriz.mitigaciones_accionables[i]
-        o = matriz.oportunidades_alto_retorno[i]
-        filas_matriz.append(
-            [
-                Paragraph(
-                    f"<b>{r.id}. {_esc(r.titulo, 58)}</b> [{r.probabilidad}/{r.impacto}]<br/>"
-                    f"<font color='#475569'>Var: {_esc(r.variable_pbi_afectada, 44)} · Señal: {_esc(r.senal_temprana, 62)}</font>",
-                    st_tbl,
-                ),
-                Paragraph(
-                    f"<b>{m.id} → {m.riesgo_id}: {_esc(m.titulo, 56)}</b><br/>"
-                    f"<font color='#475569'>{_esc(m.accion_concreta, 92)} ({_esc(m.responsable, 28)} · {m.plazo})</font>",
-                    st_tbl,
-                ),
-                Paragraph(
-                    f"<b>{o.id}. {_esc(o.titulo, 58)}</b><br/>"
-                    f"<font color='#475569'>{_esc(o.territorio, 38)} · {_esc(o.tamano_estimado_pbi, 64)} · {o.ventana_captura}</font>",
-                    st_tbl,
-                ),
-            ]
-        )
+    bloques_cons = [
+        ("Riesgo", sorted(matriz.riesgos_criticos, key=lambda x: -x.score_ponderado), lambda x: f"{x.id} · {x.titulo}"),
+        ("Oportunidad", sorted(matriz.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado), lambda x: f"{x.id} · {x.titulo}"),
+        ("Mitigación", sorted(matriz.mitigaciones_accionables, key=lambda x: -x.score_ponderado), lambda x: f"{x.id}→{x.riesgo_id} · {x.titulo}"),
+        ("Estrategia", sorted(matriz.estrategias_profundas, key=lambda x: -x.score_ponderado), lambda x: f"{x.id} ({x.horizonte.split(' ')[0]}) · {x.titulo_ejecutivo}"),
+    ]
+    row_styles: list[tuple[Any, ...]] = [
+        ("BACKGROUND", (0, 0), (-1, 0), CLR_OBSIDIANA),
+        ("GRID", (0, 0), (-1, -1), 0.35, CLR_BORDER),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("ALIGN", (2, 0), (-1, -1), "CENTER"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 3),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 1.4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.4),
+    ]
+    bg_cat = {
+        "Riesgo": CLR_ROJO_BG,
+        "Oportunidad": CLR_VERDE_BG,
+        "Mitigación": CLR_AZUL_BG,
+        "Estrategia": CLR_CHAMPAN_BG,
+    }
+    row_idx = 1
+    for cat_lbl, lista_cat, fmt_fn in bloques_cons:
+        for it in lista_cat:
+            filas_cons.append(
+                [
+                    Paragraph(f"<b>{cat_lbl}</b>", st_ctbl),
+                    Paragraph(_esc(fmt_fn(it), 74), st_ctbl),
+                    Paragraph(f"<b>{it.peso_pct:.1f}%</b>", st_ctbl),
+                    Paragraph(f"{it.impacto_1_10:.1f}", st_ctbl),
+                    Paragraph(f"{it.urgencia_o_probabilidad_1_10:.1f}", st_ctbl),
+                    Paragraph(f"<b>{it.score_ponderado:.2f}</b>", st_ctbl),
+                    Paragraph(_prio_html(it.nivel_prioridad), st_ctbl),
+                ]
+            )
+            row_styles.append(("BACKGROUND", (0, row_idx), (-1, row_idx), bg_cat[cat_lbl]))
+            row_idx += 1
 
-    mat_tbl = Table(filas_matriz, colWidths=[ancho_util * 0.34, ancho_util * 0.33, ancho_util * 0.33])
-    mat_tbl.setStyle(
-        TableStyle(
-            [
-                ("BACKGROUND", (0, 0), (0, 0), CLR_VINO),
-                ("BACKGROUND", (1, 0), (1, 0), CLR_OBSIDIANA),
-                ("BACKGROUND", (2, 0), (2, 0), CLR_VERDE),
-                ("BACKGROUND", (0, 1), (0, -1), CLR_ROJO_BG),
-                ("BACKGROUND", (1, 1), (1, -1), CLR_AZUL_BG),
-                ("BACKGROUND", (2, 1), (2, -1), CLR_VERDE_BG),
-                ("GRID", (0, 0), (-1, -1), 0.4, CLR_BORDER),
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 4),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                ("TOPPADDING", (0, 0), (-1, -1), 3),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
-            ]
-        )
+    cons_tbl = Table(
+        filas_cons,
+        colWidths=[
+            ancho_util * 0.12,
+            ancho_util * 0.48,
+            ancho_util * 0.08,
+            ancho_util * 0.07,
+            ancho_util * 0.08,
+            ancho_util * 0.07,
+            ancho_util * 0.10,
+        ],
     )
-    story.append(mat_tbl)
+    cons_tbl.setStyle(TableStyle(row_styles))
+    story.append(cons_tbl)
 
     # =========================================================================
-    # HOJA 3 — PLAYBOOK ESTRATÉGICO DETALLADO (9 ESTRATEGIAS PROFUNDAS)
+    # HOJA 3 — CONCLUSIONES Y RECOMENDACIONES EXTENSAS + PLAYBOOK 9 ESTRATEGIAS
     # =========================================================================
     story.append(PageBreak())
     story.append(
         Paragraph(
-            "HOJA 3 · PLAYBOOK ESTRATÉGICO DETALLADO — 9 ESTRATEGIAS POR HORIZONTE (CORTO · MEDIANO · LARGO PLAZO)",
+            "HOJA 3 · CONCLUSIONES Y RECOMENDACIONES EXTENSAS · PLAYBOOK PONDERADO (9 ESTRATEGIAS)",
             st_h2,
         )
     )
-    story.append(HRFlowable(width="100%", thickness=1.2, color=CLR_CHAMPAN, spaceBefore=1, spaceAfter=3))
+    story.append(HRFlowable(width="100%", thickness=1.1, color=CLR_CHAMPAN, spaceBefore=1, spaceAfter=2.5))
+
+    st_ext_txt = ParagraphStyle("ExtTxt", fontName="Helvetica", fontSize=5.55 * f, leading=6.65 * f, textColor=CLR_TEXTO)
+    st_est_compact = ParagraphStyle("EstCmp", fontName="Helvetica", fontSize=5.25 * f, leading=6.25 * f, textColor=CLR_TEXTO)
+
+    # Bloque superior de 2 columnas editoriales limpias: Conclusiones + Recomendaciones Extensas
+    ext_tbl = Table(
+        [
+            [
+                Paragraph("CONCLUSIONES EJECUTIVAS EXTENSAS (PBI/SRI + RADAR)", st_tbl_hdr),
+                Paragraph("RECOMENDACIONES DIRECTIVAS EXTENSAS (GERENCIA GENERAL / COMERCIAL)", st_tbl_hdr),
+            ],
+            [
+                Paragraph(_esc(matriz.conclusiones_ejecutivas_extensas.replace("\n\n", " | "), max_chars_extenso), st_ext_txt),
+                Paragraph(_esc(matriz.recomendaciones_directivas_extensas.replace("\n\n", " | "), max_chars_extenso), st_ext_txt),
+            ],
+        ],
+        colWidths=[ancho_util / 2.0, ancho_util / 2.0],
+    )
+    ext_tbl.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (0, 0), CLR_OBSIDIANA),
+                ("BACKGROUND", (1, 0), (1, 0), CLR_VINO),
+                ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#F8FAFC")),
+                ("GRID", (0, 0), (-1, -1), 0.45, CLR_BORDER),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 4),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+            ]
+        )
+    )
+    story.append(ext_tbl)
+    story.append(Spacer(1, 2.0 * mm))
 
     horizontes_orden = [
         ("Corto Plazo (0–90 días)", CLR_VINO, colors.HexColor("#FFF5F5")),
@@ -413,7 +470,10 @@ def _construir_documento_pdf(
     ]
 
     for hor_lbl, clr_hdr, clr_bg in horizontes_orden:
-        ests = [e for e in matriz.estrategias_profundas if e.horizonte == hor_lbl][:3]
+        ests = sorted(
+            [e for e in matriz.estrategias_profundas if e.horizonte == hor_lbl],
+            key=lambda x: -x.score_ponderado,
+        )[:3]
         hdr_band = Table(
             [[Paragraph(f"HORIZONTE: {hor_lbl.upper()}", st_tbl_hdr)]],
             colWidths=[ancho_util],
@@ -422,9 +482,9 @@ def _construir_documento_pdf(
             TableStyle(
                 [
                     ("BACKGROUND", (0, 0), (-1, -1), clr_hdr),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 5),
-                    ("TOPPADDING", (0, 0), (-1, -1), 2),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 4),
+                    ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
                 ]
             )
         )
@@ -433,34 +493,33 @@ def _construir_documento_pdf(
         cols_est = []
         for est in ests:
             celda = Paragraph(
-                f"<b>{est.id}. {_esc(est.titulo_ejecutivo, 62)}</b><br/>"
-                f"<b>Qué y por qué:</b> {_esc(est.que_y_por_que_hacerlo, max_chars_estrategia)}<br/>"
+                f"<b>#{est.ranking_importancia} {est.id} [{est.peso_pct:.1f}% · {est.score_ponderado:.2f} · {est.nivel_prioridad}] {_esc(est.titulo_ejecutivo, 46)}</b><br/>"
+                f"<b>Qué/Por qué:</b> {_esc(est.que_y_por_que_hacerlo, max_chars_estrategia)}<br/>"
                 f"<b>Cómo:</b> {_esc(est.como_hacerlo, max_chars_estrategia)}<br/>"
-                f"<b>Cuándo:</b> {_esc(est.cuando_hacerlo, 105)}<br/>"
-                f"<b>Dónde:</b> {_esc(est.donde_hacerlo, 95)}<br/>"
-                f"<b>KPI y Dueño:</b> {_esc(est.kpi_y_responsable, 95)}",
-                st_est_txt,
+                f"<b>Cuándo:</b> {_esc(est.cuando_hacerlo, 68)} | <b>Dónde:</b> {_esc(est.donde_hacerlo, 64)}<br/>"
+                f"<b>KPI/Dueño:</b> {_esc(est.kpi_y_responsable, 74)}",
+                st_est_compact,
             )
             cols_est.append(celda)
         while len(cols_est) < 3:
-            cols_est.append(Paragraph("Dato no disponible en el corte actual.", st_est_txt))
+            cols_est.append(Paragraph("Dato no disponible en el corte actual.", st_est_compact))
 
         est_tbl = Table([cols_est], colWidths=[ancho_util / 3.0] * 3)
         est_tbl.setStyle(
             TableStyle(
                 [
                     ("BACKGROUND", (0, 0), (-1, -1), clr_bg),
-                    ("GRID", (0, 0), (-1, -1), 0.45, CLR_BORDER),
+                    ("GRID", (0, 0), (-1, -1), 0.4, CLR_BORDER),
                     ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 4),
-                    ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                    ("TOPPADDING", (0, 0), (-1, -1), 3),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 3),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+                    ("TOPPADDING", (0, 0), (-1, -1), 2),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
                 ]
             )
         )
         story.append(est_tbl)
-        story.append(Spacer(1, 2.5 * mm))
+        story.append(Spacer(1, 1.5 * mm))
 
     doc.build(story, onFirstPage=_dibujar_pie, onLaterPages=_dibujar_pie)
     return buf.getvalue()
@@ -474,8 +533,7 @@ def generar_pdf_ejecutivo_3_hojas(
 ) -> bytes:
     """
     Genera el PDF Ejecutivo co-branded de EXACTAMENTE 3 páginas verificadas con `pypdf`.
-    Ajusta automáticamente densidad editorial en hasta 4 perfiles si un bloque de texto
-    excede las 3 hojas exactas.
+    Ajusta automáticamente densidad editorial para garantizar 3 páginas exactas (ni 2 ni 4).
     """
     kpis_ef = kpis or {
         "kpi_mes_valor": "Dato no disponible",
@@ -489,13 +547,13 @@ def generar_pdf_ejecutivo_3_hojas(
     filtros_ef = filtros_corte or {}
 
     perfiles = [
-        (1.00, 225),
-        (0.94, 195),
-        (0.88, 165),
-        (0.82, 138),
+        (1.00, 128, 780),
+        (0.94, 110, 680),
+        (0.88, 95, 580),
+        (0.82, 82, 490),
     ]
     ultimo_pdf = b""
-    for escala, max_ch in perfiles:
+    for escala, max_ch, max_ext in perfiles:
         pdf_bytes = _construir_documento_pdf(
             matriz=matriz,
             graficos_png=graficos_png,
@@ -503,6 +561,7 @@ def generar_pdf_ejecutivo_3_hojas(
             filtros_corte=filtros_ef,
             escala_tipografica=escala,
             max_chars_estrategia=max_ch,
+            max_chars_extenso=max_ext,
         )
         ultimo_pdf = pdf_bytes
         n_pages = len(PdfReader(io.BytesIO(pdf_bytes)).pages)

@@ -2,8 +2,8 @@
   "fecha_corte": "2026-12-18",
   "umbral_minimo": 7.0,
   "total_evaluados": 28,
-  "total_aprobados": 19,
-  "total_descartados": 9,
+  "total_aprobados": 18,
+  "total_descartados": 10,
   "eventos_aprobados": [
     {
       "id": "RAD-8D44E5F8",
@@ -96,22 +96,6 @@
       "Nivel4_Descripcion": "Acuicultura Marina.",
       "polaridad": "Positiva",
       "impacto_esperado": "Impulso potencial en volumen de ventas y liquidez para Agricultura, Ganadería, Silvicultura Y Pesca..",
-      "score_impacto_financiero": 10.0,
-      "score_alcance_territorial": 8.0,
-      "score_horizonte": 8.4,
-      "score_relevancia": 9.0
-    },
-    {
-      "id": "RAD-582345DD",
-      "fecha": "2026-12-17",
-      "fuente": "Data Portuaria",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQYi1FbGJHRzdHWDQzcG5hcTgzMVhjY1AtdTBMRXUxemEzanNJQlZOaHdVblV2NWJURm5XeHhKWVNGR2JHS2lQTmtidmRSdUdZNVcxZGFka0ZSbHUxTHRjVkdVZDZWRXlLVnE1Z055clQybEFNbVNQbjctaFFGc2pOaWdIVGNvZmxtWlgxZzJuR1N2b3V0RG9vMkpNbkpkVTRUcUhFdXpSaUxJTnRTdWZHb3BsNDc0ZXNHZDgyNWdIX1AwMzlnbFNFWk1lQVo?oc=5",
-      "titular": "Exportaciones de Ecuador a la UE suman 6.300 millones de euros en 2025 - Data Portuaria",
-      "resumen_factual": "Exportaciones de Ecuador a la UE suman 6.300 millones de euros en 2025 Data Portuaria",
-      "Nivel1_Descripcion": "Agricultura, Ganadería, Silvicultura Y Pesca.",
-      "Nivel4_Descripcion": "Acuicultura Marina.",
-      "polaridad": "Mixta",
-      "impacto_esperado": "Efecto diferenciado en ventas, compras y márgenes operativos de Agricultura, Ganadería, Silvicultura Y Pesca..",
       "score_impacto_financiero": 10.0,
       "score_alcance_territorial": 8.0,
       "score_horizonte": 8.4,

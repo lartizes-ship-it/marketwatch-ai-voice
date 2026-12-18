@@ -157,12 +157,36 @@ def test_a_esquemas_4_agentes_y_separacion_probatoria(resultado_pipeline_tmp: di
         assert len(h.citas_radar) >= 1
         assert h.citas_radar[0].url.startswith("http")
 
-    # Cardinalidades exactas McKinsey: 5 Riesgos, 5 Oportunidades, 5 Mitigaciones 1:1, 9 Estrategias (3+3+3)
+    # Cardinalidades exactas McKinsey + Ponderaciones cuantitativas (suma == 100.0%)
     assert len(mat.riesgos_criticos) == 5
     assert len(mat.oportunidades_alto_retorno) == 5
     assert len(mat.mitigaciones_accionables) == 5
     assert {r.id for r in mat.riesgos_criticos} == {m.riesgo_id for m in mat.mitigaciones_accionables}
     assert len(mat.estrategias_profundas) == 9
+
+    for cat_items in (
+        mat.riesgos_criticos,
+        mat.oportunidades_alto_retorno,
+        mat.mitigaciones_accionables,
+        mat.estrategias_profundas,
+    ):
+        assert abs(sum(x.peso_pct for x in cat_items) - 100.0) <= 0.05
+        assert [x.ranking_importancia for x in cat_items] == list(range(1, len(cat_items) + 1))
+        scores = [x.score_ponderado for x in cat_items]
+        assert scores == sorted(scores, reverse=True), f"Listado no ordenado de mayor a menor score: {scores}"
+        for x in cat_items:
+            esperado = round(x.impacto_1_10 * 0.6 + x.urgencia_o_probabilidad_1_10 * 0.4, 2)
+            assert x.score_ponderado == esperado
+            esperado_prio = "CRÍTICO" if esperado >= 8.0 else ("ALTO" if esperado >= 6.5 else "MEDIO")
+            assert x.nivel_prioridad == esperado_prio
+
+    # Conclusiones y Recomendaciones extensas (>= 1,500 caracteres c/u y sustentadas)
+    assert len(mat.conclusiones_ejecutivas_extensas) >= 1500
+    assert len(mat.recomendaciones_directivas_extensas) >= 1500
+    assert "[DATO DURO PBI/SRI]" in mat.conclusiones_ejecutivas_extensas
+    assert "[CONTEXTO RADAR VERIFICADO]" in mat.conclusiones_ejecutivas_extensas
+    assert "[DATO DURO PBI/SRI]" in mat.recomendaciones_directivas_extensas
+
     for est in mat.estrategias_profundas:
         assert len(est.que_y_por_que_hacerlo) >= 80
         assert len(est.como_hacerlo) >= 80
@@ -176,7 +200,7 @@ def test_a_esquemas_4_agentes_y_separacion_probatoria(resultado_pipeline_tmp: di
 
 
 def test_b_seis_graficos_elite_y_exportacion_300dpi(resultado_pipeline_tmp: dict) -> None:
-    """(b) Verifica construcción de los 6 gráficos directivos Plotly y exportación PNG 300 DPI (Kaleido)."""
+    """(b) Verifica 6 gráficos directivos (height>=480, cero solapamientos, Top 8 + Otros, 300 DPI)."""
     pack = construir_6_graficos_elite(
         df_pbi=resultado_pipeline_tmp["df_pbi_muestra"],
         radar_tamizado=resultado_pipeline_tmp["radar_tamizado"],
@@ -184,18 +208,37 @@ def test_b_seis_graficos_elite_y_exportacion_300dpi(resultado_pipeline_tmp: dict
     figs = pack["figuras"]
     expected_keys = {
         "g1_cascada_yoy",
-        "g2_matriz_bcg",
-        "g3_pareto_8020",
-        "g4_heatmap_estacional",
-        "g5_bullet_ytd",
+        "g2_pareto_8020",
+        "g3_brecha_promedio",
+        "g4_matriz_bcg",
+        "g5_heatmap_ytd",
         "g6_serie_radar_overlay",
     }
     assert set(figs.keys()) == expected_keys
     for k, fig in figs.items():
         assert len(fig.data) >= 1, f"Gráfico {k} sin trazas."
-        assert fig.layout.showlegend is True, f"Gráfico {k} sin leyenda activa."
+        assert fig.layout.height >= 480, f"Gráfico {k} con altura < 480."
 
-    pngs = exportar_6_graficos_png_300dpi(figs, width=900, height=480, scale=3.0)
+    # Leyenda horizontal ARRIBA del área de trazado en Brecha % vs. Promedio
+    fig3 = figs["g3_brecha_promedio"]
+    assert fig3.layout.showlegend is True
+    assert fig3.layout.legend.orientation == "h"
+    assert float(fig3.layout.legend.y) >= 1.05
+
+    # Prueba dinámica de corte por empresa (> 8 empresas -> Top 8 + 'Otros (resto)' y g1 sin leyenda redundante)
+    df_emp = pd.DataFrame(
+        [
+            {"RUC_NombreEmpresa": f"EMPRESA CORPORATIVA ECUADOR S.A. #{i:02d}", "Total Ventas Reales": (15 - i) * 2_500_000.0}
+            for i in range(1, 13)
+        ]
+    )
+    pack_emp = construir_6_graficos_elite(df_pbi=df_emp, radar_tamizado=resultado_pipeline_tmp["radar_tamizado"])
+    assert set(pack_emp["figuras"].keys()) == expected_keys
+    assert pack_emp["figuras"]["g1_cascada_yoy"].layout.showlegend is False
+    x_pareto = list(pack_emp["figuras"]["g2_pareto_8020"].data[0].x)
+    assert any("Otros" in str(lbl) for lbl in x_pareto), f"Falta 'Otros (resto)' en Pareto > 8: {x_pareto}"
+
+    pngs = exportar_6_graficos_png_300dpi(figs, width=960, height=520, scale=3.0)
     assert set(pngs.keys()) == expected_keys
     for k, raw_png in pngs.items():
         assert raw_png.startswith(b"\x89PNG"), f"Exportación PNG 300 DPI inválida en {k}."
@@ -223,8 +266,8 @@ def test_c_pdf_ejecutivo_exactamente_3_paginas_pypdf(resultado_pipeline_tmp: dic
     texto_p2 = reader.pages[1].extract_text() or ""
     texto_p3 = reader.pages[2].extract_text() or ""
     assert "AI Studio" in texto_p1
-    assert "MATRIZ DE DECISIÓN" in texto_p2.upper() or "HOJA 2" in texto_p2.upper()
-    assert "PLAYBOOK ESTRATÉGICO" in texto_p3.upper() or "HOJA 3" in texto_p3.upper()
+    assert "TABLA CONSOLIDADA" in texto_p2.upper() or "HOJA 2" in texto_p2.upper()
+    assert "CONCLUSIONES" in texto_p3.upper() and "PLAYBOOK" in texto_p3.upper()
 
 
 def test_d_prompts_sectoriales_assets_y_arranque_limpio_app() -> None:
@@ -258,4 +301,6 @@ def test_d_prompts_sectoriales_assets_y_arranque_limpio_app() -> None:
     assert "cargar_modulos_fase2" in fn_names
     assert "logo_marketwatch.jpg" in src_app
     assert "logo_ai_studio.jpg" in src_app
+    assert "AI Studio — Human Prime" in src_app
+    assert "Pure Impact" not in src_app
     assert "Escuchar Resumen Ejecutivo" in src_app

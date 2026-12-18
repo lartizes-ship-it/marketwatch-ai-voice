@@ -1,35 +1,35 @@
 """
-MOTOR EDITORIAL PDF EJECUTIVO — EXACTAMENTE 3 HOJAS (ESTÁNDAR MCKINSEY & COMPANY).
+MOTOR EDITORIAL PDF EJECUTIVO — EXACTAMENTE 4 HOJAS (ESTÁNDAR MCKINSEY & COMPANY).
 
 Estructura estricta verificada por conteo de páginas con `pypdf`:
-  - HOJA 1 — Portada Analítica, KPIs Maestros y Panorama Macro:
-      * Cabecera co-branded grande (`assets/logo_marketwatch.jpg` izq + `assets/logo_ai_studio.jpg` der
-        + línea divisoria champán dorado `#C5A059`).
-      * Cinta de metadatos del corte activo (Año, Mes, Operación, Provincia/Cantón, CIIU).
-      * Cinta de 4 tarjetas KPI (`KPI Mes`, `KPI YTD`, `KPI 12M`, `% Margen Operativo`).
-      * Gráficos 1 y 2 en alta resolución (300 DPI vía Kaleido) + síntesis directiva al pie.
-  - HOJA 2 — Radiografía Sectorial, Fusión Radar y Matriz de Decisión:
+  - HOJA 1 — Portada Ejecutiva, KPIs Maestros y Panorama Macro:
+      * Cabecera co-branded en 3 columnas exclusivas (logo MarketWatch izq, título centrado sin
+        solapamiento, logo AI Studio — Human Prime der + línea divisoria champán dorado `#C5A059`).
+      * Cinta de metadatos del corte activo + 4 tarjetas KPI (subtítulos contextuales reales).
+      * Gráficos 1 y 2 en 300 DPI + Síntesis Directiva vinculando Corte Activo y Universo SRI.
+  - HOJA 2 — Radiografía Sectorial y Tabla Consolidada de Ponderaciones:
       * Cuadrícula limpia 2×2 con Gráficos 3, 4, 5 y 6 (300 DPI).
-      * Tabla ejecutiva compacta y codificada por color con los 5 Riesgos, 5 Oportunidades y 5 Mitigaciones.
-  - HOJA 3 — Playbook Estratégico Detallado (Énfasis Principal):
-      * Desarrollo extenso y estructurado de las 9 Estrategias Profundas
-        (3 Corto Plazo 0–90d | 3 Mediano Plazo 3–12m | 3 Largo Plazo 12–36m) con sus 6 campos
-        obligatorios: Título, Qué y Por qué, Cómo, Cuándo, Dónde y KPI/Responsable.
-      * Pie de página institucional con trazabilidad del Radar (fecha + medio) y firma técnica:
-        "Market Watch Inteligencia de Mercado · Powered by AI Studio — Human Prime".
+      * Tabla Consolidada de Ponderaciones y Priorización (100.0% por categoría, cero truncamientos '...').
+  - HOJA 3 — Conclusiones y Recomendaciones Extensas (100% Completo, 0% Truncamiento):
+      * Dos columnas editoriales amplias y aireadas con texto íntegro y marcadores limpios
+        (`Base SRI:` y `Radar Económico:`).
+  - HOJA 4 — Playbook Ponderado de 9 Estrategias (100% Completo, 0% Truncamiento):
+      * Rejilla editorial 3×3 (Corto, Mediano y Largo Plazo) con todos los campos completos,
+        pie institucional con fuentes económicas filtradas (Ecuador/LATAM/finanzas globales)
+        y firma técnica: "Market Watch Inteligencia de Mercado · Powered by AI Studio — Human Prime".
 """
 
 from __future__ import annotations
 
 import io
-from datetime import date
+import re
 from pathlib import Path
 from typing import Any, Optional
 from xml.sax.saxutils import escape as xml_escape
 
 from pypdf import PdfReader
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
@@ -44,6 +44,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from agents.pbi_schema import alias_ciiu_corto, es_fuente_economica_valida
 from agents.schemas import MatrizEstrategicaOutput
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -67,10 +68,46 @@ CLR_BORDER = colors.HexColor("#CBD5E1")
 CLR_TEXTO = colors.HexColor("#0F172A")
 
 
-def _esc(texto: Any, max_chars: Optional[int] = None) -> str:
+def _limpiar_prosa_editorial(texto: Any, convertir_parrafos: bool = False) -> str:
+    """
+    Limpia etiquetas duplicadas o crudas sin truncar texto con '...':
+      - Deduplica [DATO DURO PBI/SRI] y [CONTEXTO RADAR VERIFICADO] repetidos.
+      - Elimina URLs crudas entre paréntesis en la prosa (trazabilidad queda en el pie).
+      - Corrige palabras consecutivas duplicadas accidentales.
+      - Convierte marcadores técnicos en etiquetas editoriales limpias en negrita:
+        `Base SRI:` y `Radar Económico:`.
+    """
     s = str(texto or "").strip()
-    if max_chars and len(s) > max_chars:
-        s = s[: max_chars - 1].rstrip(" ,;.") + "…"
+    # Deduplicar marcadores repetidos
+    s = re.sub(r"(\[CONTEXTO RADAR VERIFICADO\]\s*){2,}", "[CONTEXTO RADAR VERIFICADO] ", s)
+    s = re.sub(r"(\[DATO DURO PBI/SRI\]\s*){2,}", "[DATO DURO PBI/SRI] ", s)
+    # Limpiar URLs crudas embebidas entre paréntesis en la narrativa editorial
+    s = re.sub(r"\s*\(https?://[^)]+\)", "", s)
+    # Quitar elipsis residuales si vinieran de algún texto externo
+    s = s.replace("...", "").replace("…", "")
+    # Corregir duplicación accidental de palabras consecutivas (ej. "de de")
+    s = re.sub(r"\b([A-Za-zÁÉÍÓÚáéíóúñÑ]{2,})\s+\1\b", r"\1", s, flags=re.IGNORECASE)
+
+    # Normalizar saltos de párrafo antes de escapar XML
+    if convertir_parrafos:
+        parrafos = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n\s*\n+", s) if p.strip()]
+        esc_p = [xml_escape(p) for p in parrafos]
+        out = "<br/><br/>".join(esc_p)
+    else:
+        out = xml_escape(re.sub(r"\s+", " ", s).strip())
+
+    out = out.replace("[DATO DURO PBI/SRI]", "<b>Base SRI:</b>")
+    out = out.replace("[CONTEXTO RADAR VERIFICADO]", "<b>Radar Económico:</b>")
+    # Resaltar encabezados numerados/bloques en Hoja 3
+    out = re.sub(r"(^|<br/><br/>)(\d+\.\s+[^:]+:)", r"\1<b>\2</b>", out)
+    out = re.sub(r"(^|<br/><br/>)(Bloque\s+\d+\s+—\s+[^:]+:)", r"\1<b>\2</b>", out)
+    return out
+
+
+def _esc_plano(texto: Any) -> str:
+    """Escapa texto plano sin truncar jamás con '...'."""
+    s = re.sub(r"\s+", " ", str(texto or "").strip())
+    s = s.replace("...", "").replace("…", "")
     return xml_escape(s)
 
 
@@ -97,23 +134,42 @@ def _imagen_desde_bytes(png_bytes: bytes, width_mm: float, height_mm: float) -> 
     return RLImage(io.BytesIO(png_bytes), width=width_mm * mm, height=height_mm * mm)
 
 
-def _construir_documento_pdf(
+def _subtitulo_kpi_limpio(valor_var: str, fallback_ctx: str) -> str:
+    s = str(valor_var or "").strip()
+    if not s or "0.0%" in s or s.upper() == "N/D":
+        return fallback_ctx
+    return s
+
+
+def _construir_documento_pdf_4_hojas(
     matriz: MatrizEstrategicaOutput,
     graficos_png: dict[str, bytes],
     kpis: dict[str, str],
     filtros_corte: dict[str, Any],
     escala_tipografica: float = 1.0,
-    max_chars_estrategia: int = 128,
-    max_chars_extenso: int = 760,
 ) -> bytes:
     buf = io.BytesIO()
     margen_x = 11 * mm
     ancho_util = A4[0] - 2 * margen_x
 
-    # Pie institucional de trazabilidad con fuentes verificadas del Radar
-    fuentes_pie = ", ".join(
-        f"{c.fuente} ({c.fecha_publicacion})" for c in (matriz.trazabilidad_fuentes or [])[:4]
-    ) or "Base SRI Oficial / Power BI"
+    # Filtrar estrictamente fuentes económicas válidas (excluye medios locales extranjeros irrelevantes)
+    citas_validas = [
+        c for c in (matriz.trazabilidad_fuentes or []) if es_fuente_economica_valida(c.fuente, c.url)
+    ]
+    partes_fuentes: list[str] = []
+    vistas_fuentes: set[str] = set()
+    for c in citas_validas:
+        nom_limpio = re.sub(r"\s*\([^)]*\)\s*", " ", str(c.fuente or "")).strip()
+        if not nom_limpio or nom_limpio.lower() in vistas_fuentes:
+            continue
+        item = f"{nom_limpio} ({c.fecha_publicacion})"
+        candidato = ", ".join(partes_fuentes + [item])
+        if len(candidato) <= 122:
+            partes_fuentes.append(item)
+            vistas_fuentes.add(nom_limpio.lower())
+        if len(partes_fuentes) >= 5:
+            break
+    fuentes_pie = ", ".join(partes_fuentes) or "Base SRI Oficial / Power BI Ventas SRI Pro"
 
     def _dibujar_pie(canvas, doc):
         pg = canvas.getPageNumber()
@@ -128,12 +184,12 @@ def _construir_documento_pdf(
             8.5 * mm,
             "Market Watch Inteligencia de Mercado · Powered by AI Studio — Human Prime",
         )
-        canvas.setFont("Helvetica", 6.3)
+        canvas.setFont("Helvetica", 6.2)
         canvas.setFillColor(CLR_SLATE)
-        canvas.drawString(margen_x, 5.2 * mm, f"Trazabilidad Radar: {fuentes_pie[:115]}")
+        canvas.drawString(margen_x, 5.2 * mm, f"Fuentes Radar Verificadas: {fuentes_pie}")
         canvas.setFont("Helvetica-Bold", 7.0)
         canvas.setFillColor(CLR_VINO)
-        canvas.drawRightString(A4[0] - margen_x, 8.5 * mm, f"Página {pg} de 3")
+        canvas.drawRightString(A4[0] - margen_x, 8.5 * mm, f"Página {pg} de 4")
         canvas.restoreState()
 
     doc = SimpleDocTemplate(
@@ -143,40 +199,72 @@ def _construir_documento_pdf(
         rightMargin=margen_x,
         topMargin=9 * mm,
         bottomMargin=15 * mm,
-        title="Market Watch — Informe Ejecutivo de Inteligencia Económica (3 Hojas)",
+        title="Market Watch — Informe Ejecutivo de Inteligencia Económica (4 Hojas)",
         author="AI Studio — Human Prime",
     )
 
     f = escala_tipografica
-    st_h1 = ParagraphStyle("H1", fontName="Helvetica-Bold", fontSize=11.5 * f, leading=13.5 * f, textColor=CLR_OBSIDIANA)
-    st_h2 = ParagraphStyle("H2", fontName="Helvetica-Bold", fontSize=8.8 * f, leading=10.5 * f, textColor=CLR_VINO, spaceBefore=2, spaceAfter=2)
-    st_meta = ParagraphStyle("Meta", fontName="Helvetica", fontSize=7.2 * f, leading=9.0 * f, textColor=CLR_SLATE)
-    st_body = ParagraphStyle("Body", fontName="Helvetica", fontSize=7.3 * f, leading=9.2 * f, textColor=CLR_TEXTO)
-    st_tbl = ParagraphStyle("Tbl", fontName="Helvetica", fontSize=6.3 * f, leading=7.8 * f, textColor=CLR_TEXTO)
-    st_tbl_hdr = ParagraphStyle("TblHdr", fontName="Helvetica-Bold", fontSize=6.7 * f, leading=8.0 * f, textColor=colors.white)
-    st_est_tit = ParagraphStyle("EstTit", fontName="Helvetica-Bold", fontSize=6.7 * f, leading=8.0 * f, textColor=CLR_OBSIDIANA)
-    st_est_txt = ParagraphStyle("EstTxt", fontName="Helvetica", fontSize=5.8 * f, leading=7.0 * f, textColor=CLR_TEXTO)
-    st_right = ParagraphStyle("Right", fontName="Helvetica-Bold", fontSize=7.0 * f, leading=8.6 * f, textColor=CLR_CHAMPAN, alignment=TA_RIGHT)
+    st_hdr_title = ParagraphStyle(
+        "HdrTitle",
+        fontName="Helvetica-Bold",
+        fontSize=10.4 * f,
+        leading=12.4 * f,
+        textColor=CLR_OBSIDIANA,
+        alignment=TA_CENTER,
+    )
+    st_hdr_sub = ParagraphStyle(
+        "HdrSub",
+        fontName="Helvetica",
+        fontSize=7.0 * f,
+        leading=8.8 * f,
+        textColor=CLR_SLATE,
+        alignment=TA_CENTER,
+    )
+    st_h2 = ParagraphStyle(
+        "H2",
+        fontName="Helvetica-Bold",
+        fontSize=8.6 * f,
+        leading=10.2 * f,
+        textColor=CLR_VINO,
+        spaceBefore=1.5,
+        spaceAfter=2,
+    )
+    st_meta = ParagraphStyle("Meta", fontName="Helvetica", fontSize=7.0 * f, leading=8.6 * f, textColor=CLR_SLATE)
+    st_body = ParagraphStyle("Body", fontName="Helvetica", fontSize=7.1 * f, leading=9.0 * f, textColor=CLR_TEXTO)
+    st_tbl_hdr = ParagraphStyle("TblHdr", fontName="Helvetica-Bold", fontSize=6.4 * f, leading=7.8 * f, textColor=colors.white)
+    st_right = ParagraphStyle("Right", fontName="Helvetica-Bold", fontSize=6.6 * f, leading=8.0 * f, textColor=CLR_CHAMPAN, alignment=TA_RIGHT)
 
     story: list[Any] = []
 
     # =========================================================================
-    # HOJA 1 — PORTADA ANALÍTICA, KPIS MAESTROS Y PANORAMA MACRO (GRÁFICOS 1 Y 2)
+    # HOJA 1 — PORTADA EJECUTIVA, 4 KPIS MAESTROS Y GRÁFICOS 1–2 (300 DPI)
     # =========================================================================
-    logo_mw = _imagen_proporcional(LOGO_MW_PATH, max_w_mm=56, max_h_mm=18)
+    logo_mw = _imagen_proporcional(LOGO_MW_PATH, max_w_mm=38, max_h_mm=15)
     logo_ai_path = LOGO_AI_PATH if LOGO_AI_PATH.exists() else LOGO_AI_PNG_FALLBACK
-    logo_ai = _imagen_proporcional(logo_ai_path, max_w_mm=24, max_h_mm=18)
+    logo_ai = _imagen_proporcional(logo_ai_path, max_w_mm=17, max_h_mm=12.5)
 
-    col_izq = logo_mw or Paragraph("<b>MARKET WATCH</b><br/>Inteligencia de Mercado", st_h1)
-    col_cen = Paragraph(
-        f"<b>INFORME EJECUTIVO DE INTELIGENCIA ECONÓMICA</b><br/>"
-        f"<font size='{7.2 * f:.1f}' color='#475569'>Modelo Power BI (Ventas SRI Pro) × Radar Multi-Agente · Corte {matriz.fecha_corte}</font>",
-        st_h1,
+    col_izq: Any = logo_mw or Paragraph("<b>MARKET WATCH</b>", st_hdr_title)
+    col_cen_tbl = Table(
+        [
+            [Paragraph("INFORME EJECUTIVO DE INTELIGENCIA ECONÓMICA", st_hdr_title)],
+            [Paragraph(f"Power BI (Ventas SRI Pro) × Radar Multi-Agente · Corte {matriz.fecha_corte}", st_hdr_sub)],
+        ],
+        colWidths=[ancho_util - 86 * mm],
+    )
+    col_cen_tbl.setStyle(
+        TableStyle(
+            [
+                ("LEFTPADDING", (0, 0), (-1, -1), 4),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                ("TOPPADDING", (0, 0), (-1, -1), 0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+            ]
+        )
     )
     if logo_ai:
         col_der_tbl = Table(
             [[logo_ai], [Paragraph("AI Studio — Human Prime", st_right)]],
-            colWidths=[36 * mm],
+            colWidths=[42 * mm],
         )
         col_der_tbl.setStyle(
             TableStyle(
@@ -195,37 +283,40 @@ def _construir_documento_pdf(
         col_der = Paragraph("AI Studio — Human Prime", st_right)
 
     hdr_tbl = Table(
-        [[col_izq, col_cen, col_der]],
-        colWidths=[54 * mm, ancho_util - 94 * mm, 40 * mm],
+        [[col_izq, col_cen_tbl, col_der]],
+        colWidths=[44 * mm, ancho_util - 86 * mm, 42 * mm],
     )
     hdr_tbl.setStyle(
         TableStyle(
             [
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 2),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 2),
+                ("ALIGN", (0, 0), (0, 0), "LEFT"),
+                ("ALIGN", (1, 0), (1, 0), "CENTER"),
+                ("ALIGN", (2, 0), (2, 0), "RIGHT"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 1),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 1),
                 ("TOPPADDING", (0, 0), (-1, -1), 1),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
             ]
         )
     )
     story.append(hdr_tbl)
-    story.append(HRFlowable(width="100%", thickness=1.8, color=CLR_CHAMPAN, spaceBefore=2, spaceAfter=4))
+    story.append(HRFlowable(width="100%", thickness=1.6, color=CLR_CHAMPAN, spaceBefore=2, spaceAfter=3.5))
 
-    # Metadatos del corte activo
+    # Ficha del corte activo
     anios_txt = ", ".join(str(a) for a in (filtros_corte.get("anios") or [])) or "Consolidado 2021–2026"
     mes_txt = str(filtros_corte.get("mes") or "Todos los meses")
     op_txt = str(filtros_corte.get("operacion") or "Total Ventas / Operación Activa")
     terr_txt = ", ".join(str(x) for x in ((filtros_corte.get("provincias") or []) + (filtros_corte.get("cantones") or []))) or "Ecuador (Nacional)"
-    ciiu_txt = ", ".join(str(x)[:30] for x in (filtros_corte.get("sectores_ciiu_n1") or [])) or "Todos los Macrosectores DimCIIU"
+    ciiu_txt = ", ".join(alias_ciiu_corto(str(x)) for x in (filtros_corte.get("sectores_ciiu_n1") or [])) or "Todos los Macrosectores DimCIIU"
 
     meta_tbl = Table(
         [
             [
                 Paragraph(
-                    f"<b>Año:</b> {_esc(anios_txt)}  |  <b>Mes:</b> {_esc(mes_txt)}  |  "
-                    f"<b>Operación:</b> {_esc(op_txt)}  |  <b>Territorio:</b> {_esc(terr_txt)}  |  "
-                    f"<b>CIIU:</b> {_esc(ciiu_txt)}",
+                    f"<b>Año:</b> {_esc_plano(anios_txt)}  |  <b>Mes:</b> {_esc_plano(mes_txt)}  |  "
+                    f"<b>Operación:</b> {_esc_plano(op_txt)}  |  <b>Territorio:</b> {_esc_plano(terr_txt)}  |  "
+                    f"<b>CIIU:</b> {_esc_plano(ciiu_txt)}",
                     st_meta,
                 )
             ]
@@ -239,31 +330,30 @@ def _construir_documento_pdf(
                 ("BOX", (0, 0), (-1, -1), 0.5, CLR_BORDER),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-                ("TOPPADDING", (0, 0), (-1, -1), 3),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                ("TOPPADDING", (0, 0), (-1, -1), 2.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
             ]
         )
     )
     story.append(meta_tbl)
-    story.append(Spacer(1, 3 * mm))
+    story.append(Spacer(1, 2.5 * mm))
 
-    # Cinta de 4 tarjetas KPI
+    # Cinta de 4 tarjetas KPI (sin '+0.0%' vacío: subtítulos contextuales reales)
     kpi_cards = [
-        ("KPI MES", kpis.get("kpi_mes_valor", "N/D"), f"Var: {kpis.get('kpi_mes_var', 'N/D')}"),
-        ("KPI YTD", kpis.get("kpi_ytd_valor", "N/D"), f"Dif YTD/LYTD: {kpis.get('kpi_ytd_var', 'N/D')}"),
-        ("KPI 12M (ULT12 MS)", kpis.get("kpi_12m_valor", "N/D"), f"Var 12M: {kpis.get('kpi_12m_var', 'N/D')}"),
-        ("% MARGEN OPERATIVO", kpis.get("margen_operativo", "N/D"), "Modelo Power BI SRI Pro"),
+        ("KPI MES", kpis.get("kpi_mes_valor", "Dato no disponible"), _subtitulo_kpi_limpio(kpis.get("kpi_mes_var", ""), "Promedio Mensual")),
+        ("KPI YTD", kpis.get("kpi_ytd_valor", "Dato no disponible"), _subtitulo_kpi_limpio(kpis.get("kpi_ytd_var", ""), "Corte Consolidado")),
+        ("KPI 12M (ULT12 MS)", kpis.get("kpi_12m_valor", "Dato no disponible"), _subtitulo_kpi_limpio(kpis.get("kpi_12m_var", ""), "Base Top Activa")),
+        ("% MARGEN OPERATIVO", kpis.get("margen_operativo", "Dato no disponible"), "Modelo Power BI SRI Pro"),
     ]
-    kpi_cells = []
-    for tit, val, sub in kpi_cards:
-        kpi_cells.append(
-            Paragraph(
-                f"<font size='{6.3 * f:.1f}' color='#64748B'><b>{tit}</b></font><br/>"
-                f"<font size='{11.2 * f:.1f}' color='#0D0E12'><b>{_esc(val)}</b></font><br/>"
-                f"<font size='{6.5 * f:.1f}' color='#9E2A2B'><b>{_esc(sub)}</b></font>",
-                st_body,
-            )
+    kpi_cells = [
+        Paragraph(
+            f"<font size='{6.2 * f:.1f}' color='#64748B'><b>{tit}</b></font><br/>"
+            f"<font size='{11.0 * f:.1f}' color='#0D0E12'><b>{_esc_plano(val)}</b></font><br/>"
+            f"<font size='{6.4 * f:.1f}' color='#9E2A2B'><b>{_esc_plano(sub)}</b></font>",
+            st_body,
         )
+        for tit, val, sub in kpi_cards
+    ]
     kpi_tbl = Table([kpi_cells], colWidths=[ancho_util / 4.0] * 4)
     kpi_tbl.setStyle(
         TableStyle(
@@ -273,30 +363,30 @@ def _construir_documento_pdf(
                 ("INNERGRID", (0, 0), (-1, -1), 0.5, CLR_BORDER),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-                ("TOPPADDING", (0, 0), (-1, -1), 5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+                ("TOPPADDING", (0, 0), (-1, -1), 4.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
             ]
         )
     )
     story.append(kpi_tbl)
-    story.append(Spacer(1, 3.5 * mm))
+    story.append(Spacer(1, 3.0 * mm))
 
     # Gráficos 1 y 2 en alta resolución (300 DPI)
     story.append(Paragraph("PANORAMA MACRO Y CONCENTRACIÓN PARETO 80/20 (300 DPI)", st_h2))
-    g1_png = graficos_png.get("g1_cascada_yoy")
-    g2_png = graficos_png.get("g2_pareto_8020")
-    if g1_png:
-        story.append(_imagen_desde_bytes(g1_png, width_mm=184, height_mm=84))
+    if "g1_cascada_yoy" in graficos_png:
+        story.append(_imagen_desde_bytes(graficos_png["g1_cascada_yoy"], width_mm=184, height_mm=80))
+        story.append(Spacer(1, 2.0 * mm))
+    if "g2_pareto_8020" in graficos_png:
+        story.append(_imagen_desde_bytes(graficos_png["g2_pareto_8020"], width_mm=184, height_mm=80))
         story.append(Spacer(1, 2.5 * mm))
-    if g2_png:
-        story.append(_imagen_desde_bytes(g2_png, width_mm=184, height_mm=84))
-        story.append(Spacer(1, 3.0 * mm))
 
-    # Síntesis ejecutiva al pie de la Hoja 1
-    sint_tbl = Table(
-        [[Paragraph(f"<b>Síntesis Directiva:</b> {_esc(matriz.sintesis_directiva, 460)}", st_body)]],
-        colWidths=[ancho_util],
+    # Síntesis Directiva vinculando Corte Activo con Universo Nacional SRI ($230.22 B)
+    corte_ytd = kpis.get("kpi_ytd_valor", "Corte Activo")
+    puente_corte = (
+        f"<b>Síntesis Directiva (Corte Activo {corte_ytd} vs. Universo Nacional SRI $230.22 mil millones):</b> "
+        f"{_limpiar_prosa_editorial(matriz.sintesis_directiva)}"
     )
+    sint_tbl = Table([[Paragraph(puente_corte, st_body)]], colWidths=[ancho_util])
     sint_tbl.setStyle(
         TableStyle(
             [
@@ -313,14 +403,14 @@ def _construir_documento_pdf(
     story.append(sint_tbl)
 
     # =========================================================================
-    # HOJA 2 — RADIOGRAFÍA SECTORIAL (GRÁFICOS 3–6 EN 2×2) + TABLA CONSOLIDADA PONDERACIONES
+    # HOJA 2 — RADIOGRAFÍA SECTORIAL (GRÁFICOS 3–6 EN 2×2) + TABLA CONSOLIDADA
     # =========================================================================
     story.append(PageBreak())
     story.append(Paragraph("HOJA 2 · RADIOGRAFÍA SECTORIAL (300 DPI) Y TABLA CONSOLIDADA DE PONDERACIONES", st_h2))
     story.append(HRFlowable(width="100%", thickness=1.0, color=CLR_CHAMPAN, spaceBefore=1, spaceAfter=2))
 
     w_q = 91.0
-    h_q = 44.5
+    h_q = 43.0
     c3 = _imagen_desde_bytes(graficos_png["g3_brecha_promedio"], w_q, h_q) if "g3_brecha_promedio" in graficos_png else Paragraph("Gráfico 3", st_meta)
     c4 = _imagen_desde_bytes(graficos_png["g4_matriz_bcg"], w_q, h_q) if "g4_matriz_bcg" in graficos_png else Paragraph("Gráfico 4", st_meta)
     c5 = _imagen_desde_bytes(graficos_png["g5_heatmap_ytd"], w_q, h_q) if "g5_heatmap_ytd" in graficos_png else Paragraph("Gráfico 5", st_meta)
@@ -332,8 +422,8 @@ def _construir_documento_pdf(
             [
                 ("ALIGN", (0, 0), (-1, -1), "CENTER"),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 1.2),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 1.2),
+                ("LEFTPADDING", (0, 0), (-1, -1), 1.0),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 1.0),
                 ("TOPPADDING", (0, 0), (-1, -1), 1.0),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
             ]
@@ -342,9 +432,9 @@ def _construir_documento_pdf(
     story.append(grid_2x2)
     story.append(Spacer(1, 2.0 * mm))
 
-    story.append(Paragraph("TABLA CONSOLIDADA DE PONDERACIONES Y PRIORIZACIÓN (100.0% POR CATEGORÍA)", st_h2))
+    story.append(Paragraph("TABLA CONSOLIDADA DE PONDERACIONES Y PRIORIZACIÓN (SUMA 100.0% POR CATEGORÍA)", st_h2))
     st_ctbl = ParagraphStyle("CTbl", fontName="Helvetica", fontSize=5.55 * f, leading=6.6 * f, textColor=CLR_TEXTO)
-    st_chdr = ParagraphStyle("CHdr", fontName="Helvetica-Bold", fontSize=5.8 * f, leading=6.9 * f, textColor=colors.white)
+    st_chdr = ParagraphStyle("CHdr", fontName="Helvetica-Bold", fontSize=5.8 * f, leading=6.8 * f, textColor=colors.white)
 
     def _prio_html(nivel: str) -> str:
         if nivel == "CRÍTICO":
@@ -365,8 +455,8 @@ def _construir_documento_pdf(
         ]
     ]
     bloques_cons = [
-        ("Riesgo", sorted(matriz.riesgos_criticos, key=lambda x: -x.score_ponderado), lambda x: f"{x.id} · {x.titulo}"),
-        ("Oportunidad", sorted(matriz.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado), lambda x: f"{x.id} · {x.titulo}"),
+        ("Oportunidad", sorted(matriz.oportunidades_alto_retorno, key=lambda x: -x.score_ponderado), lambda x: f"{x.id} · {alias_ciiu_corto(x.titulo)}"),
+        ("Riesgo", sorted(matriz.riesgos_criticos, key=lambda x: -x.score_ponderado), lambda x: f"{x.id} · {alias_ciiu_corto(x.titulo)}"),
         ("Mitigación", sorted(matriz.mitigaciones_accionables, key=lambda x: -x.score_ponderado), lambda x: f"{x.id}→{x.riesgo_id} · {x.titulo}"),
         ("Estrategia", sorted(matriz.estrategias_profundas, key=lambda x: -x.score_ponderado), lambda x: f"{x.id} ({x.horizonte.split(' ')[0]}) · {x.titulo_ejecutivo}"),
     ]
@@ -377,12 +467,12 @@ def _construir_documento_pdf(
         ("ALIGN", (2, 0), (-1, -1), "CENTER"),
         ("LEFTPADDING", (0, 0), (-1, -1), 3),
         ("RIGHTPADDING", (0, 0), (-1, -1), 3),
-        ("TOPPADDING", (0, 0), (-1, -1), 1.4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.4),
+        ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
     ]
     bg_cat = {
-        "Riesgo": CLR_ROJO_BG,
         "Oportunidad": CLR_VERDE_BG,
+        "Riesgo": CLR_ROJO_BG,
         "Mitigación": CLR_AZUL_BG,
         "Estrategia": CLR_CHAMPAN_BG,
     }
@@ -392,7 +482,7 @@ def _construir_documento_pdf(
             filas_cons.append(
                 [
                     Paragraph(f"<b>{cat_lbl}</b>", st_ctbl),
-                    Paragraph(_esc(fmt_fn(it), 74), st_ctbl),
+                    Paragraph(_esc_plano(fmt_fn(it)), st_ctbl),
                     Paragraph(f"<b>{it.peso_pct:.1f}%</b>", st_ctbl),
                     Paragraph(f"{it.impacto_1_10:.1f}", st_ctbl),
                     Paragraph(f"{it.urgencia_o_probabilidad_1_10:.1f}", st_ctbl),
@@ -407,10 +497,10 @@ def _construir_documento_pdf(
         filas_cons,
         colWidths=[
             ancho_util * 0.12,
-            ancho_util * 0.48,
+            ancho_util * 0.49,
             ancho_util * 0.08,
             ancho_util * 0.07,
-            ancho_util * 0.08,
+            ancho_util * 0.07,
             ancho_util * 0.07,
             ancho_util * 0.10,
         ],
@@ -419,30 +509,37 @@ def _construir_documento_pdf(
     story.append(cons_tbl)
 
     # =========================================================================
-    # HOJA 3 — CONCLUSIONES Y RECOMENDACIONES EXTENSAS + PLAYBOOK 9 ESTRATEGIAS
+    # HOJA 3 — CONCLUSIONES Y RECOMENDACIONES EXTENSAS (100% ÍNTEGRO, 0% '...')
     # =========================================================================
     story.append(PageBreak())
-    story.append(
-        Paragraph(
-            "HOJA 3 · CONCLUSIONES Y RECOMENDACIONES EXTENSAS · PLAYBOOK PONDERADO (9 ESTRATEGIAS)",
-            st_h2,
-        )
+    story.append(Paragraph("HOJA 3 · CONCLUSIONES EJECUTIVAS Y RECOMENDACIONES DIRECTIVAS EXTENSAS", st_h2))
+    story.append(HRFlowable(width="100%", thickness=1.2, color=CLR_CHAMPAN, spaceBefore=1, spaceAfter=4))
+
+    st_ext_col = ParagraphStyle(
+        "ExtCol",
+        fontName="Helvetica",
+        fontSize=7.45 * f,
+        leading=10.1 * f,
+        textColor=CLR_TEXTO,
+        alignment=TA_JUSTIFY,
     )
-    story.append(HRFlowable(width="100%", thickness=1.1, color=CLR_CHAMPAN, spaceBefore=1, spaceAfter=2.5))
+    st_ext_hdr = ParagraphStyle(
+        "ExtHdr",
+        fontName="Helvetica-Bold",
+        fontSize=7.6 * f,
+        leading=9.4 * f,
+        textColor=colors.white,
+    )
 
-    st_ext_txt = ParagraphStyle("ExtTxt", fontName="Helvetica", fontSize=5.55 * f, leading=6.65 * f, textColor=CLR_TEXTO)
-    st_est_compact = ParagraphStyle("EstCmp", fontName="Helvetica", fontSize=5.25 * f, leading=6.25 * f, textColor=CLR_TEXTO)
-
-    # Bloque superior de 2 columnas editoriales limpias: Conclusiones + Recomendaciones Extensas
     ext_tbl = Table(
         [
             [
-                Paragraph("CONCLUSIONES EJECUTIVAS EXTENSAS (PBI/SRI + RADAR)", st_tbl_hdr),
-                Paragraph("RECOMENDACIONES DIRECTIVAS EXTENSAS (GERENCIA GENERAL / COMERCIAL)", st_tbl_hdr),
+                Paragraph("CONCLUSIONES EJECUTIVAS EXTENSAS (ANÁLISIS CRUZADO PBI/SRI + RADAR)", st_ext_hdr),
+                Paragraph("RECOMENDACIONES DIRECTIVAS EXTENSAS (GERENCIA GENERAL Y COMERCIAL)", st_ext_hdr),
             ],
             [
-                Paragraph(_esc(matriz.conclusiones_ejecutivas_extensas.replace("\n\n", " | "), max_chars_extenso), st_ext_txt),
-                Paragraph(_esc(matriz.recomendaciones_directivas_extensas.replace("\n\n", " | "), max_chars_extenso), st_ext_txt),
+                Paragraph(_limpiar_prosa_editorial(matriz.conclusiones_ejecutivas_extensas, convertir_parrafos=True), st_ext_col),
+                Paragraph(_limpiar_prosa_editorial(matriz.recomendaciones_directivas_extensas, convertir_parrafos=True), st_ext_col),
             ],
         ],
         colWidths=[ancho_util / 2.0, ancho_util / 2.0],
@@ -452,18 +549,38 @@ def _construir_documento_pdf(
             [
                 ("BACKGROUND", (0, 0), (0, 0), CLR_OBSIDIANA),
                 ("BACKGROUND", (1, 0), (1, 0), CLR_VINO),
-                ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#F8FAFC")),
-                ("GRID", (0, 0), (-1, -1), 0.45, CLR_BORDER),
+                ("BACKGROUND", (0, 1), (-1, 1), colors.HexColor("#FAFCFF")),
+                ("GRID", (0, 0), (-1, -1), 0.5, CLR_BORDER),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 4),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
+                ("LEFTPADDING", (0, 0), (-1, -1), 7),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 7),
+                ("TOPPADDING", (0, 0), (-1, -1), 5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
             ]
         )
     )
     story.append(ext_tbl)
-    story.append(Spacer(1, 2.0 * mm))
+
+    # =========================================================================
+    # HOJA 4 — PLAYBOOK PONDERADO DE 9 ESTRATEGIAS (100% ÍNTEGRO, 0% '...')
+    # =========================================================================
+    story.append(PageBreak())
+    story.append(
+        Paragraph(
+            "HOJA 4 · PLAYBOOK ESTRATÉGICO PONDERADO — 9 ESTRATEGIAS COMPLETAS (CORTO · MEDIANO · LARGO PLAZO)",
+            st_h2,
+        )
+    )
+    story.append(HRFlowable(width="100%", thickness=1.2, color=CLR_CHAMPAN, spaceBefore=1, spaceAfter=3))
+
+    st_est_full = ParagraphStyle(
+        "EstFull",
+        fontName="Helvetica",
+        fontSize=5.85 * f,
+        leading=7.05 * f,
+        textColor=CLR_TEXTO,
+        alignment=TA_LEFT,
+    )
 
     horizontes_orden = [
         ("Corto Plazo (0–90 días)", CLR_VINO, colors.HexColor("#FFF5F5")),
@@ -484,9 +601,9 @@ def _construir_documento_pdf(
             TableStyle(
                 [
                     ("BACKGROUND", (0, 0), (-1, -1), clr_hdr),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 4),
-                    ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 5),
+                    ("TOPPADDING", (0, 0), (-1, -1), 2),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
                 ]
             )
         )
@@ -495,82 +612,80 @@ def _construir_documento_pdf(
         cols_est = []
         for est in ests:
             celda = Paragraph(
-                f"<b>#{est.ranking_importancia} {est.id} [{est.peso_pct:.1f}% · {est.score_ponderado:.2f} · {est.nivel_prioridad}] {_esc(est.titulo_ejecutivo, 46)}</b><br/>"
-                f"<b>Qué/Por qué:</b> {_esc(est.que_y_por_que_hacerlo, max_chars_estrategia)}<br/>"
-                f"<b>Cómo:</b> {_esc(est.como_hacerlo, max_chars_estrategia)}<br/>"
-                f"<b>Cuándo:</b> {_esc(est.cuando_hacerlo, 68)} | <b>Dónde:</b> {_esc(est.donde_hacerlo, 64)}<br/>"
-                f"<b>KPI/Dueño:</b> {_esc(est.kpi_y_responsable, 74)}",
-                st_est_compact,
+                f"<b>#{est.ranking_importancia} {est.id} [{est.peso_pct:.1f}% · Score {est.score_ponderado:.2f} · {est.nivel_prioridad}] {_esc_plano(est.titulo_ejecutivo)}</b><br/>"
+                f"<b>Qué y por qué:</b> {_limpiar_prosa_editorial(est.que_y_por_que_hacerlo)}<br/>"
+                f"<b>Cómo:</b> {_limpiar_prosa_editorial(est.como_hacerlo)}<br/>"
+                f"<b>Cuándo:</b> {_esc_plano(est.cuando_hacerlo)}<br/>"
+                f"<b>Dónde:</b> {_esc_plano(est.donde_hacerlo)}<br/>"
+                f"<b>KPI y Dueño:</b> {_esc_plano(est.kpi_y_responsable)}",
+                st_est_full,
             )
             cols_est.append(celda)
         while len(cols_est) < 3:
-            cols_est.append(Paragraph("Dato no disponible en el corte actual.", st_est_compact))
+            cols_est.append(Paragraph("Dato no disponible en el corte actual.", st_est_full))
 
         est_tbl = Table([cols_est], colWidths=[ancho_util / 3.0] * 3)
         est_tbl.setStyle(
             TableStyle(
                 [
                     ("BACKGROUND", (0, 0), (-1, -1), clr_bg),
-                    ("GRID", (0, 0), (-1, -1), 0.4, CLR_BORDER),
+                    ("GRID", (0, 0), (-1, -1), 0.45, CLR_BORDER),
                     ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                    ("LEFTPADDING", (0, 0), (-1, -1), 3),
-                    ("RIGHTPADDING", (0, 0), (-1, -1), 3),
-                    ("TOPPADDING", (0, 0), (-1, -1), 2),
-                    ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 4),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+                    ("TOPPADDING", (0, 0), (-1, -1), 3),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
                 ]
             )
         )
         story.append(est_tbl)
-        story.append(Spacer(1, 1.5 * mm))
+        story.append(Spacer(1, 2.2 * mm))
 
     doc.build(story, onFirstPage=_dibujar_pie, onLaterPages=_dibujar_pie)
     return buf.getvalue()
 
 
-def generar_pdf_ejecutivo_3_hojas(
+def generar_pdf_ejecutivo_4_hojas(
     matriz: MatrizEstrategicaOutput,
     graficos_png: dict[str, bytes],
     kpis: Optional[dict[str, str]] = None,
     filtros_corte: Optional[dict[str, Any]] = None,
 ) -> bytes:
     """
-    Genera el PDF Ejecutivo co-branded de EXACTAMENTE 3 páginas verificadas con `pypdf`.
-    Ajusta automáticamente densidad editorial para garantizar 3 páginas exactas (ni 2 ni 4).
+    Genera el PDF Ejecutivo co-branded de EXACTAMENTE 4 páginas verificadas con `pypdf`
+    con 0% de truncamiento de texto en Conclusiones, Recomendaciones y Playbook.
     """
     kpis_ef = kpis or {
         "kpi_mes_valor": "Dato no disponible",
-        "kpi_mes_var": "N/D",
+        "kpi_mes_var": "Promedio Mensual",
         "kpi_ytd_valor": "Dato no disponible",
-        "kpi_ytd_var": "N/D",
+        "kpi_ytd_var": "Corte Consolidado",
         "kpi_12m_valor": "Dato no disponible",
-        "kpi_12m_var": "N/D",
-        "margen_operativo": "N/D",
+        "kpi_12m_var": "Base Top Activa",
+        "margen_operativo": "Dato no disponible",
     }
     filtros_ef = filtros_corte or {}
 
-    perfiles = [
-        (1.00, 128, 780),
-        (0.94, 110, 680),
-        (0.88, 95, 580),
-        (0.82, 82, 490),
-    ]
+    perfiles = [1.00, 0.95, 0.90, 0.85, 0.80, 0.76]
     ultimo_pdf = b""
-    for escala, max_ch, max_ext in perfiles:
-        pdf_bytes = _construir_documento_pdf(
+    for escala in perfiles:
+        pdf_bytes = _construir_documento_pdf_4_hojas(
             matriz=matriz,
             graficos_png=graficos_png,
             kpis=kpis_ef,
             filtros_corte=filtros_ef,
             escala_tipografica=escala,
-            max_chars_estrategia=max_ch,
-            max_chars_extenso=max_ext,
         )
         ultimo_pdf = pdf_bytes
         n_pages = len(PdfReader(io.BytesIO(pdf_bytes)).pages)
-        if n_pages == 3:
+        if n_pages == 4:
             return pdf_bytes
 
     return ultimo_pdf
+
+
+# Alias de retrocompatibilidad para módulos previos
+generar_pdf_ejecutivo_3_hojas = generar_pdf_ejecutivo_4_hojas
 
 
 def generar_y_guardar_pdf_ejecutivo(
@@ -583,8 +698,8 @@ def generar_y_guardar_pdf_ejecutivo(
     Pipeline infalible y único usado por `05_app_marketwatch.py` y smoke tests:
       1. Carga `data/radar/*.json` desde ruta absoluta (o regenera determinísticamente si falta).
       2. Construye los 6 gráficos de élite y los exporta a PNG 300 DPI (batch Kaleido + fallback).
-      3. Compila el PDF co-branded, valida con `pypdf` que tenga EXACTAMENTE 3 páginas y lo guarda
-         en `BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"`.
+      3. Compila el PDF co-branded de 4 hojas (0% truncamientos), valida con `pypdf` que tenga
+         EXACTAMENTE 4 páginas y lo guarda en `BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"`.
     """
     from agents.orchestrator import cargar_estado_radar, ejecutar_pipeline_completo
     from visuals.elite_charts import construir_6_graficos_elite, exportar_6_graficos_png_300dpi
@@ -607,15 +722,15 @@ def generar_y_guardar_pdf_ejecutivo(
         radar_tamizado=estado.get("radar_tamizado"),
     )
     pngs_300 = exportar_6_graficos_png_300dpi(pack["figuras"])
-    pdf_bytes = generar_pdf_ejecutivo_3_hojas(
+    pdf_bytes = generar_pdf_ejecutivo_4_hojas(
         matriz=estado["matriz_estrategica"],
         graficos_png=pngs_300,
         kpis=pack["kpis"],
         filtros_corte=filtros_corte or {},
     )
     n_pages = len(PdfReader(io.BytesIO(pdf_bytes)).pages)
-    if n_pages != 3:
-        raise RuntimeError(f"El PDF ejecutivo debe tener exactamente 3 páginas, generado con {n_pages}.")
+    if n_pages != 4:
+        raise RuntimeError(f"El PDF ejecutivo debe tener exactamente 4 páginas, generado con {n_pages}.")
 
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_bytes(pdf_bytes)

@@ -2,7 +2,7 @@
   "fecha_corte": "2026-12-18",
   "cadencia_dias": 15,
   "proxima_actualizacion": "2027-01-02",
-  "metodo_captura": "RSS_verificados(32)",
+  "metodo_captura": "RSS_verificados(31)",
   "eventos": [
     {
       "id": "RAD-1B060122",
@@ -70,6 +70,19 @@
       "categoria_macro": "Macroeconomía y Coyuntura Ecuador"
     },
     {
+      "id": "RAD-017DC581",
+      "fecha": "2026-12-15",
+      "fuente": "El Diario Ecuador",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcmhLclhpeW1YQ3g1UzctVnZDbzZiNWxHVDVKZklqQWpueU82VXhWRTBSUEZVODZQSVByRGZ5Wi1ZeEhVRFU1SUVhTUg0SWxvV3ZmWUNuQl9lOXZ5bm8zWW40bGI1bDN1T3BRcExnRFIxUjRiSnVJTzZUNVdsZl9EWF9mQkhYcThmb19FTHpYaVNWcUxZNzJKeUZwSUd1QWptMlZ4YmRrZUkxMXBQaHEwd1FBNjVwSWdGWU50MzBzNA?oc=5",
+      "titular": "La economía ecuatoriana crecería un 2,5% en 2027, impulsada por las exportaciones - El Diario Ecuador",
+      "resumen_factual": "La economía ecuatoriana crecería un 2,5% en 2027, impulsada por las exportaciones El Diario Ecuador",
+      "macrosectores_relacionados": [
+        "Agricultura, Ganadería, Silvicultura Y Pesca."
+      ],
+      "subsectores_relacionados": [],
+      "categoria_macro": "Agroindustria y Exportaciones"
+    },
+    {
       "id": "RAD-A23AF0C0",
       "fecha": "2026-12-17",
       "fuente": "El Universo",
@@ -98,19 +111,6 @@
       "categoria_macro": "Manufactura e Industria"
     },
     {
-      "id": "RAD-017DC581",
-      "fecha": "2026-12-15",
-      "fuente": "El Diario Ecuador",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcmhLclhpeW1YQ3g1UzctVnZDbzZiNWxHVDVKZklqQWpueU82VXhWRTBSUEZVODZQSVByRGZ5Wi1ZeEhVRFU1SUVhTUg0SWxvV3ZmWUNuQl9lOXZ5bm8zWW40bGI1bDN1T3BRcExnRFIxUjRiSnVJTzZUNVdsZl9EWF9mQkhYcThmb19FTHpYaVNWcUxZNzJKeUZwSUd1QWptMlZ4YmRrZUkxMXBQaHEwd1FBNjVwSWdGWU50MzBzNA?oc=5",
-      "titular": "La economía ecuatoriana crecería un 2,5% en 2027, impulsada por las exportaciones - El Diario Ecuador",
-      "resumen_factual": "La economía ecuatoriana crecería un 2,5% en 2027, impulsada por las exportaciones El Diario Ecuador",
-      "macrosectores_relacionados": [
-        "Agricultura, Ganadería, Silvicultura Y Pesca."
-      ],
-      "subsectores_relacionados": [],
-      "categoria_macro": "Agroindustria y Exportaciones"
-    },
-    {
       "id": "RAD-176EBFDF",
       "fecha": "2026-12-07",
       "fuente": "New Haven Register",
@@ -137,12 +137,38 @@
       "categoria_macro": "Agroindustria y Exportaciones"
     },
     {
-      "id": "RAD-8D44E5F8",
-      "fecha": "2026-12-17",
+      "id": "RAD-C14BC424",
+      "fecha": "2026-12-18",
+      "fuente": "Data Portuaria",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ2FXZGI2VWo1U3BFRkdyd3htM2tsWW9STk9CbGIxcm5NNVpaVHdBTHBubFNJOXhDRWdrc2ppb0xZbEJqS0lYRklxcEVOTUZ3eHF0M3o1em1pUHBjVW5LX1UxbDdaMDhZTlpfblBQZHlsWGpCY2pLQ2IwZUN0VjFHNTVGV2lfc2pWeTQwU3J2TjdSb2R6RFh1MmFqUEZoQzFQdmZUWlhtTlBwZ21iS0RWSXVLclpPSWF6LXpUeHU0eTlwMkNNZU41RjNlY2pvZw?oc=5",
+      "titular": "Exportaciones no petroleras de Ecuador a la UE suman USD 5.642 millones - Data Portuaria",
+      "resumen_factual": "Exportaciones no petroleras de Ecuador a la UE suman USD 5.642 millones Data Portuaria",
+      "macrosectores_relacionados": [
+        "Agricultura, Ganadería, Silvicultura Y Pesca."
+      ],
+      "subsectores_relacionados": [],
+      "categoria_macro": "Agroindustria y Exportaciones"
+    },
+    {
+      "id": "RAD-C6C2176B",
+      "fecha": "2026-12-18",
+      "fuente": "La Prensa Ecuador",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE51UWpzVmJ5MjYyWjgzOGh3TzhBaXZ2REJGUURMWDJMQmh3MlVsNVdKb3VoVXZULVFmdnoyRG4xbHZWWlhQSHhTckl2a3ZYMHlGdDBBSVNnZy16ZWYyLW9HNDhET29ITVoxRUdsUmZDUGtxSU9tamo2REV0UW0?oc=5",
+      "titular": "SRI suspende temporalmente pagos y trámites vehiculares en Ecuador - La Prensa Ecuador",
+      "resumen_factual": "SRI suspende temporalmente pagos y trámites vehiculares en Ecuador La Prensa Ecuador",
+      "macrosectores_relacionados": [
+        "Actividades Financieras Y De Seguros."
+      ],
+      "subsectores_relacionados": [],
+      "categoria_macro": "Sistema Financiero, Tasas BCE y Riesgo País"
+    },
+    {
+      "id": "RAD-44E92B9E",
+      "fecha": "2026-12-18",
       "fuente": "Forbes Ecuador",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPckNlWWxkWWpZZWNpX3RRaWlnNC1FTlhTdUlRaUUtMVdGUS1OMzBDYzFFeklDblRqSE51djJJV2Z6V0N1eFBTaGhRbU9CaUplMG9kODUzSUVNZ2luVTNYb0FaWjJjakdZQjZzU01vVkFNUUtmMi00VFRwTmdUdmRaTlBkLWFhbVB2eXR6RVZvakltRVpSWlMwdlJHMNIBoAFBVV95cUxPam5qSmxVLURLYnlPZkVkOHlMdEs2WHZrak1ra3ZNYUFHbVBvNHQzc19WTDRTd0czVmV2UW1hajkwdXM1VTFTcHZySDl5Wi1hQlMzQldhUDJIclBGRlZKeENYMVBlZmh3WlBWWElnR0lpUlZyam5zYXBDSTNiZnhQejdPTExxR3FjRFhWOTVyejdWMVJCUmdwdjdrblRLSWNy?oc=5",
-      "titular": "Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador",
-      "resumen_factual": "Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea Forbes Ecuador",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZHdIS3M2X2tDRUQ2MDVTaG9ObHB0d3RUMWtTemNCQ0ZkVHNfekN5aU1qTnExM1FnMmlWbHVfbHlWbkNsclB6anNWbEd6bi1mU1B4d1VsMHl5c0xUa1RnX2w3WmNjZUF0N3NReXJFRlhTVTQ2Ul9zMXlYYWRXMGNtR2lJQll0QdIBiwFBVV95cUxOOWpLWEdJTEV2cWlYNTBhQ2FUZ2R2ZTdEdTBmZlh4enA3emhjNkxXYmtRWjVvbWNQLVRhTjdvY0hKdzc0ZnBHTkZmUG03LW14T0FNWFg3OEx1VXgxTlJBYmlrYjZYZXNUUU9kSE9mYWZ5NlAtemctMjZzY3FoOGZfVUJGYjlvUDJoX3lz?oc=5",
+      "titular": "La UE, en el top 3 de las exportaciones no petroleras - Forbes Ecuador",
+      "resumen_factual": "La UE, en el top 3 de las exportaciones no petroleras Forbes Ecuador",
       "macrosectores_relacionados": [
         "Agricultura, Ganadería, Silvicultura Y Pesca."
       ],
@@ -188,33 +214,6 @@
       ],
       "subsectores_relacionados": [],
       "categoria_macro": "Agroindustria y Exportaciones"
-    },
-    {
-      "id": "RAD-19F8BFC0",
-      "fecha": "2026-12-16",
-      "fuente": "El Comercio",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQekhsZDRTdGVub2lqcHBFU1lxYVVHUm0xTGhIazFBMzVhSWF2aWJFZlZveE9mSzB4aHNGTndmdVptVHFqYS1wbFV0UGozcUZZVi02UWp6Wmp6RzF3ZWdIbTB3emV6VktmRElJVHNySzlPWHJzLWVQUDR6THpMSHduLVRXRUowRE9IWEZMVUJIcUVXT1l2SEt2TUIxdnloVi1RTnhxbHhBcGRmdnhtZkwteUg0SE5PWkk?oc=5",
-      "titular": "SRI anuncia suspensión temporal de pagos y trámites vehiculares en Ecuador - El Comercio",
-      "resumen_factual": "SRI anuncia suspensión temporal de pagos y trámites vehiculares en Ecuador El Comercio",
-      "macrosectores_relacionados": [
-        "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
-        "Actividades Financieras Y De Seguros."
-      ],
-      "subsectores_relacionados": [],
-      "categoria_macro": "Consumo Masivo y Comercio"
-    },
-    {
-      "id": "RAD-6990FF53",
-      "fecha": "2026-12-15",
-      "fuente": "El Universo",
-      "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxNRGE0N04tSXhiM0lVYlNsaGxodnUtdTRueDVUdktZaXppdFhXbFNQaUt6Q0NxR205NVc3N2tseUtqdFp0QVBXRWJVdzZadlZkakZIVnA1R1htTTR1MWd0eUlRTEJoWFFFcE5vMDczdWx3VmZMbGttYVZmbmFXWk1XV29nN2JPX29PT1ZyNGRlM3pacTJrLW1oZ2dNemFxNTF5TndTdDJyVThZbkdaaE0wNlRyUDR0OTFLLWJpa240elFlRXU2ZXlOMUJIVjlDMm5KYTkxVmxPbmNjYzUxblRYOUw1c0NKQWRfZzdlLThlYTVrUk5HdG1tRGRYVmxleUJUc0tsSXJsVW0yN2JpTC1yWC1DZE9DeWZqSF9wR2xob3psQkMwRFF0VHpzaDR1RDdxVTNoZGVCMW0xRjdVTjdlOWZXcnRzMmxjaXQxX9IB4AJBVV95cUxQWVBQM1Y3MnJfTzNGR2tZOVlGclM5T0luck01M1dxSzhIOHpscXdIcEtvU1RKSktOWVFTYWZjcFZYTlpyQWpiN0JWZGFETXdqZDB5MXc3X3dmRldIVi0xRFpwbnB6blUxRTdZTm5XWHRybTcxeHJBeEJwQ2lmZHAzSHdBVkFjNTNLV0hmMmJsNExVS21VYWZPNlREaU9qSTFBRjdJamYwZTVvSFVJYmc1dlEwbVdlTG93d0lmT01zWlZIRVhsZVFtcTAxUXVweGFsektyLUIwUTdhTUpKNVdKcE9VNjRhSjNVS0tZVVc4SVpZcTltdHd0OGc4R0IxdkhoTllwNWhaZ0Nhb25ZcWFsNkIxckdWWTkwaXdkZU14dHhWbWxmN2M5N1FXU3ljM3hhRl9zdDV4QlJaNmNEaUoxSVFfcmdCbzEyQWVpWVFIc0JqMVdkdG80OUxxbWlqQzlK?oc=5",
-      "titular": "EE. UU. y la UE concentran cerca de 49 de cada 100 dólares no petroleros no mineros exportados hasta octubre - El Universo",
-      "resumen_factual": "EE. UU. y la UE concentran cerca de 49 de cada 100 dólares no petroleros no mineros exportados hasta octubre El Universo",
-      "macrosectores_relacionados": [
-        "Explotación De Minas Y Canteras."
-      ],
-      "subsectores_relacionados": [],
-      "categoria_macro": "Petróleo y Minería"
     },
     {
       "id": "RAD-4E3E9441",
@@ -322,6 +321,46 @@
       "categoria_macro": "Sistema Financiero, Tasas BCE y Riesgo País"
     },
     {
+      "id": "RAD-FDDF83C1",
+      "fecha": "2026-12-18",
+      "fuente": "Revista SUMMA",
+      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQdmUtczZwblF1X1F3d0oyallnZnM5d0RJTnBmaWlCdEZQOFNNM01QZks0ZmhhYm5uS2pteFN2QVFtSHQ5VFdSbktYQXh6Y1FlZFI0bFlzTTFJTnJYU3REUDJiSDROajRPS0JXcGVNSHhXWWxnbzdMQnp2elVoQTRoMV9sS2RldHZ2em1GdHl6alM1SWJETmlWTnlVWE9FRWZZRUpXZ1RhMzJzQjBTR0FFem9sV3VLNkVxajlNZUJvaUdCSW5ONmtONzRRVXphZGpjNl9V?oc=5",
+      "titular": "Asamblea Nacional del Ecuador distingue a la presidente ejecutiva de la Cámara de Comercio Panameña - Ecuatoriana - Revista SUMMA",
+      "resumen_factual": "Asamblea Nacional del Ecuador distingue a la presidente ejecutiva de la Cámara de Comercio Panameña - Ecuatoriana Revista SUMMA",
+      "macrosectores_relacionados": [
+        "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas."
+      ],
+      "subsectores_relacionados": [],
+      "categoria_macro": "Consumo Masivo y Comercio"
+    },
+    {
+      "id": "RAD-08C2C2ED",
+      "fecha": "2026-12-18",
+      "fuente": "DIAN",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaUZRQ05uMVp4TEt0LW1fdVdPcjFjY1EwV3cwc0wxejJMSzY4MGZNRkdQaXgzSnZPQ1RmTmtacWtXcklyS0FNTEZpVTR5MHNac01GbFdwQWxRNFFFcTZKaWYxMy1ZZHRUUThraUJ5bnhJY3dTN25fQWRIMFIzdWU5NkxueUQyR1h1UEZORlAydEZHdlBqTUNUbUFkdFRmeXJwOFFZdGNtWmlUMzB2cHRVM3BzRUYwV3c0enlkY1JCRQ?oc=5",
+      "titular": "Prensa Colombia y Ecuador inician el intercambio digital de certificados de origen - DIAN",
+      "resumen_factual": "Prensa Colombia y Ecuador inician el intercambio digital de certificados de origen DIAN",
+      "macrosectores_relacionados": [
+        "Información Y Comunicación."
+      ],
+      "subsectores_relacionados": [],
+      "categoria_macro": "Tecnología y Telecomunicaciones"
+    },
+    {
+      "id": "RAD-4679561E",
+      "fecha": "2026-12-18",
+      "fuente": "Proceso Digital",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYVUxOGlsbzQwYWI3M012VW9xVXpIM1JhVmxjRldmb29SMkhGOElQLUlncXNEY2ZuN3BBR1VmZEpTaFFsaVRrTXg0NGYyczZGQmVkdG40UFVRdU13ejFkT19YRE82RHlWLW5YeHN3SFJGbTM2eXY4bERFZzhEd0h2Ni1YSUFkRlVBY0xNT0JWcW1xQnRCVERMZDIxbnhKV2FZLVFuOWZlRjJseUs0cUNGWTZPbE1TY0pBMDhFeExGeWw?oc=5",
+      "titular": "Embajadora Umaña Montiel asume funciones en Ecuador con agenda de comercio, inversión y movilidad humana - Proceso Digital",
+      "resumen_factual": "Embajadora Umaña Montiel asume funciones en Ecuador con agenda de comercio, inversión y movilidad humana Proceso Digital",
+      "macrosectores_relacionados": [
+        "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+        "Información Y Comunicación."
+      ],
+      "subsectores_relacionados": [],
+      "categoria_macro": "Consumo Masivo y Comercio"
+    },
+    {
       "id": "RAD-FD6833F3",
       "fecha": "2026-12-18",
       "fuente": "Diario Extra",
@@ -333,45 +372,6 @@
       ],
       "subsectores_relacionados": [],
       "categoria_macro": "Sectores Productivos y Consumo Masivo"
-    },
-    {
-      "id": "RAD-31DA38F0",
-      "fecha": "2026-12-18",
-      "fuente": "Teleamazonas",
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNR3A4XzM4VDdFaXp4dzROLWV4cmJreEVUTXQ3Q0hKVnoybEliSk9UcUF2aGhkeUsweFpaR1BnM1BCYm5oSDd3WDJkOTRoSWRfSkc2eF9EMVAwbGxBZnBOY1pKOHY0X0Mza0ZBVDFDQ01IMlVqR21oTk5OMDAyT01JM2lWcXhlY0oyMS1nMklrcF90dGJmMklHSTJ6SEh2ZnZuZHJzV2ZUaXMyM3I0MmZmcWE0VkpSLS1pb3VfV0pZSW1saktkUjAwR0xiMW9LMlkwdVVJUzZ3TnJldw?oc=5",
-      "titular": "Corte Constitucional detecta incompatibilidad en Acuerdo de Comercio entre Ecuador y EE. UU. - Teleamazonas",
-      "resumen_factual": "Corte Constitucional detecta incompatibilidad en Acuerdo de Comercio entre Ecuador y EE. UU. Teleamazonas",
-      "macrosectores_relacionados": [
-        "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas."
-      ],
-      "subsectores_relacionados": [],
-      "categoria_macro": "Consumo Masivo y Comercio"
-    },
-    {
-      "id": "RAD-652D95D4",
-      "fecha": "2026-12-16",
-      "fuente": "El Mercurio",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVnVFU2gxZWFFUlc3M09zNk1QNllOTmc1S0VkTEhmdHRLb1Ywa3FjRkFZenllb2lvcXFTNThjbExLelJiR0x4NjFrcUZMbmtNOGtpZmRaTEJJRzJSdEdxbC1zNlp1ZGE5clVxV0xuRGcyVE1wREk0QzZEdmRCSFZOak1IbnlqOFNERjFtQ3Zsdk01Yjl0UC05bDg4NndQVG9nV2pycDBIaFl5cUE?oc=5",
-      "titular": "Corte Constitucional objeta diez artículos del acuerdo de comercio entre Ecuador y Estados Unidos - El Mercurio",
-      "resumen_factual": "Corte Constitucional objeta diez artículos del acuerdo de comercio entre Ecuador y Estados Unidos El Mercurio",
-      "macrosectores_relacionados": [
-        "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas."
-      ],
-      "subsectores_relacionados": [],
-      "categoria_macro": "Consumo Masivo y Comercio"
-    },
-    {
-      "id": "RAD-30D5E4B5",
-      "fecha": "2026-12-18",
-      "fuente": "El Comercio",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNN1RBWWhtbUFELWJwQXdmWFA2amp1dEgwU1lWTVdXYmNKOHN3c0EyMlRzQ01jX1FRNWs5Z0JEdm5OWWVkTURUZ3hGSFppY0ZMdGhsQmplb3prTGRWWU1uaVMxaTh5aDFHcURGVWRJQ1owaHVpYkdFQ1VMdVM5bEtHTzdEM1lzM0p1dGZhTllQU1ZkYm8zM0g2VWI3MHFWVnFWY1pyMjhUbGRCMlpkZUxxUlJkWWd2Ym4zVmc?oc=5",
-      "titular": "Fedexpor cuestiona decisión de la Corte Constitucional sobre acuerdo comercial entre Ecuador y EE. UU. - El Comercio",
-      "resumen_factual": "Fedexpor cuestiona decisión de la Corte Constitucional sobre acuerdo comercial entre Ecuador y EE. UU. El Comercio",
-      "macrosectores_relacionados": [
-        "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas."
-      ],
-      "subsectores_relacionados": [],
-      "categoria_macro": "Consumo Masivo y Comercio"
     }
   ]
 }

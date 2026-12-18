@@ -1,10 +1,10 @@
 """
-Suite de certificación Fase 2 — Market Watch AI Voice (Multi-Agente + 6 Gráficos Élite + PDF 3 Hojas).
+Suite de certificación Fase 2 — Market Watch AI Voice (Multi-Agente + 6 Gráficos Élite + PDF 4 Hojas).
 
 Verifica:
-  (a) Validación estricta de esquemas Pydantic JSON de los 4 agentes (y descarte de ruido < 7.0).
-  (b) Renderizado sin errores de los 6 gráficos directivos Plotly + exportación PNG 300 DPI (Kaleido).
-  (c) Generación de PDF ejecutivo co-branded de EXACTAMENTE 3 páginas verificadas con `pypdf`.
+  (a) Validación estricta de esquemas Pydantic JSON de los 4 agentes (descarte de ruido < 7.0 y medios extranjeros irrelevantes).
+  (b) Renderizado sin errores de los 6 gráficos directivos Plotly (sin RUCs, headroom anti-colisión, leyenda honesta) + PNG 300 DPI.
+  (c) Generación de PDF ejecutivo co-branded de EXACTAMENTE 4 páginas verificadas con `pypdf`, cero `...` y cero etiquetas duplicadas.
   (d) Biblioteca >= 200 prompts reales, logos co-branded y arranque/compilación limpia de `05_app_marketwatch.py`.
 """
 
@@ -14,6 +14,7 @@ import ast
 import io
 import json
 import py_compile
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -28,8 +29,12 @@ from agents.schemas import (
     RadarRawOutput,
     RadarTamizadoOutput,
 )
-from reports.pdf_generator_elite import generar_pdf_ejecutivo_3_hojas
-from visuals.elite_charts import construir_6_graficos_elite, exportar_6_graficos_png_300dpi
+from reports.pdf_generator_elite import generar_pdf_ejecutivo_4_hojas
+from visuals.elite_charts import (
+    construir_6_graficos_elite,
+    exportar_6_graficos_png_300dpi,
+    limpiar_nombre_empresa,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -80,6 +85,18 @@ def resultado_pipeline_tmp(tmp_path_factory: pytest.TempPathFactory) -> dict:
             "resumen_factual": "Nota ligera de espectáculo, chisme y concurso de belleza sin impacto económico ni financiero.",
             "macrosectores_relacionados": ["Artes, Entretenimiento Y Recreación."],
             "categoria_macro": "Entretenimiento",
+        },
+        {
+            "id": "TST-EXTRANJERO",
+            "fecha": "2026-12-15",
+            "fuente": "New Haven Register",
+            "url": "https://www.nhregister.com/news/article/ecuador-local-note-12345.php",
+            "titular": "Nota local extranjera sobre precios minoristas y tasas en Ecuador y comercio",
+            "resumen_factual": "Artículo de medio local extranjero sin relevancia económica formal para el análisis empresarial de Ecuador.",
+            "macrosectores_relacionados": [
+                "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas."
+            ],
+            "categoria_macro": "Consumo Masivo y Comercio",
         },
     ]
     df_pbi_muestra = pd.DataFrame(
@@ -142,11 +159,13 @@ def test_a_esquemas_4_agentes_y_separacion_probatoria(resultado_pipeline_tmp: di
     fus: FusionEvidenciaOutput = resultado_pipeline_tmp["fusion_evidencia"]
     mat: MatrizEstrategicaOutput = resultado_pipeline_tmp["matriz_estrategica"]
 
-    assert len(raw.eventos) == 4
-    # El ruido de farándula DEBE ser descartado (< 7.0)
+    assert len(raw.eventos) == 5
+    # El ruido de farándula y medios locales extranjeros irrelevantes DEBEN ser descartados
     ids_aprob = {e.id for e in tam.eventos_aprobados}
     assert "TST-RUIDO" not in ids_aprob
-    assert tam.total_descartados >= 1
+    assert "TST-EXTRANJERO" not in ids_aprob
+    assert all("new haven" not in e.fuente.lower() for e in tam.eventos_aprobados)
+    assert tam.total_descartados >= 2
     assert all(e.score_relevancia >= 7.0 for e in tam.eventos_aprobados)
 
     # Separación probatoria estricta en Fusión
@@ -180,12 +199,15 @@ def test_a_esquemas_4_agentes_y_separacion_probatoria(resultado_pipeline_tmp: di
             esperado_prio = "CRÍTICO" if esperado >= 8.0 else ("ALTO" if esperado >= 6.5 else "MEDIO")
             assert x.nivel_prioridad == esperado_prio
 
-    # Conclusiones y Recomendaciones extensas (>= 1,500 caracteres c/u y sustentadas)
+    # Conclusiones y Recomendaciones extensas (>= 1,500 caracteres c/u, sustentadas y sin etiquetas duplicadas)
     assert len(mat.conclusiones_ejecutivas_extensas) >= 1500
     assert len(mat.recomendaciones_directivas_extensas) >= 1500
     assert "[DATO DURO PBI/SRI]" in mat.conclusiones_ejecutivas_extensas
     assert "[CONTEXTO RADAR VERIFICADO]" in mat.conclusiones_ejecutivas_extensas
     assert "[DATO DURO PBI/SRI]" in mat.recomendaciones_directivas_extensas
+    for bloque_txt in (mat.conclusiones_ejecutivas_extensas, mat.recomendaciones_directivas_extensas):
+        assert "[CONTEXTO RADAR VERIFICADO] [CONTEXTO RADAR VERIFICADO]" not in bloque_txt
+        assert "[DATO DURO PBI/SRI] [DATO DURO PBI/SRI]" not in bloque_txt
 
     for est in mat.estrategias_profundas:
         assert len(est.que_y_por_que_hacerlo) >= 80
@@ -225,17 +247,61 @@ def test_b_seis_graficos_elite_y_exportacion_300dpi(resultado_pipeline_tmp: dict
     assert fig3.layout.legend.orientation == "h"
     assert float(fig3.layout.legend.y) >= 1.05
 
-    # Prueba dinámica de corte por empresa (> 8 empresas -> Top 8 + 'Otros (resto)' y g1 sin leyenda redundante)
+    # Prueba dinámica de corte por empresa con RUCs de 13 dígitos (> 8 empresas -> Top 8 + 'Otros (resto)', sin RUCs)
+    assert limpiar_nombre_empresa("1790016919001 - HIDALGO E HIDALGO S.A.") == "Hidalgo e Hidalgo S.A."
+    assert limpiar_nombre_empresa("0992710023001: ETINAR S.A.") == "Etinar S.A."
+
+    nombres_con_ruc = [
+        "1790016919001 - HIDALGO E HIDALGO S.A.",
+        "1792154032001 - CHINA RAILWAY NO.9 GROUP",
+        "0991234567001 - RIPCONCIV CONSTRUCCIONES",
+        "0992710023001 - ETINAR S.A.",
+        "1790001122001 - CORPORACION FAVORITA C.A.",
+        "0990002233001 - INDUSTRIAL PESQUERA SANTA PRISCILA S.A.",
+        "1790003344001 - PRONACA PROCESADORA NACIONAL",
+        "0990004455001 - TIENDAS INDUSTRIALES ASOCIADAS TIA S.A.",
+        "1790005566001 - CONECEL S.A.",
+        "0990006677001 - HOLCIM ECUADOR S.A.",
+        "1790007788001 - UNACEM ECUADOR S.A.",
+        "0990008899001 - DISTRIBUIDORA FARMACEUTICA ECUATORIANA",
+    ]
     df_emp = pd.DataFrame(
         [
-            {"RUC_NombreEmpresa": f"EMPRESA CORPORATIVA ECUADOR S.A. #{i:02d}", "Total Ventas Reales": (15 - i) * 2_500_000.0}
-            for i in range(1, 13)
+            {"RUC_NombreEmpresa": nom, "Total Ventas Reales": (15 - i) * 2_500_000.0}
+            for i, nom in enumerate(nombres_con_ruc, start=1)
         ]
     )
     pack_emp = construir_6_graficos_elite(df_pbi=df_emp, radar_tamizado=resultado_pipeline_tmp["radar_tamizado"])
     assert set(pack_emp["figuras"].keys()) == expected_keys
-    assert pack_emp["figuras"]["g1_cascada_yoy"].layout.showlegend is False
-    x_pareto = list(pack_emp["figuras"]["g2_pareto_8020"].data[0].x)
+    fig1_emp = pack_emp["figuras"]["g1_cascada_yoy"]
+    fig2_emp = pack_emp["figuras"]["g2_pareto_8020"]
+    fig3_emp = pack_emp["figuras"]["g3_brecha_promedio"]
+    fig4_emp = pack_emp["figuras"]["g4_matriz_bcg"]
+    fig5_emp = pack_emp["figuras"]["g5_heatmap_ytd"]
+
+    assert fig1_emp.layout.showlegend is False
+    # Headroom anti-colisión en G1 (eje X horizontal) y G2 (eje Y primario)
+    assert fig1_emp.layout.xaxis.range is not None and float(fig1_emp.layout.xaxis.range[1]) > 0
+    assert fig2_emp.layout.yaxis.range is not None and float(fig2_emp.layout.yaxis.range[1]) > 0
+
+    # Cero RUCs visibles en las etiquetas de G1..G5
+    patron_ruc = re.compile(r"^\d{10,13}")
+    etiquetas_graficos = (
+        list(fig1_emp.data[0].y)
+        + list(fig2_emp.data[0].x)
+        + [lbl for tr in fig3_emp.data for lbl in (tr.x or [])]
+        + [str(lbl) for lbl in (fig4_emp.data[0].text or [])]
+        + list(fig5_emp.data[0].x)
+    )
+    assert not any(patron_ruc.search(str(lbl)) for lbl in etiquetas_graficos), (
+        f"Se filtró un RUC en etiquetas de gráficos: {etiquetas_graficos}"
+    )
+
+    # Leyenda honesta en G5 cuando no hay LYTD/Pronóstico por empresa
+    nombres_trazas_g5 = [str(tr.name) for tr in fig5_emp.data]
+    assert "Promedio del Corte" in nombres_trazas_g5, f"G5 debe etiquetar 'Promedio del Corte': {nombres_trazas_g5}"
+
+    x_pareto = list(fig2_emp.data[0].x)
     assert any("Otros" in str(lbl) for lbl in x_pareto), f"Falta 'Otros (resto)' en Pareto > 8: {x_pareto}"
 
     pngs = exportar_6_graficos_png_300dpi(figs, width=960, height=520, scale=3.0)
@@ -245,14 +311,14 @@ def test_b_seis_graficos_elite_y_exportacion_300dpi(resultado_pipeline_tmp: dict
         assert len(raw_png) > 15_000, f"PNG demasiado pequeño en {k}."
 
 
-def test_c_pdf_ejecutivo_exactamente_3_paginas_pypdf(resultado_pipeline_tmp: dict) -> None:
-    """(c) Verifica generación de PDF ejecutivo co-branded de EXACTAMENTE 3 páginas con `pypdf`."""
+def test_c_pdf_ejecutivo_exactamente_4_paginas_pypdf(resultado_pipeline_tmp: dict) -> None:
+    """(c) Verifica generación de PDF ejecutivo co-branded de EXACTAMENTE 4 páginas sin `...` ni tags duplicados."""
     pack = construir_6_graficos_elite(
         df_pbi=resultado_pipeline_tmp["df_pbi_muestra"],
         radar_tamizado=resultado_pipeline_tmp["radar_tamizado"],
     )
     pngs = exportar_6_graficos_png_300dpi(pack["figuras"], width=900, height=480, scale=3.0)
-    pdf_bytes = generar_pdf_ejecutivo_3_hojas(
+    pdf_bytes = generar_pdf_ejecutivo_4_hojas(
         matriz=resultado_pipeline_tmp["matriz_estrategica"],
         graficos_png=pngs,
         kpis=pack["kpis"],
@@ -260,14 +326,28 @@ def test_c_pdf_ejecutivo_exactamente_3_paginas_pypdf(resultado_pipeline_tmp: dic
     )
     assert pdf_bytes.startswith(b"%PDF-")
     reader = PdfReader(io.BytesIO(pdf_bytes))
-    assert len(reader.pages) == 3, f"El PDF debe tener exactamente 3 hojas, tiene {len(reader.pages)}."
+    assert len(reader.pages) == 4, f"El PDF debe tener exactamente 4 hojas, tiene {len(reader.pages)}."
 
     texto_p1 = reader.pages[0].extract_text() or ""
     texto_p2 = reader.pages[1].extract_text() or ""
     texto_p3 = reader.pages[2].extract_text() or ""
+    texto_p4 = reader.pages[3].extract_text() or ""
+    texto_total = "\n".join([texto_p1, texto_p2, texto_p3, texto_p4])
+
     assert "AI Studio" in texto_p1
-    assert "TABLA CONSOLIDADA" in texto_p2.upper() or "HOJA 2" in texto_p2.upper()
-    assert "CONCLUSIONES" in texto_p3.upper() and "PLAYBOOK" in texto_p3.upper()
+    assert "INFORME EJECUTIVO DE INTELIGENCIA" in texto_p1.upper()
+    assert "TABLA CONSOLIDADA" in texto_p2.upper()
+    assert "CONCLUSIONES" in texto_p3.upper() and "RECOMENDACIONES" in texto_p3.upper()
+    assert "Base SRI:" in texto_p3 and "Radar Económico:" in texto_p3
+    assert "PLAYBOOK" in texto_p4.upper() and "Página 4 de 4" in texto_p4
+
+    # Cero truncamientos '...' en tablas, conclusiones y playbook, y cero etiquetas crudas/duplicadas
+    assert "..." not in texto_p2 and "…" not in texto_p2, "Se detectó truncamiento '...' en Hoja 2."
+    assert "..." not in texto_p3 and "…" not in texto_p3, "Se detectó truncamiento '...' en Hoja 3."
+    assert "..." not in texto_p4 and "…" not in texto_p4, "Se detectó truncamiento '...' en Hoja 4."
+    assert "[CONTEXTO RADAR VERIFICADO]" not in texto_total
+    assert "[DATO DURO PBI/SRI]" not in texto_total
+    assert "New Haven Register" not in texto_total
 
 
 def test_d_prompts_sectoriales_assets_y_arranque_limpio_app() -> None:
@@ -304,3 +384,4 @@ def test_d_prompts_sectoriales_assets_y_arranque_limpio_app() -> None:
     assert "AI Studio — Human Prime" in src_app
     assert "Pure Impact" not in src_app
     assert "Escuchar Resumen Ejecutivo" in src_app
+    assert "Generar / Descargar PDF Ejecutivo (4 Páginas)" in src_app

@@ -16,49 +16,13 @@
   "hallazgos": [
     {
       "id": "FUS-01",
-      "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
-      "subsector_ciiu": "Acuicultura Marina.",
-      "territorio": "Ecuador (Nacional — concentración Pichincha, Guayas y Azuay)",
-      "dato_duro_pbi": "[DATO DURO PBI/SRI] El macrosector 'Agricultura, Ganadería, Silvicultura Y Pesca.' representa el 7.94% del volumen referencial SRI ($18.28 mil millones, con 58.6% en Sociedades y 132 códigos CIIU activos). El subsector Nivel 4 'Acuicultura Marina.' acumula $4.75 mil millones en la base SRI.",
-      "contexto_radar_verificado": "[CONTEXTO RADAR VERIFICADO] Forbes Ecuador (2026-12-17) reportó: 'Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador'. Polaridad tamizada: Mixta (score 9.6/10). Efecto diferenciado en ventas, compras y márgenes operativos de Agricultura, Ganadería, Silvicultura Y Pesca..",
-      "relacion_probatoria": "Señal de alerta temprana verificada",
-      "citas_radar": [
-        {
-          "fuente": "Forbes Ecuador",
-          "fecha_publicacion": "2026-12-17",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPckNlWWxkWWpZZWNpX3RRaWlnNC1FTlhTdUlRaUUtMVdGUS1OMzBDYzFFeklDblRqSE51djJJV2Z6V0N1eFBTaGhRbU9CaUplMG9kODUzSUVNZ2luVTNYb0FaWjJjakdZQjZzU01vVkFNUUtmMi00VFRwTmdUdmRaTlBkLWFhbVB2eXR6RVZvakltRVpSWlMwdlJHMNIBoAFBVV95cUxPam5qSmxVLURLYnlPZkVkOHlMdEs2WHZrak1ra3ZNYUFHbVBvNHQzc19WTDRTd0czVmV2UW1hajkwdXM1VTFTcHZySDl5Wi1hQlMzQldhUDJIclBGRlZKeENYMVBlZmh3WlBWWElnR0lpUlZyam5zYXBDSTNiZnhQejdPTExxR3FjRFhWOTVyejdWMVJCUmdwdjdrblRLSWNy?oc=5",
-          "titular_original": "Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador"
-        },
-        {
-          "fuente": "New Haven Register",
-          "fecha_publicacion": "2026-12-07",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNXRmWTZKakduVmREWXhURlpieG5kUjhuUUdUUEUwMi02bUFxQmE2ZlpUVTJtU0QxN3RqdGtTX0ZRVzA4Mzg2RE1hU1BaaHhadU1GM2JUUF9vU0dkTjdPSjhjUm1yaWU5VW9sX2hjR3FVc0FkM2ZjQk9vdlg3Mm9vYUlhdTV6WWVMc2lyYTB1RWNvZTFsR2dJNDVsOGlFcERBN2RQWmxfNjQ?oc=5",
-          "titular_original": "Cae red que ocultaba droga en exportaciones de banano de Ecuador, incluidas las de la familia Noboa - New Haven Register"
-        },
-        {
-          "fuente": "Infobae",
-          "fecha_publicacion": "2026-12-12",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQenVXYTAzeURWWUp0alBDc1kwVTdjNTJfOV9yTnlIZUR3UkdsYXU5dVp5TkxQdGFaWHVNazdyVFFFTEdFSHJuTHNTbmpWZFItNmc0WnZNWmN1cFJNc09VdkRLcFFzY25ZMGhtYUluZnAxOHBBd242UEJkclVmeHFjUnkzMnRPdTV6aEhMbllDX3NOaVJyR2pXWksxWnF0RjNremxDZUc2Wk1td2pfTEQxakJ4TTFnQ1Ewakk3Z1ZOd2VmYzRySHNLdVc2WjQ3eTI1ZV9ILdIB7wFBVV95cUxQdU1WbjV4MVh6OXRVdGRRb3RzX0ZoM3lUelVwRU50bl8yWlBWdnVraTlDQzRUUHJ6LXlxN1VuNk9PQkZERUFFZXZfbkFSNzRpYU9iM1FnWnRTOFJDUV9iQ3dTelpPYWZZc291em5jUm92ZjZING90TVVVWlEwSVZ4bWNHMC0yNE1vTEVQQ1hJWDkyQjdiUDBqUU90cGxIQmlDdFFGVGpzWkg3ZWhlTkdfNl9KamNjYTU5azNnZWdNU0tXN2U2M2xFWU5wdmhDeXo3UFllblBKNjhUUll2QWxaaGlkNHJYWDR4TVhoN1BNTQ?oc=5",
-          "titular_original": "Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae"
-        }
-      ],
-      "impacto_cuantificado_estimado": "Base expuesta en SRI: $18.28 mil millones (7.94% del mercado); sensibilidad estimada en Variacion%Ult12 y % Margen Operativo."
-    },
-    {
-      "id": "FUS-02",
       "macrosector_ciiu": "Actividades Financieras Y De Seguros.",
       "subsector_ciiu": "Otras Actividades Auxiliares A Las Actividades De Servicios Financieros.",
       "territorio": "Ecuador (Nacional — concentración Pichincha, Guayas y Azuay)",
       "dato_duro_pbi": "[DATO DURO PBI/SRI] El macrosector 'Actividades Financieras Y De Seguros.' representa el 3.05% del volumen referencial SRI ($7.03 mil millones, con 98.9% en Sociedades y 28 códigos CIIU activos). El subsector Nivel 4 'Otras Actividades Auxiliares A Las Actividades De Servicios Financieros.' acumula $419.3 millones en la base SRI.",
-      "contexto_radar_verificado": "[CONTEXTO RADAR VERIFICADO] El Diario Ecuador (2026-12-04) reportó: 'Riesgo país de Ecuador cae tras las elecciones: ¿qué significa para la economía? - El Diario Ecuador'. Polaridad tamizada: Negativa (score 9.6/10). Presión sobre costos operativos, margen bruto o demanda en Actividades Financieras Y De Seguros..",
+      "contexto_radar_verificado": "[CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02) reportó: 'Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador'. Polaridad tamizada: Negativa (score 9.6/10). Presión sobre costos operativos, margen bruto o demanda en Actividades Financieras Y De Seguros..",
       "relacion_probatoria": "Señal de alerta temprana verificada",
       "citas_radar": [
-        {
-          "fuente": "El Diario Ecuador",
-          "fecha_publicacion": "2026-12-04",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbDV5UURBdEZLRzJWY3o0UmI3Nk1Db0JxVG1ZOGo5cURzMmljQ3FhalJNVzlvdDF3eFJuMk9qV2RLR2pJaEVGdmZNUHVaQlBOejlyczI0R2Zhcnc3dDNzT1ZxQTZLTWFHT2Q1b1I4blpydnRTV3dZMzNCNmZURXdNSUJrWEljOWh0dFFURE9vUEU1SVFPcFo1SVM3SGFPMml4Zlg2X1JvemRzNHk2UHZkQzgwcHoyNEFtbmRv?oc=5",
-          "titular_original": "Riesgo país de Ecuador cae tras las elecciones: ¿qué significa para la economía? - El Diario Ecuador"
-        },
         {
           "fuente": "Lexis Ecuador",
           "fecha_publicacion": "2026-12-02",
@@ -66,16 +30,70 @@
           "titular_original": "Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador"
         },
         {
-          "fuente": "Diario La Hora",
-          "fecha_publicacion": "2026-12-18",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNbHlCNzBqang5ajlGVEwtOWZJaWJXRG00cURRbDhPYzM4VnhycG1yU3NMcGVUUjlwOE1JV1JyOXEzZ0lNQkRkSlBlZGZHZGVCcG51OG5VLWZGWlUzUnBuZUtkTXlIR0pweHdTU0h1Wmpkd0EtQmF6czNFelJ4Q2t0Tk9xUzVyRjJOXzkxaERTY3VOeng5alBNVXRoMDJiUTlNV0VESHhkYjNsMDlGVmc4U2NDRG5qZHExUjZPUTJwZVZVWldCY3JSQTRIbHN6eXN0MHkxMHlIWFZKQzloR2dkZ2Zn?oc=5",
-          "titular_original": "¿Cuánto cuesta comprar un electrodoméstico a crédito en Ecuador? El recargo oculto en las cuotas - Diario La Hora"
+          "fuente": "El Universo",
+          "fecha_publicacion": "2026-12-03",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOOU4tWmRGVFk0cFlQVjE5VC1ieTEtbTMtZG4yeEpZVVN4T2RzUUhXQ193ZmdpWWJqMzcwTElGcG1kdEozR0pfZ3phVXNYTzFpNjV5RFlMcHVnS1g0clJNcnhoQTAyTDE4NVcybGFaWTRRcjR6bk9DTGltdVlvOTFST3NLdjVTMGVoS21VWlFneE5BcllpR1psRGViWlZoenlSZDZLVWZjbUtVZE9xUGo5azNVd3B5THJNN09EOWxTUzdNal93OFHSAdoBQVVfeXFMT1dpbWVqcTBCX1NKVUVmUURSa3g1R2x6bnByV1E0bVN3RGJpLVdZNVhpQ2dUME5OQkdCbDJXOVdCNjRFaFVvemJHNDlYMkd4YVVCN0RRSFlSVEdCeGlCUGVMaEJndTFZcXNMU1JDZjFQczJtX1pYLXVDWHBmUnAxOHloVXRudzFkV2JpMmVaVk02QlZUSGJsaHdieFVhRi1xTFE3aENWaDNVZTY5M25zUjRBT0dMZm14b1NRY3ZGVVlybzdqOVhnQ19YbktYMzA3WE9aTkw4TW9ia3c?oc=5",
+          "titular_original": "Resultados de elecciones seccionales influyeron en la reducción del riesgo país de Ecuador - El Universo"
+        },
+        {
+          "fuente": "La República EC",
+          "fecha_publicacion": "2026-11-30",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQTZhSnp3bEctMFdKUkxtVVo5MlREMG0xUVRHcWpwdjFMMm40YkZqNk5uUlVnT21lR3RVNkc5eWM2a2daNjc2dERKWEZXY3RCTnpBcml3SmVnekZ1b0F0aWZUQVpxV1NEd3YxdHBweU9qUDN0N0EwOFBDbEdXTkZNbk5YS3hJZ3lNekN0VHpNZklPcVZHX2pMTlFuOHN6RTlWbHhOcGFFVmpxei1PQkV2ajRmLURKZ1JFOEZFTEViLXRzZUFvTUhFSGNyV0lyUEstZ2hORjBINTR0MkZtc2JJVkZYNE8?oc=5",
+          "titular_original": "Riesgo país de Ecuador empieza a caer a medida que los resultados van consolidando la victoria oficialista - La República EC"
         }
       ],
       "impacto_cuantificado_estimado": "Base expuesta en SRI: $7.03 mil millones (3.05% del mercado); sensibilidad estimada en Variacion%Ult12 y % Margen Operativo."
     },
     {
+      "id": "FUS-02",
+      "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+      "subsector_ciiu": "Venta Al Por Mayor De Otros Productos No Especializado.",
+      "territorio": "Ecuador (Nacional — concentración Pichincha, Guayas y Azuay)",
+      "dato_duro_pbi": "[DATO DURO PBI/SRI] El macrosector 'Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.' representa el 44.47% del volumen referencial SRI ($102.37 mil millones, con 76.1% en Sociedades y 200 códigos CIIU activos). El subsector Nivel 4 'Venta Al Por Mayor De Otros Productos No Especializado.' acumula $10.40 mil millones en la base SRI.",
+      "contexto_radar_verificado": "[CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12) reportó: 'Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae'. Polaridad tamizada: Positiva (score 8.9/10). Crecimiento del 11.5% en exportaciones totales, reflejando mayor dinamismo de divisas y fortalecimiento de la balanza comercial.",
+      "relacion_probatoria": "Señal de alerta temprana verificada",
+      "citas_radar": [
+        {
+          "fuente": "Infobae",
+          "fecha_publicacion": "2026-12-12",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQenVXYTAzeURWWUp0alBDc1kwVTdjNTJfOV9yTnlIZUR3UkdsYXU5dVp5TkxQdGFaWHVNazdyVFFFTEdFSHJuTHNTbmpWZFItNmc0WnZNWmN1cFJNc09VdkRLcFFzY25ZMGhtYUluZnAxOHBBd242UEJkclVmeHFjUnkzMnRPdTV6aEhMbllDX3NOaVJyR2pXWksxWnF0RjNremxDZUc2Wk1td2pfTEQxakJ4TTFnQ1Ewakk3Z1ZOd2VmYzRySHNLdVc2WjQ3eTI1ZV9ILdIB7wFBVV95cUxQdU1WbjV4MVh6OXRVdGRRb3RzX0ZoM3lUelVwRU50bl8yWlBWdnVraTlDQzRUUHJ6LXlxN1VuNk9PQkZERUFFZXZfbkFSNzRpYU9iM1FnWnRTOFJDUV9iQ3dTelpPYWZZc291em5jUm92ZjZING90TVVVWlEwSVZ4bWNHMC0yNE1vTEVQQ1hJWDkyQjdiUDBqUU90cGxIQmlDdFFGVGpzWkg3ZWhlTkdfNl9KamNjYTU5azNnZWdNU0tXN2U2M2xFWU5wdmhDeXo3UFllblBKNjhUUll2QWxaaGlkNHJYWDR4TVhoN1BNTQ?oc=5",
+          "titular_original": "Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae"
+        },
+        {
+          "fuente": "Metro Ecuador",
+          "fecha_publicacion": "2026-12-17",
+          "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNNy1GYmdSUVE4SlJNdjAwYl9MUnZfR3NGMmRCXzhrYW5ndXZidFctNzAzVEFNbEVydEFqUnlPMlFVaGd3bjlYRmlRSzlGZUdFMmk5VU5EZzZHYk1aX0FPRUFJNE5NS1o0akV1aERjZmJhcXNDZXFmV2UzQXVuWUVsaHkzeHkxT2Q2VEkyNkoyZVhsaUpLTWNFUzVidlZlaExqclZ6dUNxXzNBVVQ5SVlWNG1JVWRfSVNKT2xrNmFYYi1UbjF5SVNYWGQxTTlXZVNySThtQ3lNZ2lkcldMUjRyd2hPbjBIOXNpYTItXzZUZjdGeGdKSFFRSGh0TU5SN2JMM3Rqb2NIQXhaTmp4VFFYQ3JB?oc=5",
+          "titular_original": "Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador"
+        },
+        {
+          "fuente": "Forbes Ecuador",
+          "fecha_publicacion": "2026-12-18",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZHdIS3M2X2tDRUQ2MDVTaG9ObHB0d3RUMWtTemNCQ0ZkVHNfekN5aU1qTnExM1FnMmlWbHVfbHlWbkNsclB6anNWbEd6bi1mU1B4d1VsMHl5c0xUa1RnX2w3WmNjZUF0N3NReXJFRlhTVTQ2Ul9zMXlYYWRXMGNtR2lJQll0QdIBiwFBVV95cUxOOWpLWEdJTEV2cWlYNTBhQ2FUZ2R2ZTdEdTBmZlh4enA3emhjNkxXYmtRWjVvbWNQLVRhTjdvY0hKdzc0ZnBHTkZmUG03LW14T0FNWFg3OEx1VXgxTlJBYmlrYjZYZXNUUU9kSE9mYWZ5NlAtemctMjZzY3FoOGZfVUJGYjlvUDJoX3lz?oc=5",
+          "titular_original": "La UE, en el top 3 de las exportaciones no petroleras - Forbes Ecuador"
+        }
+      ],
+      "impacto_cuantificado_estimado": "Base expuesta en SRI: $102.37 mil millones (44.47% del mercado); sensibilidad estimada en Variacion%Ult12 y % Margen Operativo."
+    },
+    {
       "id": "FUS-03",
+      "macrosector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+      "subsector_ciiu": "Cultivo De Frutas Tropicales Y Subtropicales.",
+      "territorio": "Ecuador (Nacional — concentración Pichincha, Guayas y Azuay)",
+      "dato_duro_pbi": "[DATO DURO PBI/SRI] El macrosector 'Agricultura, Ganadería, Silvicultura Y Pesca.' representa el 7.94% del volumen referencial SRI ($18.28 mil millones, con 58.6% en Sociedades y 132 códigos CIIU activos). El subsector Nivel 4 'Cultivo De Frutas Tropicales Y Subtropicales.' acumula $3.11 mil millones en la base SRI.",
+      "contexto_radar_verificado": "[CONTEXTO RADAR VERIFICADO] El Diario Ecuador (2026-12-15) reportó: 'La economía ecuatoriana crecería un 2,5% en 2027, impulsada por las exportaciones - El Diario Ecuador'. Polaridad tamizada: Positiva (score 8.4/10). Proyección de crecimiento del 2,5% impulsada por mayores volúmenes de exportación, mejorando la liquidez en la cadena agroindustrial.",
+      "relacion_probatoria": "Señal de alerta temprana verificada",
+      "citas_radar": [
+        {
+          "fuente": "El Diario Ecuador",
+          "fecha_publicacion": "2026-12-15",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcmhLclhpeW1YQ3g1UzctVnZDbzZiNWxHVDVKZklqQWpueU82VXhWRTBSUEZVODZQSVByRGZ5Wi1ZeEhVRFU1SUVhTUg0SWxvV3ZmWUNuQl9lOXZ5bm8zWW40bGI1bDN1T3BRcExnRFIxUjRiSnVJTzZUNVdsZl9EWF9mQkhYcThmb19FTHpYaVNWcUxZNzJKeUZwSUd1QWptMlZ4YmRrZUkxMXBQaHEwd1FBNjVwSWdGWU50MzBzNA?oc=5",
+          "titular_original": "La economía ecuatoriana crecería un 2,5% en 2027, impulsada por las exportaciones - El Diario Ecuador"
+        }
+      ],
+      "impacto_cuantificado_estimado": "Base expuesta en SRI: $18.28 mil millones (7.94% del mercado); sensibilidad estimada en Variacion%Ult12 y % Margen Operativo."
+    },
+    {
+      "id": "FUS-04",
       "macrosector_ciiu": "Explotación De Minas Y Canteras.",
       "subsector_ciiu": "Actividades De Apoyo Para La Extracción De Petróleo Y Gas Natural.",
       "territorio": "Ecuador (Nacional — concentración Pichincha, Guayas y Azuay)",
@@ -93,46 +111,22 @@
       "impacto_cuantificado_estimado": "Base expuesta en SRI: $4.89 mil millones (2.12% del mercado); sensibilidad estimada en Variacion%Ult12 y % Margen Operativo."
     },
     {
-      "id": "FUS-04",
-      "macrosector_ciiu": "Industrias Manufactureras.",
-      "subsector_ciiu": "Industrias Básicas De Hierro Y Acero.",
-      "territorio": "Ecuador (Nacional — concentración Pichincha, Guayas y Azuay)",
-      "dato_duro_pbi": "[DATO DURO PBI/SRI] El macrosector 'Industrias Manufactureras.' representa el 13.56% del volumen referencial SRI ($31.22 mil millones, con 88.3% en Sociedades y 801 códigos CIIU activos). El subsector Nivel 4 'Industrias Básicas De Hierro Y Acero.' acumula $1.36 mil millones en la base SRI.",
-      "contexto_radar_verificado": "[CONTEXTO RADAR VERIFICADO] Metro Ecuador (2026-12-17) reportó: 'Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador'. Polaridad tamizada: Positiva (score 7.9/10). Impulso potencial en volumen de ventas y liquidez para Industrias Manufactureras..",
-      "relacion_probatoria": "Correlación contextual (causalidad no probada)",
-      "citas_radar": [
-        {
-          "fuente": "Metro Ecuador",
-          "fecha_publicacion": "2026-12-17",
-          "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNNy1GYmdSUVE4SlJNdjAwYl9MUnZfR3NGMmRCXzhrYW5ndXZidFctNzAzVEFNbEVydEFqUnlPMlFVaGd3bjlYRmlRSzlGZUdFMmk5VU5EZzZHYk1aX0FPRUFJNE5NS1o0akV1aERjZmJhcXNDZXFmV2UzQXVuWUVsaHkzeHkxT2Q2VEkyNkoyZVhsaUpLTWNFUzVidlZlaExqclZ6dUNxXzNBVVQ5SVlWNG1JVWRfSVNKT2xrNmFYYi1UbjF5SVNYWGQxTTlXZVNySThtQ3lNZ2lkcldMUjRyd2hPbjBIOXNpYTItXzZUZjdGeGdKSFFRSGh0TU5SN2JMM3Rqb2NIQXhaTmp4VFFYQ3JB?oc=5",
-          "titular_original": "Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador"
-        }
-      ],
-      "impacto_cuantificado_estimado": "Base expuesta en SRI: $31.22 mil millones (13.56% del mercado); sensibilidad estimada en Variacion%Ult12 y % Margen Operativo."
-    },
-    {
       "id": "FUS-05",
-      "macrosector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
-      "subsector_ciiu": "Venta Al Por Menor En Comercios No Especializados Con Predominio De La Venta De Alimentos, Bebidas O Tabaco.",
+      "macrosector_ciiu": "Administración Pública Y Defensa; Planes De Seguridad Social De Afiliación Obligatoria.",
+      "subsector_ciiu": "Regulación Y Facilitación De La Actividad Económica.",
       "territorio": "Ecuador (Nacional — concentración Pichincha, Guayas y Azuay)",
-      "dato_duro_pbi": "[DATO DURO PBI/SRI] El macrosector 'Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.' representa el 44.47% del volumen referencial SRI ($102.37 mil millones, con 76.1% en Sociedades y 200 códigos CIIU activos). El subsector Nivel 4 'Venta Al Por Menor En Comercios No Especializados Con Predominio De La Venta De Alime' acumula $7.22 mil millones en la base SRI.",
-      "contexto_radar_verificado": "[CONTEXTO RADAR VERIFICADO] El Comercio (2026-12-16) reportó: 'SRI anuncia suspensión temporal de pagos y trámites vehiculares en Ecuador - El Comercio'. Polaridad tamizada: Mixta (score 7.9/10). Efecto diferenciado en ventas, compras y márgenes operativos de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículo.",
+      "dato_duro_pbi": "[DATO DURO PBI/SRI] El macrosector 'Administración Pública Y Defensa; Planes De Seguridad Social De Afiliación Obligatoria.' representa el 0.52% del volumen referencial SRI ($1.20 mil millones, con 99.2% en Sociedades y 40 códigos CIIU activos). El subsector Nivel 4 'Regulación Y Facilitación De La Actividad Económica.' acumula $105.5 millones en la base SRI.",
+      "contexto_radar_verificado": "[CONTEXTO RADAR VERIFICADO] Vistazo (2026-12-16) reportó: '¿Cuánto crecerá la economía de Ecuador en 2027, según la Cepal? - Vistazo'. Polaridad tamizada: Positiva (score 7.7/10). Expectativas de crecimiento del PIB proyectadas por CEPAL que sirven como base para la planificación estratégica y presupuestos corporativos de 2027.",
       "relacion_probatoria": "Correlación contextual (causalidad no probada)",
       "citas_radar": [
         {
-          "fuente": "El Comercio",
+          "fuente": "Vistazo",
           "fecha_publicacion": "2026-12-16",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQekhsZDRTdGVub2lqcHBFU1lxYVVHUm0xTGhIazFBMzVhSWF2aWJFZlZveE9mSzB4aHNGTndmdVptVHFqYS1wbFV0UGozcUZZVi02UWp6Wmp6RzF3ZWdIbTB3emV6VktmRElJVHNySzlPWHJzLWVQUDR6THpMSHduLVRXRUowRE9IWEZMVUJIcUVXT1l2SEt2TUIxdnloVi1RTnhxbHhBcGRmdnhtZkwteUg0SE5PWkk?oc=5",
-          "titular_original": "SRI anuncia suspensión temporal de pagos y trámites vehiculares en Ecuador - El Comercio"
-        },
-        {
-          "fuente": "ElOriente.com",
-          "fecha_publicacion": "2026-12-18",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZWpDNkZfSFB3MEFnVjNINTdRTmlnMm9aMUJkNW1LaFZLUTFyUHA3cWVFY1dDWGZPSDRQNnUwUHduWEREcDNvZEdqbXkzRlVpMmZMaEVrTFdjb1N6RlA4TjFZY05iSkVjR25xMkRYNjBBTmc4VkYxQmhLNXl6bzJmT1hYOENjeHA5b205ZTM1cnppU2J5dGV5OC0teVRBWVRRQVVnNEVicGk?oc=5",
-          "titular_original": "Exportadores de Ecuador alertan rezago tras fallo de pacto EE. UU. - ElOriente.com"
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUVVRQUZtLVk3eTNqTGhFQ29tWU9CNG1kUV9YT2R1aE94dkhYblVuUEthNkNuTGdFRTlSbkRESjdqSnJVWk8yQ2NjNVpMeVg4Ynlqa2VyQktzc1l0eFUyT3k2QnJRYlBna01PWkpBczhmUXRGMFZ6OU5peWF1b3BPb3JGOGVseUZsN1B4NHd0V2NRdkVNNFRYVXUxQ1Y3aFhodnBJWFBRX1lHV2p1V1hscmNB0gG3AUFVX3lxTFBkZFJsQko2RnRKVHo2cE83ajBNUFhLSWlTUGhVQ1laOGFKbTVPeEpEWExGcFhIM2JsQVFkcUg5d1VYSW1Qb2RGQzhGRHpyRFRKWEs5ZkdFWFRNbUw5ei1yQmJFVkVnRlZzYlNLRHliSzZKbU5yeDJJUHF3cXdCRFk5emQ5QkI2LWoxVXNNTU1TZVpLaUx2c1pmbk5IM1JrVEJEbFUtamdXb3BnYnhiQ1ZRa0E5ZXlFaw?oc=5",
+          "titular_original": "¿Cuánto crecerá la economía de Ecuador en 2027, según la Cepal? - Vistazo"
         }
       ],
-      "impacto_cuantificado_estimado": "Base expuesta en SRI: $102.37 mil millones (44.47% del mercado); sensibilidad estimada en Variacion%Ult12 y % Margen Operativo."
+      "impacto_cuantificado_estimado": "Base expuesta en SRI: $1.20 mil millones (0.52% del mercado); sensibilidad estimada en Variacion%Ult12 y % Margen Operativo."
     }
   ]
 }

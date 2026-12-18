@@ -2354,12 +2354,12 @@ try:
                     st.warning("Ejecuta 'Actualizar Radar' primero para sintetizar el resumen ejecutivo.")
         with rh_r3:
             if st.button(
-                "📄 Generar PDF Ejecutivo (3 Páginas)",
+                "📄 Generar PDF Ejecutivo (4 Páginas)",
                 type="primary",
                 width="stretch",
                 key="btn_generar_pdf_3p_top",
             ):
-                with st.spinner("Generando 6 gráficos en 300 DPI y compilando PDF Ejecutivo de 3 páginas..."):
+                with st.spinner("Generando 6 gráficos en 300 DPI y compilando PDF Ejecutivo de 4 páginas..."):
                     try:
                         res_pdf = f2_mods["generar_y_guardar_pdf_ejecutivo"](
                             df_pbi=df_pbi_activo,
@@ -2375,14 +2375,14 @@ try:
                             f"{res_pdf['size_bytes'] / 1024:.1f} KB) guardado en exports/."
                         )
                     except Exception as exc_pdf_top:
-                        st.error(f"Error generando PDF Ejecutivo (3 Páginas): {exc_pdf_top}")
+                        st.error(f"Error generando PDF Ejecutivo (4 Páginas): {exc_pdf_top}")
 
         # Botones persistentes FUERA del if st.button (descarga + abrir en visor local Windows)
         if st.session_state.get("pdf_ejecutivo_bytes"):
             p_dl, p_open = st.columns([2.2, 1.4], gap="small")
             with p_dl:
                 st.download_button(
-                    label="⬇️ Descargar PDF Ejecutivo (3 Páginas)",
+                    label="⬇️ Descargar PDF Ejecutivo (4 Páginas)",
                     data=st.session_state["pdf_ejecutivo_bytes"],
                     file_name="MarketWatch_AI_Inteligencia_Economica.pdf",
                     mime="application/pdf",
@@ -2464,7 +2464,7 @@ with st.container(border=True):
         )
     with pdf_c2:
         if st.button(
-            "📄 Generar PDF Ejecutivo (3 Páginas)",
+            "📄 Generar / Descargar PDF Ejecutivo (4 Páginas)",
             type="primary",
             width="stretch",
             key="btn_generar_pdf_3p_dossier",
@@ -2472,7 +2472,7 @@ with st.container(border=True):
             if f2_mods is None:
                 st.error("Módulos Fase 2 no inicializados.")
             else:
-                with st.spinner("Generando 6 gráficos en 300 DPI y PDF Ejecutivo de 3 páginas..."):
+                with st.spinner("Generando 6 gráficos en 300 DPI y PDF Ejecutivo de 4 páginas..."):
                     try:
                         res_pdf_d = f2_mods["generar_y_guardar_pdf_ejecutivo"](
                             df_pbi=df_pbi_activo,
@@ -2488,14 +2488,14 @@ with st.container(border=True):
                             f"{res_pdf_d['size_bytes'] / 1024:.1f} KB)."
                         )
                     except Exception as exc_pdf_d:
-                        st.error(f"Error generando PDF Ejecutivo (3 Páginas): {exc_pdf_d}")
+                        st.error(f"Error generando PDF Ejecutivo (4 Páginas): {exc_pdf_d}")
 
     # Descarga y apertura local persistentes (siempre FUERA del if st.button)
     if st.session_state.get("pdf_ejecutivo_bytes"):
         d_dl, d_open = st.columns([2.2, 1.4], gap="small")
         with d_dl:
             st.download_button(
-                label="Descargar PDF Ejecutivo (3 Páginas)",
+                label="Descargar PDF Ejecutivo (4 Páginas)",
                 data=st.session_state["pdf_ejecutivo_bytes"],
                 file_name="MarketWatch_AI_Inteligencia_Economica.pdf",
                 mime="application/pdf",

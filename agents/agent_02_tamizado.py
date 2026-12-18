@@ -23,7 +23,12 @@ from typing import Any, Optional
 import polars as pl
 from pydantic import BaseModel, Field
 
-from agents.pbi_schema import RADAR_DIR, cargar_catalogo_ciiu_polars, crear_cliente_gemini
+from agents.pbi_schema import (
+    RADAR_DIR,
+    cargar_catalogo_ciiu_polars,
+    crear_cliente_gemini,
+    es_fuente_economica_valida,
+)
 from agents.schemas import EventoRadarRaw, EventoTamizado, RadarRawOutput, RadarTamizadoOutput
 
 RADAR_RAW_PATH = RADAR_DIR / "01_radar_raw.json"
@@ -236,6 +241,11 @@ def ejecutar_agente_02_tamizado(
     descartados = 0
 
     for ev in radar_raw.eventos:
+        # Filtrar medios locales extranjeros sin relevancia económica para Ecuador
+        if not es_fuente_economica_valida(ev.fuente, ev.url):
+            descartados += 1
+            continue
+
         llm_ev = evals_llm.get(ev.id)
         if llm_ev is not None:
             s_fin = float(llm_ev.score_impacto_financiero)

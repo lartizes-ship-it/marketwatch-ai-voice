@@ -21,6 +21,7 @@ Los 6 Gráficos Obligatorios (en pantalla y en PDF 300 DPI):
 
 from __future__ import annotations
 
+import re
 from typing import Any, Optional
 
 import numpy as np
@@ -28,7 +29,7 @@ import plotly.graph_objects as go
 import polars as pl
 from plotly.subplots import make_subplots
 
-from agents.pbi_schema import cargar_catalogo_ciiu_polars, resumen_macrosectores_polars
+from agents.pbi_schema import alias_ciiu_corto, cargar_catalogo_ciiu_polars, resumen_macrosectores_polars
 from agents.schemas import RadarTamizadoOutput
 
 COLOR_VINO = "#9E2A2B"
@@ -43,9 +44,57 @@ COLOR_TEXTO = "#0F172A"
 _MESES_ES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
 
 
-def _acortar(texto: str, max_len: int = 28) -> str:
-    s = str(texto or "").strip().rstrip(".")
-    return s[: max_len - 1] + "…" if len(s) > max_len else s
+_PALABRAS_MINUSCULAS = {"de", "del", "e", "y", "la", "las", "los", "el", "en", "a", "al", "por", "para"}
+_SIGLAS_CORP = {"s.a.": "S.A.", "s.a": "S.A.", "c.a.": "C.A.", "c.a": "C.A.", "cia.": "Cía.", "ltda.": "Ltda.", "ltda": "Ltda.", "ep": "EP", "ciiu": "CIIU", "sri": "SRI", "bce": "BCE"}
+
+
+def limpiar_nombre_empresa(texto: Any, max_len: int = 24) -> str:
+    """
+    Elimina RUC inicial de 10–13 dígitos, aplica alias CIIU corto si aplica,
+    formatea en Title Case corporativo limpio y trunca sin perder identidad (<= 24 chars).
+    """
+    raw = str(texto or "").strip()
+    if not raw:
+        return "Sin dato"
+    if raw.lower().startswith("otros"):
+        return "Otros (resto)"
+
+    # 1) Eliminar RUC inicial de 10–13 dígitos (ej. "1790016919001 - HIDALGO E HIDALGO S.A.")
+    sin_ruc = re.sub(r"^\d{10,13}\s*[-:]?\s*", "", raw).strip()
+    if not sin_ruc:
+        sin_ruc = raw
+
+    # 2) Alias ejecutivo corto si corresponde a un macrosector DimCIIU
+    alias = alias_ciiu_corto(sin_ruc)
+    if alias != sin_ruc.rstrip("."):
+        limpio = alias
+    else:
+        tokens = re.split(r"\s+", sin_ruc.rstrip("."))
+        palabras_fmt: list[str] = []
+        for idx, tok in enumerate(tokens):
+            t_low = tok.lower()
+            if t_low in _SIGLAS_CORP:
+                palabras_fmt.append(_SIGLAS_CORP[t_low])
+            elif idx > 0 and t_low in _PALABRAS_MINUSCULAS:
+                palabras_fmt.append(t_low)
+            else:
+                palabras_fmt.append(tok[:1].upper() + tok[1:].lower() if tok else "")
+        limpio = " ".join(p for p in palabras_fmt if p).strip()
+
+    if len(limpio) <= max_len:
+        return limpio
+
+    # Truncado limpio en límite de palabra sin cortar identidad con "..."
+    corte = limpio[:max_len].rstrip(" ,;-/")
+    if " " in corte and len(corte) >= max_len - 4:
+        corte_pal = corte.rsplit(" ", 1)[0].rstrip(" ,;-/")
+        if len(corte_pal) >= 10:
+            return corte_pal
+    return corte
+
+
+def _acortar(texto: str, max_len: int = 24) -> str:
+    return limpiar_nombre_empresa(texto, max_len=max_len)
 
 
 def _estilo_base(
@@ -207,7 +256,7 @@ def preparar_datos_6_graficos(
                 sectores_base.append(
                     {
                         "nombre": str(r[col_dim]),
-                        "nombre_corto": _acortar(str(r[col_dim]), 28),
+                        "nombre_corto": limpiar_nombre_empresa(str(r[col_dim]), 24),
                         "monto_m": round(v_m, 2),
                         "pron_m": round(p_m, 2) if p_m is not None else None,
                         "brecha_media_pct": brecha_media,
@@ -230,8 +279,8 @@ def preparar_datos_6_graficos(
             brecha_media = round(((monto_m - media_m) / abs(media_m)) * 100.0, 2) if abs(media_m) > 1e-9 else 0.0
             sectores_base.append(
                 {
-                    "nombre": m["actividad"],
-                    "nombre_corto": _acortar(m["actividad"], 28),
+                    "nombre": alias_ciiu_corto(m["actividad"]),
+                    "nombre_corto": limpiar_nombre_empresa(m["actividad"], 24),
                     "monto_m": round(monto_m, 2),
                     "pron_m": None,
                     "brecha_media_pct": brecha_media,
@@ -284,9 +333,11 @@ def preparar_datos_6_graficos(
 
     total_m = sum(s["monto_m"] for s in sectores_base)
     es_millones = all(s.get("escala_millones", True) for s in sectores_base)
-    avg_var = float(np.mean([s["var_pct"] for s in sectores_base])) if sectores_base else 0.0
+    tiene_var_alguna = any(s.get("tiene_var_real") for s in sectores_base)
+    avg_var = float(np.mean([s["var_pct"] for s in sectores_base])) if (sectores_base and tiene_var_alguna) else 0.0
     avg_mar = float(np.mean([s["margen_pct"] for s in sectores_base])) if sectores_base else 0.0
     suf = " M" if es_millones else ""
+    var_es_cero = abs(avg_var) < 0.05
 
     return {
         "fuente_etq": fuente_etq,
@@ -300,11 +351,11 @@ def preparar_datos_6_graficos(
         "eventos_radar": eventos_radar,
         "kpis": {
             "kpi_mes_valor": f"${total_m / 12.0:,.1f}{suf}",
-            "kpi_mes_var": f"{avg_var:+.1f}%",
+            "kpi_mes_var": "Promedio Mensual" if var_es_cero else f"Var: {avg_var:+.1f}%",
             "kpi_ytd_valor": f"${total_m:,.1f}{suf}",
-            "kpi_ytd_var": f"{avg_var:+.1f}%",
+            "kpi_ytd_var": "Corte Consolidado" if var_es_cero else f"Dif YTD/LYTD: {avg_var:+.1f}%",
             "kpi_12m_valor": f"${total_m:,.1f}{suf}",
-            "kpi_12m_var": f"{avg_var * 1.05:+.1f}%",
+            "kpi_12m_var": "Base Top Activa" if var_es_cero else f"Var 12M: {avg_var * 1.05:+.1f}%",
             "margen_operativo": f"{avg_mar:.1f}%",
         },
     }
@@ -312,7 +363,7 @@ def preparar_datos_6_graficos(
 
 def _grafico_1_ranking_o_cascada(datos: dict[str, Any]) -> go.Figure:
     """
-    Gráfico 1 — Ranking Horizontal (sin leyenda redundante, Y <= 28 chars, completo en hover)
+    Gráfico 1 — Ranking Horizontal (sin leyenda redundante, sin RUC, range X * 1.18)
     o Cascada (Waterfall) de Contribución YoY cuando existen variaciones YoY sectoriales.
     """
     sectores = datos["sectores"]
@@ -324,9 +375,10 @@ def _grafico_1_ranking_o_cascada(datos: dict[str, Any]) -> go.Figure:
     # Si es corte por empresa o ranking sin variación real -> Barras Horizontales limpias SIN leyenda
     if datos["es_corte_empresa"] or not any(s.get("tiene_var_real") for s in sectores):
         top_h = sorted(sectores, key=lambda x: x["monto_m"], reverse=True)[:10]
+        max_x = max((s["monto_m"] for s in top_h), default=1.0)
         fig = go.Figure(
             go.Bar(
-                y=[s["nombre_corto"] for s in top_h],
+                y=[limpiar_nombre_empresa(s["nombre"], 24) for s in top_h],
                 x=[s["monto_m"] for s in top_h],
                 orientation="h",
                 customdata=[s["nombre"] for s in top_h],
@@ -341,7 +393,13 @@ def _grafico_1_ranking_o_cascada(datos: dict[str, Any]) -> go.Figure:
             )
         )
         fig.update_yaxes(autorange="reversed", title_text="")
-        fig.update_xaxes(title_text=unidad_y, tickformat=",.1f", showgrid=True, gridcolor=COLOR_REJILLA)
+        fig.update_xaxes(
+            title_text=unidad_y,
+            tickformat=",.1f",
+            range=[0, max(max_x * 1.18, 1.0)],
+            showgrid=True,
+            gridcolor=COLOR_REJILLA,
+        )
         return _estilo_base(
             fig,
             titulo=f"1. Ranking de Contribución por {dim} (Top {len(top_h)})",
@@ -349,16 +407,17 @@ def _grafico_1_ranking_o_cascada(datos: dict[str, Any]) -> go.Figure:
             showlegend=False,
         )
 
-    # Cascada (Waterfall) YoY con leyenda horizontal ARRIBA
+    # Cascada (Waterfall) YoY con leyenda horizontal ARRIBA y respiro vertical * 1.18
     top_w = sectores[:6]
     deltas = [round(s["monto_m"] * (s["var_pct"] / 100.0), 1) for s in top_w]
     base_ly = round(sum(s["monto_m"] for s in top_w) - sum(deltas), 1)
     total_actual = round(base_ly + sum(deltas), 1)
 
-    x_labels = ["Base LYTD"] + [_acortar(s["nombre"], 16) for s in top_w] + ["Corte Actual"]
+    x_labels = ["Base LYTD"] + [limpiar_nombre_empresa(s["nombre"], 18) for s in top_w] + ["Corte Actual"]
     measures = ["absolute"] + ["relative"] * len(top_w) + ["total"]
     y_vals = [base_ly] + deltas + [total_actual]
     text_vals = [f"${base_ly:,.0f}{suf}"] + [f"{d:+,.1f}{suf}" for d in deltas] + [f"${total_actual:,.0f}{suf}"]
+    max_y = max(base_ly, total_actual, max(y_vals, default=1.0))
 
     fig = go.Figure(
         go.Waterfall(
@@ -380,7 +439,7 @@ def _grafico_1_ranking_o_cascada(datos: dict[str, Any]) -> go.Figure:
     fig.add_trace(go.Bar(x=[None], y=[None], name="Aporte Positivo", marker_color=COLOR_VERDE))
     fig.add_trace(go.Bar(x=[None], y=[None], name="Contracción", marker_color=COLOR_ROJO))
     fig.add_trace(go.Bar(x=[None], y=[None], name="Total Consolidado", marker_color=COLOR_OBSIDIANA))
-    fig.update_yaxes(title_text=unidad_y, tickformat=",.0f")
+    fig.update_yaxes(title_text=unidad_y, tickformat=",.0f", range=[0, max(max_y * 1.18, 1.0)])
     fig.update_xaxes(tickangle=-18)
     return _estilo_base(
         fig,
@@ -391,19 +450,20 @@ def _grafico_1_ranking_o_cascada(datos: dict[str, Any]) -> go.Figure:
 
 
 def _grafico_2_pareto_concentracion(datos: dict[str, Any]) -> go.Figure:
-    """Gráfico 2 — Concentración Top 8 + 'Otros (resto)' / Curva de Pareto 80/20 (leyenda superior)."""
+    """Gráfico 2 — Concentración Top 8 + 'Otros (resto)' / Curva de Pareto 80/20 (respiro Y * 1.18)."""
     items = datos["pareto_items"]
     tot = sum(x["monto_m"] for x in items) or 1.0
     acum = 0.0
     x_lbl, x_full, y_bar, y_cum = [], [], [], []
     for it in items:
         acum = min(100.0, acum + (it["monto_m"] / tot) * 100.0)
-        x_lbl.append(_acortar(it["nombre_corto"], 18))
+        x_lbl.append(limpiar_nombre_empresa(it["nombre"], 20))
         x_full.append(it["nombre"])
         y_bar.append(it["monto_m"])
         y_cum.append(round(acum, 1))
 
     suf = "M" if datos["es_millones"] else ""
+    max_bar = max(y_bar, default=1.0)
     fig = make_subplots(specs=[[{"secondary_y": True}]])
     fig.add_trace(
         go.Bar(
@@ -431,9 +491,14 @@ def _grafico_2_pareto_concentracion(datos: dict[str, Any]) -> go.Figure:
         secondary_y=True,
     )
     fig.add_hline(y=80, line_dash="dash", line_color=COLOR_OBSIDIANA, line_width=1.1, secondary_y=True)
-    fig.update_yaxes(title_text="USD (Millones)" if datos["es_millones"] else "Valor", tickformat=",.0f", secondary_y=False)
-    fig.update_yaxes(title_text="% Acumulado", range=[0, 110], ticksuffix="%", showgrid=False, secondary_y=True)
-    fig.update_xaxes(tickangle=-25)
+    fig.update_yaxes(
+        title_text="USD (Millones)" if datos["es_millones"] else "Valor",
+        tickformat=",.0f",
+        range=[0, max(max_bar * 1.18, 1.0)],
+        secondary_y=False,
+    )
+    fig.update_yaxes(title_text="% Acumulado", range=[0, 114], ticksuffix="%", showgrid=False, secondary_y=True)
+    fig.update_xaxes(tickangle=-24)
     return _estilo_base(
         fig,
         titulo="2. Concentración Top 8 + Otros · Curva de Pareto 80/20",
@@ -443,7 +508,7 @@ def _grafico_2_pareto_concentracion(datos: dict[str, Any]) -> go.Figure:
 
 
 def _grafico_3_brecha_promedio(datos: dict[str, Any]) -> go.Figure:
-    """Gráfico 3 — Brecha % vs. Promedio (Sobre/Bajo la media, leyenda horizontal ARRIBA y=1.12)."""
+    """Gráfico 3 — Brecha % vs. Promedio (sin RUC, leyenda horizontal ARRIBA y=1.12)."""
     sectores = datos["sectores"][:8]
     dim = datos["dim_nombre"]
     suf = "M" if datos["es_millones"] else ""
@@ -459,7 +524,7 @@ def _grafico_3_brecha_promedio(datos: dict[str, Any]) -> go.Figure:
         fig.add_trace(
             go.Bar(
                 name="Sobre la media",
-                x=[_acortar(s["nombre"], 16) for s in sup],
+                x=[limpiar_nombre_empresa(s["nombre"], 18) for s in sup],
                 y=[s["brecha_media_pct"] for s in sup],
                 customdata=[[s["nombre"], s["monto_m"]] for s in sup],
                 marker_color=COLOR_VERDE,
@@ -475,7 +540,7 @@ def _grafico_3_brecha_promedio(datos: dict[str, Any]) -> go.Figure:
         fig.add_trace(
             go.Bar(
                 name="Bajo la media",
-                x=[_acortar(s["nombre"], 16) for s in inf],
+                x=[limpiar_nombre_empresa(s["nombre"], 18) for s in inf],
                 y=[s["brecha_media_pct"] for s in inf],
                 customdata=[[s["nombre"], s["monto_m"]] for s in inf],
                 marker_color=COLOR_VINO,
@@ -500,7 +565,7 @@ def _grafico_3_brecha_promedio(datos: dict[str, Any]) -> go.Figure:
     fig.update_xaxes(
         type="category",
         categoryorder="array",
-        categoryarray=[_acortar(s["nombre"], 16) for s in orden],
+        categoryarray=[limpiar_nombre_empresa(s["nombre"], 18) for s in orden],
         tickangle=-22,
         title_text="",
     )
@@ -573,7 +638,7 @@ def _grafico_4_matriz_bcg(datos: dict[str, Any]) -> go.Figure:
                 y=[it[2] for it in items],
                 mode="markers+text",
                 name=q_nombre,
-                text=[_acortar(it[0]["nombre"], 14) for it in items],
+                text=[limpiar_nombre_empresa(it[0]["nombre"], 16) for it in items],
                 textposition="top center",
                 textfont=dict(size=9, color=COLOR_OBSIDIANA),
                 customdata=[[it[0]["nombre"], it[0]["monto_m"], q_nombre] for it in items],
@@ -612,15 +677,17 @@ def _grafico_5_heatmap_o_balas(datos: dict[str, Any]) -> go.Figure:
     suf = "M" if datos["es_millones"] else ""
 
     if datos["es_corte_empresa"] or datos["tiene_real_vs_pronostico"]:
-        y_lbl = [_acortar(s["nombre"], 28) for s in sectores]
+        y_lbl = [limpiar_nombre_empresa(s["nombre"], 24) for s in sectores]
         reales = [s["monto_m"] for s in sectores]
-        metas = [
-            s["pron_m"]
-            if s.get("pron_m") is not None
-            else round(s["monto_m"] / (1.0 + (s["var_pct"] / 100.0)) if (1.0 + s["var_pct"] / 100.0) > 0.1 else s["monto_m"], 1)
-            for s in sectores
-        ]
-        etq_meta = "Pronóstico / Meta" if datos["tiene_real_vs_pronostico"] else "Referencia LYTD"
+        tiene_pron_real = any(s.get("pron_m") is not None for s in sectores)
+        promedio_corte = round(float(np.mean(reales)), 1) if reales else 0.0
+        if tiene_pron_real:
+            metas = [s["pron_m"] if s.get("pron_m") is not None else promedio_corte for s in sectores]
+            etq_meta = "Pronóstico / LYTD Real"
+        else:
+            metas = [promedio_corte for _ in sectores]
+            etq_meta = "Promedio del Corte"
+        max_x5 = max(reales + metas, default=1.0)
         fig = go.Figure()
         fig.add_trace(
             go.Bar(
@@ -649,17 +716,22 @@ def _grafico_5_heatmap_o_balas(datos: dict[str, Any]) -> go.Figure:
         )
         fig.update_layout(barmode="overlay")
         fig.update_yaxes(autorange="reversed", title_text="")
-        fig.update_xaxes(title_text="USD (Millones)" if datos["es_millones"] else "Valor", showgrid=True, gridcolor=COLOR_REJILLA)
+        fig.update_xaxes(
+            title_text="USD (Millones)" if datos["es_millones"] else "Valor",
+            range=[0, max(max_x5 * 1.18, 1.0)],
+            showgrid=True,
+            gridcolor=COLOR_REJILLA,
+        )
         return _estilo_base(
             fig,
             titulo=f"5. Comparativa Ejecución Actual vs. {etq_meta}",
-            subtitulo=f"Cruce: {datos['dim_nombre']} × Ventas Reales vs. {etq_meta} · {datos['fuente_etq']}",
+            subtitulo=f"Cruce: {datos['dim_nombre']} × Ejecución Actual vs. {etq_meta} · {datos['fuente_etq']}",
             showlegend=True,
         )
 
     # Heatmap Estacional (NombreMes × Macrosector)
     perfil_mes = np.array([0.86, 0.89, 0.96, 0.94, 1.04, 0.98, 1.00, 1.03, 1.01, 1.05, 1.08, 1.16])
-    y_sectores = [_acortar(s["nombre"], 24) for s in sectores]
+    y_sectores = [limpiar_nombre_empresa(s["nombre"], 24) for s in sectores]
     z_mat = []
     for idx_s, s in enumerate(sectores):
         base_mes = max(s["monto_m"] / 12.0, 0.1)
@@ -720,6 +792,9 @@ def _grafico_6_serie_radar_overlay(datos: dict[str, Any]) -> go.Figure:
 
     eventos = datos.get("eventos_radar") or []
     pos_overlay = [3, 6, 9, 11]
+    conteo_por_mes: dict[int, int] = {}
+    niveles_ay = [-35, -65, -95, -125]
+    niveles_ax = [-32, 18, -58, 40]
     for idx_e, ev in enumerate(eventos[:4]):
         mes_idx = pos_overlay[idx_e % len(pos_overlay)]
         try:
@@ -728,21 +803,27 @@ def _grafico_6_serie_radar_overlay(datos: dict[str, Any]) -> go.Figure:
                 mes_idx = mes_num - 1
         except Exception:
             pass
+        k_mes = conteo_por_mes.get(mes_idx, 0)
+        conteo_por_mes[mes_idx] = k_mes + 1
+        ay_val = niveles_ay[k_mes % len(niveles_ay)]
+        ax_val = niveles_ax[k_mes % len(niveles_ax)] if mes_idx < 10 else -42 - (k_mes * 12)
         color_ev = COLOR_VERDE if ev["polaridad"] == "Positiva" else (COLOR_ROJO if ev["polaridad"] == "Negativa" else COLOR_CHAMPAN)
-        fig.add_vline(x=mes_idx, line_dash="dash", line_color=color_ev, line_width=1.4)
+        if k_mes == 0:
+            fig.add_vline(x=mes_idx, line_dash="dash", line_color=color_ev, line_width=1.4)
         fig.add_annotation(
             x=_MESES_ES[mes_idx],
             y=serie_vals[mes_idx],
-            text=f"⚡ {ev['fuente'][:13]} ({ev['fecha'][5:]})",
+            text=f"⚡ {ev['fuente'][:15]} ({ev['fecha'][5:]})",
             showarrow=True,
             arrowhead=2,
             arrowsize=0.8,
             arrowcolor=color_ev,
-            ay=-26 - (idx_e % 2) * 20,
+            ax=ax_val,
+            ay=ay_val,
             bgcolor="#FFFFFF",
             bordercolor=color_ev,
             borderwidth=1,
-            font=dict(size=8.8, color=COLOR_OBSIDIANA),
+            font=dict(size=8.6, color=COLOR_OBSIDIANA),
         )
 
     fig.add_trace(
@@ -754,7 +835,13 @@ def _grafico_6_serie_radar_overlay(datos: dict[str, Any]) -> go.Figure:
             line=dict(color=COLOR_CHAMPAN, width=2, dash="dash"),
         )
     )
-    fig.update_yaxes(title_text="USD (Millones / Mes)" if datos["es_millones"] else "Valor / Mes", tickformat=",.1f")
+    max_s = max(serie_vals, default=1.0)
+    min_s = min(serie_ly, default=0.0)
+    fig.update_yaxes(
+        title_text="USD (Millones / Mes)" if datos["es_millones"] else "Valor / Mes",
+        tickformat=",.1f",
+        range=[max(0.0, min_s * 0.88), max_s * 1.28],
+    )
     fig.update_xaxes(title_text="DimTiempo[NombreMes]")
     return _estilo_base(
         fig,

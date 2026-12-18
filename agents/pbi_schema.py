@@ -114,6 +114,140 @@ PROVINCIAS_PRINCIPALES_EC: tuple[str, ...] = (
     "Loja",
 )
 
+# Diccionario de alias ejecutivos cortos para DimCIIU[Nivel1_Descripcion] (cero truncamientos '...')
+ALIAS_CIIU_CORTO: dict[str, str] = {
+    "comercio al por mayor y al por menor": "Comercio Mayor/Menor",
+    "industrias manufactureras": "Industria Manufacturera",
+    "agricultura, ganaderia, silvicultura y pesca": "Agropecuario y Pesca",
+    "transporte y almacenamiento": "Transporte y Logística",
+    "actividades profesionales, cientificas y tecnicas": "Servicios Profesionales",
+    "actividades financieras y de seguros": "Finanzas y Seguros",
+    "construccion": "Construcción",
+    "actividades de atencion de la salud humana": "Salud Humana",
+    "explotacion de minas y canteras": "Minas y Canteras",
+    "informacion y comunicacion": "Información y Com.",
+    "actividades de servicios administrativos": "Servicios Administrativos",
+    "suministro de electricidad": "Electricidad y Gas",
+    "actividades de alojamiento": "Alojamiento y Comidas",
+    "otras actividades de servicios": "Otros Servicios",
+    "actividades inmobiliarias": "Inmobiliarias",
+    "ensenanza": "Enseñanza",
+    "administracion publica": "Administración Pública",
+    "distribucion de agua": "Agua y Saneamiento",
+    "artes, entretenimiento": "Artes y Recreación",
+}
+
+# Lista blanca de medios económicos verificados Ecuador / LATAM / Finanzas Globales
+_FUENTES_PERMITIDAS: tuple[str, ...] = (
+    "primicias",
+    "el universo",
+    "el comercio",
+    "expreso",
+    "la hora",
+    "diario la hora",
+    "vistazo",
+    "forbes ecuador",
+    "forbes",
+    "el diario",
+    "lexis ecuador",
+    "lexis",
+    "teleamazonas",
+    "ecuavisa",
+    "plan v",
+    "gk",
+    "ekos",
+    "gestión",
+    "gestion",
+    "el telégrafo",
+    "el telegrafo",
+    "metro ecuador",
+    "radio pichincha",
+    "confirmado",
+    "ecuador",
+    "quito",
+    "guayaquil",
+    "cuenca",
+    "sri",
+    "bce",
+    "banco central",
+    "banco mundial",
+    "fmi",
+    "cepal",
+    "bid",
+    "caf",
+    "un news",
+    "onu",
+    "bloomberg",
+    "reuters",
+    "financial times",
+    "efe",
+    "infobae",
+    "américa economía",
+    "america economia",
+    "portafolio",
+    "el economista",
+    "expansión",
+    "expansion",
+    "el país",
+    "el pais",
+    "bbc",
+    "cnn",
+    "la república",
+    "la republica",
+    "investing",
+    "yahoo",
+    "swissinfo",
+    "dw",
+    "france 24",
+    "voz de américa",
+)
+
+_FUENTES_EXCLUIDAS: tuple[str, ...] = (
+    "new haven register",
+    "ct insider",
+    "ctpost",
+    "sfgate",
+    "chron",
+    "patch",
+    "tmz",
+    "daily mail",
+    "the sun",
+    "mirror",
+    "local10",
+    "click2houston",
+    "miami herald",
+    "ny post",
+)
+
+
+def alias_ciiu_corto(texto: str) -> str:
+    """Devuelve alias ejecutivo corto para macrosectores CIIU eliminando textos largos y '...'."""
+    import unicodedata
+
+    raw = str(texto or "").strip().rstrip(".")
+    if not raw:
+        return "Sector CIIU"
+    norm = "".join(
+        ch for ch in unicodedata.normalize("NFKD", raw.lower()) if not unicodedata.combining(ch)
+    )
+    for pref, alias in ALIAS_CIIU_CORTO.items():
+        if pref in norm:
+            return alias
+    return raw
+
+
+def es_fuente_economica_valida(fuente: str, url: str = "") -> bool:
+    """Filtra medios locales extranjeros irrelevantes y exige fuentes Ecuador/LATAM/finanzas globales."""
+    f_low = str(fuente or "").strip().lower()
+    u_low = str(url or "").strip().lower()
+    if not f_low:
+        return False
+    if any(bad in f_low or bad in u_low for bad in _FUENTES_EXCLUIDAS):
+        return False
+    if ".ec/" in u_low or u_low.endswith(".ec") or ".gob.ec" in u_low:
+        return True
+    return any(ok in f_low for ok in _FUENTES_PERMITIDAS)
+
 
 def cargar_catalogo_ciiu_polars() -> pl.DataFrame:
     """Carga el catálogo CIIU real en Polars (rendimiento sub-segundo)."""

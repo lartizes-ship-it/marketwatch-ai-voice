@@ -1,9 +1,9 @@
 {
   "fecha_corte": "2026-12-18",
-  "sintesis_directiva": "[DATO DURO PBI/SRI] El universo analizado del SRI totaliza $230.22 mil millones, liderado por Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. (44.47%) y Industrias Manufactureras. (13.56%). [CONTEXTO RADAR VERIFICADO] Se integraron 10 fuentes económicas verificadas para priorizar blindaje de % Margen Operativo en 90 días, expansión cantonal selectiva en 12 meses y migración hacia verticales Estrella a 36 meses.",
-  "guion_audio_ejecutivo_30s": "Resumen ejecutivo de Market Watch. Según los datos reales del modelo Power BI y SRI, el mercado referencial alcanza $230.22 mil millones, liderado por el sector comercio con el 44 coma 5 por ciento de participación, seguido por manufactura y agroindustria. Cruzando estas cifras con las alertas verificadas del Radar Económico de Ecuador, la prioridad inmediata en noventa días es blindar el margen operativo, cerrar brechas en cuentas Top veinte y redirigir fuerza comercial hacia subsectores con crecimiento sostenido.",
-  "conclusiones_ejecutivas_extensas": "1. Estructura de Concentración y Dominancia Sectorial: [DATO DURO PBI/SRI] El universo analizado del modelo Power BI (Ventas SRI Pro) totaliza $230.22 mil millones, donde los cinco macrosectores principales de DimCIIU[Nivel1_Descripcion] concentran el 76.1% del volumen económico nacional. Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. encabeza la economía con $102.37 mil millones (44.47% del total y 76.1% ejecutado por Sociedades), seguido por Industrias Manufactureras. ($31.22 mil millones, 13.56%) y Agricultura, Ganadería, Silvicultura Y Pesca. ($18.28 mil millones, 7.94%). [CONTEXTO RADAR VERIFICADO] [CONTEXTO RADAR VERIFICADO] Forbes Ecuador (2026-12-17): Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador (https://news.google.com/rss/articles/CBMimwFBVV95cUxPckNlWWxkWWpZZWNpX3RRaWlnNC1FTlhTdUlRaUUtMVdGUS1OMzBDYzFFeklDblRqSE51djJJV2Z6V0N1eFBTaGhRbU9CaUplMG9kODUzSUVNZ2luVTNYb0FaWjJjakdZQjZzU01vVkFNUUtmMi00VFRwTmdUdmRaTlBkLWFhbVB2eXR6RVZvakltRVpSWlMwdlJHMNIBoAFBVV95cUxPam5qSmxVLURLYnlPZkVkOHlMdEs2WHZrak1ra3ZNYUFHbVBvNHQzc19WTDRTd0czVmV2UW1hajkwdXM1VTFTcHZySDl5Wi1hQlMzQldhUDJIclBGRlZKeENYMVBlZmh3WlBWWElnR0lpUlZyam5zYXBDSTNiZnhQejdPTExxR3FjRFhWOTVyejdWMVJCUmdwdjdrblRLSWNy?oc=5) Esta asimetría confirma que cualquier choque macro sobre los tres bloques núcleo se traduce casi de inmediato en variaciones agregadas de recaudación, demanda B2B y liquidez corporativa.\n\n2. Rentabilidad Operativa y Presión de Costos (Ventas vs. Compras): [DATO DURO PBI/SRI] El contraste entre Fact_Ventas (OperacionKey 1 y 2) y Fact_Compras (OperacionKey 4 y 5) revela que la sostenibilidad del % Margen Operativo depende críticamente de la disciplina de precios en subsectores Nivel 4 de alta rotación como 'Mantenimiento Y Reparación De Vehículos Automotores.'. Cuando la brecha de crecimiento de compras e importaciones supera la expansión de Ult12 Ventas, los márgenes se comprimen antes de que el volumen total muestre caídas visibles. [CONTEXTO RADAR VERIFICADO] [CONTEXTO RADAR VERIFICADO] New Haven Register (2026-12-07): Cae red que ocultaba droga en exportaciones de banano de Ecuador, incluidas las de la familia Noboa - New Have (https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNXRmWTZKakduVmREWXhURlpieG5kUjhuUUdUUEUwMi02bUFxQmE2ZlpUVTJtU0QxN3RqdGtTX0ZRVzA4Mzg2RE1hU1BaaHhadU1GM2JUUF9vU0dkTjdPSjhjUm1yaWU5VW9sX2hjR3FVc0FkM2ZjQk9vdlg3Mm9vYUlhdTV6WWVMc2lyYTB1RWNvZTFsR2dJNDVsOGlFcERBN2RQWmxfNjQ?oc=5) La evidencia externa refuerza una correlación contextual de mayor sensibilidad financiera en empresas con alto apalancamiento operativo.\n\n3. Dinámica Territorial y Exposición en Plazas Metropolitanas: [DATO DURO PBI/SRI] La lectura territorial en DimUbicacion[ProvinciaCanton] evidencia una marcada polarización económica alrededor de Pichincha, Guayas y Azuay, acompañada de nichos de aceleración relativa en cantones intermedios de Manabí, El Oro y Tungurahua. Esta concentración amplifica el impacto de eventos locales de consumo, seguridad o logística sobre KPI Mes Var y Dif % YTD vs LYTD. [CONTEXTO RADAR VERIFICADO] [CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12): Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae (https://news.google.com/rss/articles/CBMi1AFBVV95cUxQenVXYTAzeURWWUp0alBDc1kwVTdjNTJfOV9yTnlIZUR3UkdsYXU5dVp5TkxQdGFaWHVNazdyVFFFTEdFSHJuTHNTbmpWZFItNmc0WnZNWmN1cFJNc09VdkRLcFFzY25ZMGhtYUluZnAxOHBBd242UEJkclVmeHFjUnkzMnRPdTV6aEhMbllDX3NOaVJyR2pXWksxWnF0RjNremxDZUc2Wk1td2pfTEQxakJ4TTFnQ1Ewakk3Z1ZOd2VmYzRySHNLdVc2WjQ3eTI1ZV9ILdIB7wFBVV95cUxQdU1WbjV4MVh6OXRVdGRRb3RzX0ZoM3lUelVwRU50bl8yWlBWdnVraTlDQzRUUHJ6LXlxN1VuNk9PQkZERUFFZXZfbkFSNzRpYU9iM1FnWnRTOFJDUV9iQ3dTelpPYWZZc291em5jUm92ZjZING90TVVVWlEwSVZ4bWNHMC0yNE1vTEVQQ1hJWDkyQjdiUDBqUU90cGxIQmlDdFFGVGpzWkg3ZWhlTkdfNl9KamNjYTU5azNnZWdNU0tXN2U2M2xFWU5wdmhDeXo3UFllblBKNjhUUll2QWxaaGlkNHJYWDR4TVhoN1BNTQ?oc=5) La diversificación territorial controlada surge como amortiguador estructural frente a ciclos restrictivos regionales.\n\n4. Posicionamiento Competitivo, Pronósticos y Ventana Estratégica: [DATO DURO PBI/SRI] En el segmento corporativo de DimEmpresaDetalle, el peso dominante de Sociedades eleva la criticidad del seguimiento mensual de Total Ventas Reales frente a Total Pronosticos en la vista Por Empresa y Top 20 Ult 12 Meses. Los macrosectores y subsectores ubicados en el cuadrante Estrellas de la Matriz BCG (alto Margen Bruto Scatter y Variacion%Ult12 positiva) ofrecen el mayor retorno ajustado por riesgo. [CONTEXTO RADAR VERIFICADO] [CONTEXTO RADAR VERIFICADO] El Diario Ecuador (2026-12-04): Riesgo país de Ecuador cae tras las elecciones: ¿qué significa para la economía? - El Diario Ecuador (https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbDV5UURBdEZLRzJWY3o0UmI3Nk1Db0JxVG1ZOGo5cURzMmljQ3FhalJNVzlvdDF3eFJuMk9qV2RLR2pJaEVGdmZNUHVaQlBOejlyczI0R2Zhcnc3dDNzT1ZxQTZLTWFHT2Q1b1I4blpydnRTV3dZMzNCNmZURXdNSUJrWEljOWh0dFFURE9vUEU1SVFPcFo1SVM3SGFPMml4Zlg2X1JvemRzNHk2UHZkQzgwcHoyNEFtbmRv?oc=5) Integrar la lectura quincenal del Radar con el corte oficial del SRI permite anticipar inflexiones de ciclo con al menos un trimestre de ventaja sobre la competencia.",
-  "recomendaciones_directivas_extensas": "Bloque 1 — Gobernanza Inmediata de Margen y Precios (0–90 días · Impacto Esperado: +120 bps en % Margen Operativo): [DATO DURO PBI/SRI] Priorizar los subsectores Nivel 4 dentro de Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículo y Industrias Manufactureras., que juntos representan más de 58.0% de la base SRI. Secuencia de ejecución: instalar comité quincenal CFO–Dirección Comercial, auditar la brecha Fact_Ventas vs. Fact_Compras en las páginas Margen Bruto Mensual y Margen Bruto AE, eliminar descuentos no condicionados a volumen y reindexar contratos B2B. Alerta de riesgo: una caída consecutiva de % Margen Operativo > 100 bps durante dos cierres exige ajuste inmediato de tarifas y mix.\n\nBloque 2 — Blindaje de Cuentas Top 20 y Disciplina de Pronósticos (0–90 días · Impacto Esperado: >= 98% cumplimiento en Ventas Reales vs Pronosticos): [DATO DURO PBI/SRI] Dado el peso superior al 76.1% de Sociedades en el sector principal, Gerencia General y VP Comercial deben revisar semanalmente los desvíos por RUC_NombreEmpresa en la página Por Empresa. Secuencia de ejecución: activar planes de rescate en cuentas con desvío inferior a -8%, empaquetar entregas priorizadas con condiciones de crédito respaldadas y reasignar 30% del esfuerzo de prospección hacia códigos CIIU con Dif % YTD vs LYTD positiva. Alerta de riesgo: demorar la intervención tras el primer mes deficitario compromete de forma irreversible la meta trimestral.\n\nBloque 3 — Expansión Territorial Selectiva y Resiliencia de Abastecimiento (3–12 meses · Impacto Esperado: +15% a +18% YoY en plazas intermedias y -200 bps en ratio de compras/ventas): [DATO DURO PBI/SRI] Reducir la sobredependencia de Quito y Guayaquil desplegando cobertura comercial en 5 cantones dinámicos (Cuenca, Manta, Machala, Ambato y Santo Domingo) y fortaleciendo la oferta hacia el corredor exportador de Agricultura, Ganadería, Silvicultura Y Pesca.. [CONTEXTO RADAR VERIFICADO] [CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02): Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador (https://news.google.com/rss/articles/CBMipgFBVV95cUxQUVEzMVY3U0E2b0s4bzZiY2VsT0g3RG9lSmhhQmdmUlZLOG5WTXZ2alF4MjhtRkw2U21YeUpWNTFneXBhdGVXOERvc2c3TGRocWdUYmFZaWJkVlhud0Fzb2VZTVA0UFVvN1dnWEs3bHlBMnlZcllQblp0QzNpTkhwcGR3Wi1ERmV4TzJfaHpDVjZROXBMbTdTbllyYndLR3hjc1hnRHFR?oc=5) Secuencia de ejecución: homologar proveedores alternos por partida de importación, fijar bandas logísticas y evaluar respaldo energético. Alerta de riesgo: choques de fletes, aranceles o estiaje sin cobertura dual erosionan liquidez en menos de 45 días.\n\nBloque 4 — Transformación de Portafolio hacia Cuadrante Estrellas e Inteligencia Predictiva (12–36 meses · Impacto Esperado: >= 25% de ingresos en verticales de alto margen y MAPE < 6% en pronósticos): [DATO DURO PBI/SRI] Reasignar CAPEX desde actividades de bajo margen hacia nichos especializados de Actividades Profesionales, Científicas Y Técnicas. y subsectores Nivel 4 Estrella identificados en la Matriz BCG. Secuencia de ejecución: institucionalizar el PDF Ejecutivo de 3 hojas en cada sesión de Directorio, automatizar la cadencia quincenal del Radar Multi-Agente y desplegar canales digitales B2B para clientes recurrentes. Alerta de riesgo: mantener un portafolio estático frente a cambios tributarios, crediticios o regulatorios expone la participación de mercado ante competidores con analítica predictiva.",
+  "sintesis_directiva": "[DATO DURO PBI/SRI] El análisis vincula los indicadores del corte activo con el universo nacional referencial SRI de $230.22 mil millones. El mercado nacional es liderado por Comercio Mayor/Menor (44.47%) e Industria Manufacturera (13.56%). [CONTEXTO RADAR VERIFICADO] Se integraron 9 fuentes económicas verificadas para priorizar blindaje de % Margen Operativo en 90 días, expansión cantonal selectiva en 12 meses y migración hacia verticales Estrella a 36 meses.",
+  "guion_audio_ejecutivo_30s": "Resumen ejecutivo de Market Watch. Según los datos reales del modelo Power BI y SRI, el mercado referencial alcanza $230.22 mil millones, liderado por Comercio Mayor/Menor con el 44 coma 5 por ciento de participación, seguido por manufactura y agroindustria. Cruzando estas cifras con las alertas verificadas del Radar Económico de Ecuador, la prioridad inmediata en noventa días es blindar el margen operativo, cerrar brechas en cuentas Top veinte y redirigir fuerza comercial hacia subsectores con crecimiento sostenido.",
+  "conclusiones_ejecutivas_extensas": "1. Estructura de Concentración y Dominancia Sectorial: [DATO DURO PBI/SRI] El universo analizado del modelo Power BI (Ventas SRI Pro) totaliza $230.22 mil millones, donde los cinco macrosectores principales de DimCIIU[Nivel1_Descripcion] concentran el 76.1% del volumen económico nacional. Comercio Mayor/Menor encabeza la economía con $102.37 mil millones (44.47% del total y 76.1% ejecutado por Sociedades), seguido por Industria Manufacturera ($31.22 mil millones, 13.56%) y Agropecuario y Pesca ($18.28 mil millones, 7.94%). [CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02) reportó: 'Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador'. Esta asimetría confirma que cualquier choque macro sobre los tres bloques núcleo se traduce de inmediato en variaciones agregadas de recaudación, demanda B2B y liquidez corporativa.\n\n2. Rentabilidad Operativa y Presión de Costos (Ventas vs. Compras): [DATO DURO PBI/SRI] El contraste entre Fact_Ventas (OperacionKey 1 y 2) y Fact_Compras (OperacionKey 4 y 5) revela que la sostenibilidad del % Margen Operativo depende críticamente de la disciplina de precios en subsectores Nivel 4 de alta rotación dentro de Comercio Mayor/Menor e Industria Manufacturera. Cuando la brecha de crecimiento de compras e importaciones supera la expansión de Ult12 Ventas, los márgenes se comprimen antes de que el volumen total muestre caídas visibles. [CONTEXTO RADAR VERIFICADO] El Universo (2026-12-03) reportó: 'Resultados de elecciones seccionales influyeron en la reducción del riesgo país de Ecuador - El Universo'. La evidencia externa refuerza una correlación contextual de mayor sensibilidad financiera en empresas con alto apalancamiento operativo.\n\n3. Dinámica Territorial y Exposición en Plazas Metropolitanas: [DATO DURO PBI/SRI] La lectura territorial en DimUbicacion[ProvinciaCanton] evidencia una marcada polarización económica alrededor de Pichincha, Guayas y Azuay, acompañada de nichos de aceleración relativa en cantones intermedios de Manabí, El Oro y Tungurahua. Esta concentración amplifica el impacto de eventos locales de consumo, seguridad o logística sobre KPI Mes Var y Dif % YTD vs LYTD. [CONTEXTO RADAR VERIFICADO] La República EC (2026-11-30) reportó: 'Riesgo país de Ecuador empieza a caer a medida que los resultados van consolidando la victoria oficialista - La República EC'. La diversificación territorial controlada surge como amortiguador estructural frente a ciclos restrictivos regionales.\n\n4. Posicionamiento Competitivo, Pronósticos y Ventana Estratégica: [DATO DURO PBI/SRI] En el segmento corporativo de DimEmpresaDetalle, el peso dominante de Sociedades eleva la criticidad del seguimiento mensual de Total Ventas Reales frente a Total Pronosticos en la vista Por Empresa y Top 20 Ult 12 Meses. Los macrosectores y subsectores ubicados en el cuadrante Estrellas de la Matriz BCG (alto Margen Bruto Scatter y Variacion%Ult12 positiva) ofrecen el mayor retorno ajustado por riesgo. [CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12) reportó: 'Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae'. Integrar la lectura quincenal del Radar con el corte oficial del SRI permite anticipar inflexiones de ciclo con al menos un trimestre de ventaja sobre la competencia.",
+  "recomendaciones_directivas_extensas": "Bloque 1 — Gobernanza Inmediata de Margen y Precios (0–90 días · Impacto Esperado: +120 bps en % Margen Operativo): [DATO DURO PBI/SRI] Priorizar los subsectores Nivel 4 dentro de Comercio Mayor/Menor y Industria Manufacturera, que juntos representan más de 58.0% de la base SRI. Secuencia de ejecución: instalar comité quincenal CFO–Dirección Comercial, auditar la brecha Fact_Ventas vs. Fact_Compras en las páginas Margen Bruto Mensual y Margen Bruto AE, eliminar descuentos no condicionados a volumen y reindexar contratos B2B. Alerta de riesgo: una caída consecutiva de % Margen Operativo > 100 bps durante dos cierres exige ajuste inmediato de tarifas y mix.\n\nBloque 2 — Blindaje de Cuentas Top 20 y Disciplina de Pronósticos (0–90 días · Impacto Esperado: >= 98% cumplimiento en Ventas Reales vs Pronosticos): [DATO DURO PBI/SRI] Dado el peso superior al 76.1% de Sociedades en Comercio Mayor/Menor, Gerencia General y VP Comercial deben revisar semanalmente los desvíos por empresa en la página Por Empresa. Secuencia de ejecución: activar planes de rescate en cuentas con desvío inferior a -8%, empaquetar entregas priorizadas con condiciones de crédito respaldadas y reasignar 30% del esfuerzo de prospección hacia códigos CIIU con Dif % YTD vs LYTD positiva. Alerta de riesgo: demorar la intervención tras el primer mes deficitario compromete de forma irreversible la meta trimestral.\n\nBloque 3 — Expansión Territorial Selectiva y Resiliencia de Abastecimiento (3–12 meses · Impacto Esperado: +15% a +18% YoY en plazas intermedias y -200 bps en ratio compras/ventas): [DATO DURO PBI/SRI] Reducir la sobredependencia de Quito y Guayaquil desplegando cobertura comercial en 5 cantones dinámicos (Cuenca, Manta, Machala, Ambato y Santo Domingo) y fortaleciendo la oferta hacia el corredor exportador de Agropecuario y Pesca. [CONTEXTO RADAR VERIFICADO] Metro Ecuador (2026-12-17) reportó: 'Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador'. Secuencia de ejecución: homologar proveedores alternos por partida de importación, fijar bandas logísticas y evaluar respaldo energético. Alerta de riesgo: choques de fletes, aranceles o estiaje sin cobertura dual erosionan liquidez en menos de 45 días.\n\nBloque 4 — Transformación de Portafolio hacia Cuadrante Estrellas e Inteligencia Predictiva (12–36 meses · Impacto Esperado: >= 25% de ingresos en verticales de alto margen y MAPE < 6% en pronósticos): [DATO DURO PBI/SRI] Reasignar CAPEX desde actividades de bajo margen hacia nichos especializados de Servicios Profesionales y subsectores Nivel 4 Estrella identificados en la Matriz BCG. Secuencia de ejecución: institucionalizar el Dossier PDF de 4 hojas en cada sesión de Directorio, automatizar la cadencia quincenal del Radar Multi-Agente y desplegar canales digitales B2B para clientes recurrentes. Alerta de riesgo: mantener un portafolio estático frente a cambios tributarios, crediticios o regulatorios expone la cuota frente a competidores analíticos.",
   "riesgos_criticos": [
     {
       "peso_pct": 22.71,
@@ -13,13 +13,13 @@
       "nivel_prioridad": "CRÍTICO",
       "ranking_importancia": 1,
       "id": "R1",
-      "titulo": "Compresión de % Margen Operativo en Comercio Al Por Mayor Y Al Por Menor; Reparación",
-      "variable_pbi_afectada": "% Margen Operativo / Total Compras Importaciones",
-      "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Macrosector líder con $102.37 mil millones (44.47% del mercado SRI; 76.1% Sociedades).",
+      "titulo": "Compresión de Margen Operativo en Comercio Mayor/Menor",
+      "variable_pbi_afectada": "% Margen Operativo / Compras e Importaciones",
+      "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Macrosector líder (Comercio Mayor/Menor) con $102.37 mil millones (44.47% del mercado SRI; 76.1% Sociedades).",
       "probabilidad": "Alta",
       "impacto": "Alto",
       "senal_temprana": "Caída sostenida de % Margen Operativo > 120 bps en dos meses consecutivos.",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Forbes Ecuador (2026-12-17): Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador (https://news.google.com/rss/articles/CBMimwFBVV95cUxPckNlWWxkWWpZZWNpX3RRaWlnNC1FTlhTdUlRaUUtMVdGUS1OMzBDYzFFeklDblRqSE51djJJV2Z6V0N1eFBTaGhRbU9CaUplMG9kODUzSUVNZ2luVTNYb0FaWjJjakdZQjZzU01vVkFNUUtmMi00VFRwTmdUdmRaTlBkLWFhbVB2eXR6RVZvakltRVpSWlMwdlJHMNIBoAFBVV95cUxPam5qSmxVLURLYnlPZkVkOHlMdEs2WHZrak1ra3ZNYUFHbVBvNHQzc19WTDRTd0czVmV2UW1hajkwdXM1VTFTcHZySDl5Wi1hQlMzQldhUDJIclBGRlZKeENYMVBlZmh3WlBWWElnR0lpUlZyam5zYXBDSTNiZnhQejdPTExxR3FjRFhWOTVyejdWMVJCUmdwdjdrblRLSWNy?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02) reportó: 'Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador'."
     },
     {
       "peso_pct": 21.22,
@@ -29,13 +29,13 @@
       "nivel_prioridad": "CRÍTICO",
       "ranking_importancia": 2,
       "id": "R2",
-      "titulo": "Desaceleración de demanda en Industrias Manufactureras.",
+      "titulo": "Desaceleración de demanda en Industria Manufacturera",
       "variable_pbi_afectada": "Variacion%Ult12 / Dif % YTD vs LYTD",
-      "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Segundo bloque económico con $31.22 mil millones (13.56% de participación referencial SRI).",
+      "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Segundo bloque económico (Industria Manufacturera) con $31.22 mil millones (13.56% de participación referencial SRI).",
       "probabilidad": "Alta",
       "impacto": "Alto",
       "senal_temprana": "Dif % YTD vs LYTD negativa durante dos cortes mensuales seguidos.",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] New Haven Register (2026-12-07): Cae red que ocultaba droga en exportaciones de banano de Ecuador, incluidas las de la familia Noboa - New Have (https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNXRmWTZKakduVmREWXhURlpieG5kUjhuUUdUUEUwMi02bUFxQmE2ZlpUVTJtU0QxN3RqdGtTX0ZRVzA4Mzg2RE1hU1BaaHhadU1GM2JUUF9vU0dkTjdPSjhjUm1yaWU5VW9sX2hjR3FVc0FkM2ZjQk9vdlg3Mm9vYUlhdTV6WWVMc2lyYTB1RWNvZTFsR2dJNDVsOGlFcERBN2RQWmxfNjQ?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] El Universo (2026-12-03) reportó: 'Resultados de elecciones seccionales influyeron en la reducción del riesgo país de Ecuador - El Universo'."
     },
     {
       "peso_pct": 19.78,
@@ -45,13 +45,13 @@
       "nivel_prioridad": "ALTO",
       "ranking_importancia": 3,
       "id": "R3",
-      "titulo": "Concentración geográfica crítica en eje Pichincha–Guayas–Azuay",
-      "variable_pbi_afectada": "Monto Dinámico por DimUbicacion[ProvinciaCanton]",
+      "titulo": "Concentración geográfica en eje Pichincha–Guayas–Azuay",
+      "variable_pbi_afectada": "Monto Dinámico por ProvinciaCanton",
       "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Base nacional de $230.22 mil millones altamente sensible a choques locales en plazas metropolitanas clave.",
       "probabilidad": "Media",
       "impacto": "Alto",
       "senal_temprana": "Contracción de KPI Mes Var en Quito o Guayaquil superior al promedio nacional.",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12): Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae (https://news.google.com/rss/articles/CBMi1AFBVV95cUxQenVXYTAzeURWWUp0alBDc1kwVTdjNTJfOV9yTnlIZUR3UkdsYXU5dVp5TkxQdGFaWHVNazdyVFFFTEdFSHJuTHNTbmpWZFItNmc0WnZNWmN1cFJNc09VdkRLcFFzY25ZMGhtYUluZnAxOHBBd242UEJkclVmeHFjUnkzMnRPdTV6aEhMbllDX3NOaVJyR2pXWksxWnF0RjNremxDZUc2Wk1td2pfTEQxakJ4TTFnQ1Ewakk3Z1ZOd2VmYzRySHNLdVc2WjQ3eTI1ZV9ILdIB7wFBVV95cUxQdU1WbjV4MVh6OXRVdGRRb3RzX0ZoM3lUelVwRU50bl8yWlBWdnVraTlDQzRUUHJ6LXlxN1VuNk9PQkZERUFFZXZfbkFSNzRpYU9iM1FnWnRTOFJDUV9iQ3dTelpPYWZZc291em5jUm92ZjZING90TVVVWlEwSVZ4bWNHMC0yNE1vTEVQQ1hJWDkyQjdiUDBqUU90cGxIQmlDdFFGVGpzWkg3ZWhlTkdfNl9KamNjYTU5azNnZWdNU0tXN2U2M2xFWU5wdmhDeXo3UFllblBKNjhUUll2QWxaaGlkNHJYWDR4TVhoN1BNTQ?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] La República EC (2026-11-30) reportó: 'Riesgo país de Ecuador empieza a caer a medida que los resultados van consolidando la victoria oficialista - La República EC'."
     },
     {
       "peso_pct": 18.84,
@@ -61,13 +61,13 @@
       "nivel_prioridad": "ALTO",
       "ranking_importancia": 4,
       "id": "R4",
-      "titulo": "Volatilidad de cadena de insumos y fletes en Agricultura, Ganadería, Silvicultura Y Pesca",
-      "variable_pbi_afectada": "Ult12 Exportaciones / Total Compras Importaciones",
-      "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Sector primario-exportador con $18.28 mil millones (7.94% del universo SRI).",
+      "titulo": "Volatilidad de insumos y fletes en Agropecuario y Pesca",
+      "variable_pbi_afectada": "Ult12 Exportaciones / Compras e Importaciones",
+      "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Sector primario-exportador (Agropecuario y Pesca) con $18.28 mil millones (7.94% del universo SRI).",
       "probabilidad": "Media",
       "impacto": "Alto",
       "senal_temprana": "Divergencia > 4 pp entre crecimiento de Fact_Compras y Fact_Ventas.",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] El Diario Ecuador (2026-12-04): Riesgo país de Ecuador cae tras las elecciones: ¿qué significa para la economía? - El Diario Ecuador (https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbDV5UURBdEZLRzJWY3o0UmI3Nk1Db0JxVG1ZOGo5cURzMmljQ3FhalJNVzlvdDF3eFJuMk9qV2RLR2pJaEVGdmZNUHVaQlBOejlyczI0R2Zhcnc3dDNzT1ZxQTZLTWFHT2Q1b1I4blpydnRTV3dZMzNCNmZURXdNSUJrWEljOWh0dFFURE9vUEU1SVFPcFo1SVM3SGFPMml4Zlg2X1JvemRzNHk2UHZkQzgwcHoyNEFtbmRv?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12) reportó: 'Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae'."
     },
     {
       "peso_pct": 17.45,
@@ -79,11 +79,11 @@
       "id": "R5",
       "titulo": "Desviación presupuestaria en cuentas clave corporativas",
       "variable_pbi_afectada": "Ventas Reales vs Pronosticos",
-      "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Segmento Sociedades supera el 76.1% en el macrosector principal, elevando sensibilidad a desvíos en Top 20.",
+      "cuantificacion_dato_duro": "[DATO DURO PBI/SRI] Segmento Sociedades supera el 76.1% en Comercio Mayor/Menor, elevando sensibilidad a desvíos en Top 20.",
       "probabilidad": "Media",
       "impacto": "Medio",
       "senal_temprana": "Cumplimiento Ventas Reales vs Pronosticos inferior al 92% por dos meses.",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02): Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador (https://news.google.com/rss/articles/CBMipgFBVV95cUxQUVEzMVY3U0E2b0s4bzZiY2VsT0g3RG9lSmhhQmdmUlZLOG5WTXZ2alF4MjhtRkw2U21YeUpWNTFneXBhdGVXOERvc2c3TGRocWdUYmFZaWJkVlhud0Fzb2VZTVA0UFVvN1dnWEs3bHlBMnlZcllQblp0QzNpTkhwcGR3Wi1ERmV4TzJfaHpDVjZROXBMbTdTbllyYndLR3hjc1hnRHFR?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Metro Ecuador (2026-12-17) reportó: 'Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador'."
     }
   ],
   "oportunidades_alto_retorno": [
@@ -95,12 +95,12 @@
       "nivel_prioridad": "CRÍTICO",
       "ranking_importancia": 1,
       "id": "O1",
-      "titulo": "Captura de cuota B2B en Sociedades de Comercio Al Por Mayor Y Al Por Menor; Repara",
-      "sector_ciiu": "Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas.",
+      "titulo": "Captura de cuota B2B en Sociedades de Comercio Mayor/Menor",
+      "sector_ciiu": "Comercio Mayor/Menor",
       "territorio": "Pichincha, Guayas y Azuay",
       "tamano_estimado_pbi": "[DATO DURO PBI/SRI] $102.37 mil millones (44.47% del SRI).",
       "ventana_captura": "Corto y Mediano Plazo (0–9 meses)",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Forbes Ecuador (2026-12-17): Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador (https://news.google.com/rss/articles/CBMimwFBVV95cUxPckNlWWxkWWpZZWNpX3RRaWlnNC1FTlhTdUlRaUUtMVdGUS1OMzBDYzFFeklDblRqSE51djJJV2Z6V0N1eFBTaGhRbU9CaUplMG9kODUzSUVNZ2luVTNYb0FaWjJjakdZQjZzU01vVkFNUUtmMi00VFRwTmdUdmRaTlBkLWFhbVB2eXR6RVZvakltRVpSWlMwdlJHMNIBoAFBVV95cUxPam5qSmxVLURLYnlPZkVkOHlMdEs2WHZrak1ra3ZNYUFHbVBvNHQzc19WTDRTd0czVmV2UW1hajkwdXM1VTFTcHZySDl5Wi1hQlMzQldhUDJIclBGRlZKeENYMVBlZmh3WlBWWElnR0lpUlZyam5zYXBDSTNiZnhQejdPTExxR3FjRFhWOTVyejdWMVJCUmdwdjdrblRLSWNy?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02) reportó: 'Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador'."
     },
     {
       "peso_pct": 20.61,
@@ -110,12 +110,12 @@
       "nivel_prioridad": "CRÍTICO",
       "ranking_importancia": 2,
       "id": "O2",
-      "titulo": "Sustitución competitiva y eficiencia de margen en Industrias Manufactureras.",
-      "sector_ciiu": "Industrias Manufactureras.",
-      "territorio": "Corredor industrial Quito–Guayaquil–Cuenca",
+      "titulo": "Eficiencia de margen y sustitución en Industria Manufacturera",
+      "sector_ciiu": "Industria Manufacturera",
+      "territorio": "Corredor Quito–Guayaquil–Cuenca",
       "tamano_estimado_pbi": "[DATO DURO PBI/SRI] $31.22 mil millones (13.56% del SRI).",
       "ventana_captura": "Mediano Plazo (3–12 meses)",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] New Haven Register (2026-12-07): Cae red que ocultaba droga en exportaciones de banano de Ecuador, incluidas las de la familia Noboa - New Have (https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNXRmWTZKakduVmREWXhURlpieG5kUjhuUUdUUEUwMi02bUFxQmE2ZlpUVTJtU0QxN3RqdGtTX0ZRVzA4Mzg2RE1hU1BaaHhadU1GM2JUUF9vU0dkTjdPSjhjUm1yaWU5VW9sX2hjR3FVc0FkM2ZjQk9vdlg3Mm9vYUlhdTV6WWVMc2lyYTB1RWNvZTFsR2dJNDVsOGlFcERBN2RQWmxfNjQ?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] El Universo (2026-12-03) reportó: 'Resultados de elecciones seccionales influyeron en la reducción del riesgo país de Ecuador - El Universo'."
     },
     {
       "peso_pct": 20.37,
@@ -125,12 +125,12 @@
       "nivel_prioridad": "CRÍTICO",
       "ranking_importancia": 3,
       "id": "O3",
-      "titulo": "Expansión exportadora con valor agregado en Agricultura, Ganadería, Silvicultura Y P",
-      "sector_ciiu": "Agricultura, Ganadería, Silvicultura Y Pesca.",
+      "titulo": "Expansión exportadora de valor en Agropecuario y Pesca",
+      "sector_ciiu": "Agropecuario y Pesca",
       "territorio": "Guayas, Manabí, El Oro y Los Ríos",
       "tamano_estimado_pbi": "[DATO DURO PBI/SRI] $18.28 mil millones (7.94% del SRI).",
       "ventana_captura": "Corto a Largo Plazo (3–24 meses)",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12): Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae (https://news.google.com/rss/articles/CBMi1AFBVV95cUxQenVXYTAzeURWWUp0alBDc1kwVTdjNTJfOV9yTnlIZUR3UkdsYXU5dVp5TkxQdGFaWHVNazdyVFFFTEdFSHJuTHNTbmpWZFItNmc0WnZNWmN1cFJNc09VdkRLcFFzY25ZMGhtYUluZnAxOHBBd242UEJkclVmeHFjUnkzMnRPdTV6aEhMbllDX3NOaVJyR2pXWksxWnF0RjNremxDZUc2Wk1td2pfTEQxakJ4TTFnQ1Ewakk3Z1ZOd2VmYzRySHNLdVc2WjQ3eTI1ZV9ILdIB7wFBVV95cUxQdU1WbjV4MVh6OXRVdGRRb3RzX0ZoM3lUelVwRU50bl8yWlBWdnVraTlDQzRUUHJ6LXlxN1VuNk9PQkZERUFFZXZfbkFSNzRpYU9iM1FnWnRTOFJDUV9iQ3dTelpPYWZZc291em5jUm92ZjZING90TVVVWlEwSVZ4bWNHMC0yNE1vTEVQQ1hJWDkyQjdiUDBqUU90cGxIQmlDdFFGVGpzWkg3ZWhlTkdfNl9KamNjYTU5azNnZWdNU0tXN2U2M2xFWU5wdmhDeXo3UFllblBKNjhUUll2QWxaaGlkNHJYWDR4TVhoN1BNTQ?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] La República EC (2026-11-30) reportó: 'Riesgo país de Ecuador empieza a caer a medida que los resultados van consolidando la victoria oficialista - La República EC'."
     },
     {
       "peso_pct": 18.72,
@@ -140,12 +140,12 @@
       "nivel_prioridad": "ALTO",
       "ranking_importancia": 4,
       "id": "O4",
-      "titulo": "Integración logística y servicios especializados en Transporte Y Almacenamiento.",
-      "sector_ciiu": "Transporte Y Almacenamiento.",
-      "territorio": "Puertos de Guayas, El Oro y nodos Sierra",
+      "titulo": "Integración logística y servicios en Transporte y Logística",
+      "sector_ciiu": "Transporte y Logística",
+      "territorio": "Puertos de Guayas, El Oro y Sierra",
       "tamano_estimado_pbi": "[DATO DURO PBI/SRI] $13.08 mil millones (5.68% del SRI).",
       "ventana_captura": "Mediano Plazo (3–12 meses)",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] El Diario Ecuador (2026-12-04): Riesgo país de Ecuador cae tras las elecciones: ¿qué significa para la economía? - El Diario Ecuador (https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbDV5UURBdEZLRzJWY3o0UmI3Nk1Db0JxVG1ZOGo5cURzMmljQ3FhalJNVzlvdDF3eFJuMk9qV2RLR2pJaEVGdmZNUHVaQlBOejlyczI0R2Zhcnc3dDNzT1ZxQTZLTWFHT2Q1b1I4blpydnRTV3dZMzNCNmZURXdNSUJrWEljOWh0dFFURE9vUEU1SVFPcFo1SVM3SGFPMml4Zlg2X1JvemRzNHk2UHZkQzgwcHoyNEFtbmRv?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12) reportó: 'Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae'."
     },
     {
       "peso_pct": 17.7,
@@ -155,12 +155,12 @@
       "nivel_prioridad": "ALTO",
       "ranking_importancia": 5,
       "id": "O5",
-      "titulo": "Penetración en nichos de alto margen de Actividades Profesionales, Científicas Y T",
-      "sector_ciiu": "Actividades Profesionales, Científicas Y Técnicas.",
-      "territorio": "Plazas corporativas y cantones intermedios en expansión",
+      "titulo": "Penetración en nichos de alto margen (Servicios Profesionales)",
+      "sector_ciiu": "Servicios Profesionales",
+      "territorio": "Plazas corporativas y cantones intermedios",
       "tamano_estimado_pbi": "[DATO DURO PBI/SRI] $10.20 mil millones (4.43% del SRI).",
       "ventana_captura": "Largo Plazo (12–36 meses)",
-      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02): Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador (https://news.google.com/rss/articles/CBMipgFBVV95cUxQUVEzMVY3U0E2b0s4bzZiY2VsT0g3RG9lSmhhQmdmUlZLOG5WTXZ2alF4MjhtRkw2U21YeUpWNTFneXBhdGVXOERvc2c3TGRocWdUYmFZaWJkVlhud0Fzb2VZTVA0UFVvN1dnWEs3bHlBMnlZcllQblp0QzNpTkhwcGR3Wi1ERmV4TzJfaHpDVjZROXBMbTdTbllyYndLR3hjc1hnRHFR?oc=5)"
+      "evidencia_radar": "[CONTEXTO RADAR VERIFICADO] Metro Ecuador (2026-12-17) reportó: 'Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador'."
     }
   ],
   "mitigaciones_accionables": [
@@ -175,7 +175,7 @@
       "riesgo_id": "R1",
       "titulo": "Comité quincenal de precios dinámicos y compras tácticas",
       "accion_concreta": "Reindexar listas B2B por subsector Nivel 4 y consolidar volumen de compra en proveedores críticos para blindar % Margen Operativo.",
-      "responsable": "Dirección Comercial y Finanzas (CFO)",
+      "responsable": "CFO y Dirección Comercial",
       "plazo": "0–45 días"
     },
     {
@@ -187,9 +187,9 @@
       "ranking_importancia": 2,
       "id": "M2",
       "riesgo_id": "R2",
-      "titulo": "Reasignación de cuota comercial hacia subsectores con Variacion%Ult12 positiva",
-      "accion_concreta": "Activar tablero de alerta mensual sobre Dif % YTD vs LYTD y reorientar presupuesto comercial hacia códigos CIIU expansivos.",
-      "responsable": "VP Comercial / Gerencia de Inteligencia",
+      "titulo": "Reasignación comercial a subsectores con Variacion%Ult12 positiva",
+      "accion_concreta": "Activar alerta mensual sobre Dif % YTD vs LYTD y reorientar presupuesto comercial hacia códigos CIIU expansivos.",
+      "responsable": "VP Comercial e Inteligencia",
       "plazo": "0–60 días"
     },
     {
@@ -202,8 +202,8 @@
       "id": "M4",
       "riesgo_id": "R4",
       "titulo": "Cobertura dual de proveedores y contratos logísticos indexados",
-      "accion_concreta": "Calificar proveedores alternos por partida de Fact_Compras y fijar bandas de flete/energía para amortiguar choques externos.",
-      "responsable": "Dirección de Operaciones y Supply Chain",
+      "accion_concreta": "Calificar proveedores alternos por partida de Fact_Compras y fijar bandas de flete y energía para amortiguar choques externos.",
+      "responsable": "Dirección de Operaciones",
       "plazo": "30–120 días"
     },
     {
@@ -229,8 +229,8 @@
       "ranking_importancia": 5,
       "id": "M5",
       "riesgo_id": "R5",
-      "titulo": "Revisión rolling-forecast mensual en cuentas Top 20",
-      "accion_concreta": "Implementar seguimiento semanal de Ventas Reales vs Pronosticos por RUC clave con planes de recuperación ante desvíos > 5%.",
+      "titulo": "Rolling-forecast mensual en cuentas Top 20",
+      "accion_concreta": "Seguimiento semanal de Ventas Reales vs Pronosticos por RUC clave con planes de recuperación ante desvíos superiores al 5%.",
       "responsable": "FP&A y Key Account Managers",
       "plazo": "0–30 días"
     }
@@ -245,12 +245,12 @@
       "ranking_importancia": 1,
       "id": "E1",
       "horizonte": "Corto Plazo (0–90 días)",
-      "titulo_ejecutivo": "Blindaje Inmediato de Margen Operativo en Subsectores CIIU de Mayor Volumen",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] El macrosector Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automotores Y Motocicletas. concentra $102.37 mil millones (44.47% del volumen referencial SRI), por lo que cada 100 puntos básicos de erosión en % Margen Operativo impacta materialmente la caja. [CONTEXTO RADAR VERIFICADO] Forbes Ecuador (2026-12-17): Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador (https://news.google.com/rss/articles/CBMimwFBVV95cUxPckNlWWxkWWpZZWNpX3RRaWlnNC1FTlhTdUlRaUUtMVdGUS1OMzBDYzFFeklDblRqSE51djJJV2Z6V0N1eFBTaGhRbU9CaUplMG9kODUzSUVNZ2luVTNYb0FaWjJjakdZQjZzU01vVkFNUUtmMi00VFRwTmdUdmRaTlBkLWFhbVB2eXR6RVZvakltRVpSWlMwdlJHMNIBoAFBVV95cUxPam5qSmxVLURLYnlPZkVkOHlMdEs2WHZrak1ra3ZNYUFHbVBvNHQzc19WTDRTd0czVmV2UW1hajkwdXM1VTFTcHZySDl5Wi1hQlMzQldhUDJIclBGRlZKeENYMVBlZmh3WlBWWElnR0lpUlZyam5zYXBDSTNiZnhQejdPTExxR3FjRFhWOTVyejdWMVJCUmdwdjdrblRLSWNy?oc=5) Proteger margen antes de perseguir volumen improductivo preserva EBITDA.",
-      "como_hacerlo": "1) Auditar la relación Fact_Ventas vs. Fact_Compras por subsector Nivel 4 y detectar los 15 códigos CIIU con mayor compresión de margen; 2) Rediseñar escalas de descuento por pronto pago y eliminar bonificaciones no condicionadas a volumen; 3) Renegociar condiciones de crédito con los 10 proveedores principales vinculados a importaciones.",
-      "cuando_hacerlo": "Semanas 1–2: diagnóstico en páginas Margen Bruto Mensual y Margen Bruto AE; Semanas 3–6: despliegue de nuevas listas de precios; Día 90: revisión de recuperación de margen.",
-      "donde_hacerlo": "Macrosector Comercio Al Por Mayor Y Al Por Menor; Reparación De Vehículos Automoto (subsector Mantenimiento Y Reparación De Vehículos Automotores.), plazas Pichincha y Guayas, segmento Sociedades.",
-      "kpi_y_responsable": "KPI: % Margen Operativo (+120 bps vs. línea base) y Margen Bruto Scatter | Responsable: CFO y Dirección Comercial."
+      "titulo_ejecutivo": "Blindaje de Margen Operativo en Comercio Mayor/Menor",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Comercio Mayor/Menor concentra $102.37 mil millones (44.47% del volumen SRI), por lo que cada 100 puntos básicos de erosión en % Margen Operativo impacta materialmente la caja. [CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02) reportó: 'Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador'. Proteger margen antes de perseguir volumen improductivo preserva EBITDA.",
+      "como_hacerlo": "1) Auditar Fact_Ventas vs. Fact_Compras por subsector Nivel 4 para detectar los 15 códigos CIIU con mayor compresión; 2) Rediseñar escalas de descuento por pronto pago eliminando bonificaciones sin compromiso de volumen; 3) Renegociar condiciones con los 10 proveedores principales vinculados a importaciones.",
+      "cuando_hacerlo": "Semanas 1–2: diagnóstico en Margen Bruto Mensual y AE; Semanas 3–6: listas revisadas; Día 90: auditoría de margen.",
+      "donde_hacerlo": "Comercio Mayor/Menor, plazas Pichincha y Guayas, segmento Sociedades.",
+      "kpi_y_responsable": "KPI: % Margen Operativo (+120 bps) y Margen Bruto Scatter | CFO y Dirección Comercial."
     },
     {
       "peso_pct": 12.15,
@@ -261,12 +261,12 @@
       "ranking_importancia": 2,
       "id": "E2",
       "horizonte": "Corto Plazo (0–90 días)",
-      "titulo_ejecutivo": "Cierre de Brechas en Cuentas Top 20 mediante Gobernanza Ventas Reales vs. Pronósticos",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] La estructura SRI muestra alta concentración en Sociedades (76.1% en el sector líder), donde las 20 cuentas corporativas principales determinan el cumplimiento trimestral en la página Por Empresa. [CONTEXTO RADAR VERIFICADO] New Haven Register (2026-12-07): Cae red que ocultaba droga en exportaciones de banano de Ecuador, incluidas las de la familia Noboa - New Have (https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNXRmWTZKakduVmREWXhURlpieG5kUjhuUUdUUEUwMi02bUFxQmE2ZlpUVTJtU0QxN3RqdGtTX0ZRVzA4Mzg2RE1hU1BaaHhadU1GM2JUUF9vU0dkTjdPSjhjUm1yaWU5VW9sX2hjR3FVc0FkM2ZjQk9vdlg3Mm9vYUlhdTV6WWVMc2lyYTB1RWNvZTFsR2dJNDVsOGlFcERBN2RQWmxfNjQ?oc=5) Corregir desvíos temprano evita cierres deficitarios de trimestre.",
-      "como_hacerlo": "1) Cruzar diariamente Total Ventas Reales contra Total Pronosticos por RUC_NombreEmpresa en la vista Por Empresa; 2) Clasificar cuentas en rojo (desvío < -8%) y activar visitas conjuntas de dirección general y KAM; 3) Sustituir ofertas genéricas por paquetes a medida con entregas priorizadas y financiamiento estructurado.",
-      "cuando_hacerlo": "Día 1–10: segmentación de brechas Top 20; Días 11–60: ejecución de 20 planes de cuenta con comité quincenal; Día 90: cierre trimestral auditado.",
-      "donde_hacerlo": "Top 20 empresas de DimEmpresaDetalle en Quito, Guayaquil y Cuenca (páginas Top 20, Top 20 Ult 12 Meses y Por Empresa).",
-      "kpi_y_responsable": "KPI: Ventas Reales vs Pronosticos (>= 98% cumplimiento) y KPI YTD Var | Responsable: Gerencia Nacional de Cuentas Clave."
+      "titulo_ejecutivo": "Gobernanza Ventas Reales vs. Pronósticos en Top 20",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Sociedades supera 76.1% en Comercio Mayor/Menor, donde las 20 cuentas corporativas principales determinan el cumplimiento trimestral en Por Empresa. [CONTEXTO RADAR VERIFICADO] El Universo (2026-12-03) reportó: 'Resultados de elecciones seccionales influyeron en la reducción del riesgo país de Ecuador - El Universo'. Corregir desvíos temprano evita cierres deficitarios de trimestre.",
+      "como_hacerlo": "1) Cruzar diariamente Total Ventas Reales contra Total Pronosticos por empresa en Por Empresa; 2) Clasificar cuentas con desvío inferior a -8% y activar visitas conjuntas de dirección y KAM; 3) Sustituir ofertas genéricas por paquetes con entregas priorizadas y financiamiento respaldado.",
+      "cuando_hacerlo": "Días 1–10: segmentación Top 20; Días 11–60: 20 planes con comité quincenal; Día 90: cierre auditado.",
+      "donde_hacerlo": "Top 20 empresas en Quito, Guayaquil y Cuenca (páginas Top 20 y Por Empresa).",
+      "kpi_y_responsable": "KPI: Ventas Reales vs Pronosticos (>= 98%) y KPI YTD Var | Gerencia de Cuentas Clave."
     },
     {
       "peso_pct": 11.8,
@@ -277,12 +277,12 @@
       "ranking_importancia": 3,
       "id": "E3",
       "horizonte": "Corto Plazo (0–90 días)",
-      "titulo_ejecutivo": "Reasignación Táctica de Fuerza Comercial hacia Subsectores con Tracción YTD",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Entre Comercio Al Por Mayor Y Al Por Menor; Reparac y Industrias Manufactureras. se concentra más de 58.0% del mercado SRI, pero la dispersión interna por Nivel 4 es elevada. [CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12): Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae (https://news.google.com/rss/articles/CBMi1AFBVV95cUxQenVXYTAzeURWWUp0alBDc1kwVTdjNTJfOV9yTnlIZUR3UkdsYXU5dVp5TkxQdGFaWHVNazdyVFFFTEdFSHJuTHNTbmpWZFItNmc0WnZNWmN1cFJNc09VdkRLcFFzY25ZMGhtYUluZnAxOHBBd242UEJkclVmeHFjUnkzMnRPdTV6aEhMbllDX3NOaVJyR2pXWksxWnF0RjNremxDZUc2Wk1td2pfTEQxakJ4TTFnQ1Ewakk3Z1ZOd2VmYzRySHNLdVc2WjQ3eTI1ZV9ILdIB7wFBVV95cUxQdU1WbjV4MVh6OXRVdGRRb3RzX0ZoM3lUelVwRU50bl8yWlBWdnVraTlDQzRUUHJ6LXlxN1VuNk9PQkZERUFFZXZfbkFSNzRpYU9iM1FnWnRTOFJDUV9iQ3dTelpPYWZZc291em5jUm92ZjZING90TVVVWlEwSVZ4bWNHMC0yNE1vTEVQQ1hJWDkyQjdiUDBqUU90cGxIQmlDdFFGVGpzWkg3ZWhlTkdfNl9KamNjYTU5azNnZWdNU0tXN2U2M2xFWU5wdmhDeXo3UFllblBKNjhUUll2QWxaaGlkNHJYWDR4TVhoN1BNTQ?oc=5) Concentrar visitas en nichos con Dif % YTD vs LYTD positiva maximiza tasa de cierre.",
-      "como_hacerlo": "1) Extraer ranking de subsectores Nivel 4 con mayor Variacion%Ult12 y tamaño mínimo relevante en Análisis Por Sector CIIU 4; 2) Redirigir al menos 30% de la capacidad de prospección hacia los 10 subsectores de mayor aceleración; 3) Equipar a los ejecutivos con argumentos sectoriales pre-cargados desde la Biblioteca de Prompts de Market Watch.",
-      "cuando_hacerlo": "Semanas 1–3: selección de los 10 subsectores foco; Semanas 4–12: sprints comerciales quincenales con medición en vivo.",
-      "donde_hacerlo": "Subsectores Nivel 4 líderes de Comercio Al Por Mayor Y Al Por Menor; Reparac y Industrias Manufactureras. en Pichincha, Guayas, Azuay y Manabí.",
-      "kpi_y_responsable": "KPI: Dif % YTD vs LYTD (+350 bps sobre mercado) y Ult12 Ventas | Responsable: VP Comercial."
+      "titulo_ejecutivo": "Reasignación Comercial hacia Subsectores con Tracción YTD",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Comercio Mayor/Menor y Industria Manufacturera agrupan 58.0% del mercado SRI, pero con alta dispersión interna por Nivel 4. [CONTEXTO RADAR VERIFICADO] La República EC (2026-11-30) reportó: 'Riesgo país de Ecuador empieza a caer a medida que los resultados van consolidando la victoria oficialista - La República EC'. Concentrar visitas en nichos con Dif % YTD vs LYTD positiva maximiza cierre.",
+      "como_hacerlo": "1) Extraer ranking Nivel 4 con mayor Variacion%Ult12 en Análisis Por Sector CIIU 4; 2) Redirigir 30% de prospección hacia los 10 subsectores de mayor aceleración; 3) Equipar a ejecutivos con argumentos sectoriales desde la Biblioteca de Prompts.",
+      "cuando_hacerlo": "Semanas 1–3: selección de 10 subsectores foco; Semanas 4–12: sprints quincenales en vivo.",
+      "donde_hacerlo": "Subsectores Nivel 4 líderes de Comercio Mayor/Menor y Industria Manufacturera en Pichincha, Guayas, Azuay y Manabí.",
+      "kpi_y_responsable": "KPI: Dif % YTD vs LYTD (+350 bps vs. mercado) y Ult12 Ventas | VP Comercial."
     },
     {
       "peso_pct": 11.08,
@@ -293,12 +293,12 @@
       "ranking_importancia": 4,
       "id": "E4",
       "horizonte": "Mediano Plazo (3–12 meses)",
-      "titulo_ejecutivo": "Expansión Territorial Selectiva hacia Plazas Intermedias de Alto Crecimiento",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Sobre una base referencial nacional de $230.22 mil millones, la alta dependencia de Pichincha y Guayas incrementa vulnerabilidad frente a choques regionales de seguridad o consumo. [CONTEXTO RADAR VERIFICADO] El Diario Ecuador (2026-12-04): Riesgo país de Ecuador cae tras las elecciones: ¿qué significa para la economía? - El Diario Ecuador (https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbDV5UURBdEZLRzJWY3o0UmI3Nk1Db0JxVG1ZOGo5cURzMmljQ3FhalJNVzlvdDF3eFJuMk9qV2RLR2pJaEVGdmZNUHVaQlBOejlyczI0R2Zhcnc3dDNzT1ZxQTZLTWFHT2Q1b1I4blpydnRTV3dZMzNCNmZURXdNSUJrWEljOWh0dFFURE9vUEU1SVFPcFo1SVM3SGFPMml4Zlg2X1JvemRzNHk2UHZkQzgwcHoyNEFtbmRv?oc=5) Capturar demanda desatendida en cantones intermedios diversifica ingresos y eleva margen.",
-      "como_hacerlo": "1) Construir matriz cantonal con DimUbicacion[ProvinciaCanton] cruzando volumen Ult12 Ms, crecimiento Variacion%Ult12 y penetración actual; 2) Seleccionar 5 cantones prioritarios (ej. Cuenca, Manta, Machala, Ambato, Santo Domingo) para cobertura dedicada o alianzas de distribución; 3) Implementar SLAs logísticos locales y esquemas de crédito diferenciados por TipoContribuyente.",
-      "cuando_hacerlo": "Meses 3–4: diseño de mapa cantonal y modelo comercial; Meses 5–8: apertura piloto en 3 cantones; Meses 9–12: escalamiento a 5 plazas.",
-      "donde_hacerlo": "Azuay (Cuenca), Manabí (Manta/Portoviejo), El Oro (Machala), Tungurahua (Ambato) e Imbabura; Sociedades y Personas Naturales top.",
-      "kpi_y_responsable": "KPI: Monto Dinámico en plazas secundarias (+18% YoY) y participación territorial | Responsable: Gerencia de Expansión Regional."
+      "titulo_ejecutivo": "Expansión Territorial hacia Plazas Intermedias Dinámicas",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Sobre el universo nacional de $230.22 mil millones, la concentración en Pichincha y Guayas eleva la exposición a choques regionales de consumo o logística. [CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12) reportó: 'Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae'. Capturar demanda en cantones intermedios diversifica ingresos y protege margen.",
+      "como_hacerlo": "1) Cruzar ProvinciaCanton por volumen Ult12 Ms, crecimiento Variacion%Ult12 y cobertura actual; 2) Seleccionar 5 plazas prioritarias (Cuenca, Manta, Machala, Ambato, Santo Domingo) con alianzas locales; 3) Establecer SLAs logísticos dedicados y crédito diferenciado por TipoContribuyente.",
+      "cuando_hacerlo": "Meses 3–4: mapa cantonal; Meses 5–8: piloto en 3 plazas; Meses 9–12: escalamiento a 5 cantones.",
+      "donde_hacerlo": "Azuay, Manabí, El Oro, Tungurahua e Imbabura; Sociedades y Personas Naturales top.",
+      "kpi_y_responsable": "KPI: Monto Dinámico en plazas secundarias (+18% YoY) | Gerencia de Expansión Regional."
     },
     {
       "peso_pct": 11.03,
@@ -309,12 +309,12 @@
       "ranking_importancia": 5,
       "id": "E5",
       "horizonte": "Mediano Plazo (3–12 meses)",
-      "titulo_ejecutivo": "Optimización de Matriz de Abastecimiento e Importaciones ante Choques Macro",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] En Industrias Manufactureras. ($31.22 mil millones) y Agricultura, Ganadería, Silvicultura Y Pesca. ($18.28 mil millones), el diferencial entre Total Ventas Exportaciones y Total Compras Importaciones gobierna la rentabilidad neta. [CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02): Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador (https://news.google.com/rss/articles/CBMipgFBVV95cUxQUVEzMVY3U0E2b0s4bzZiY2VsT0g3RG9lSmhhQmdmUlZLOG5WTXZ2alF4MjhtRkw2U21YeUpWNTFneXBhdGVXOERvc2c3TGRocWdUYmFZaWJkVlhud0Fzb2VZTVA0UFVvN1dnWEs3bHlBMnlZcllQblp0QzNpTkhwcGR3Wi1ERmV4TzJfaHpDVjZROXBMbTdTbllyYndLR3hjc1hnRHFR?oc=5) Blindar abastecimiento reduce exposición a fletes, aranceles y estiaje.",
-      "como_hacerlo": "1) Monitorear mensualmente las operaciones 4 (Total Compras) y 5 (Total Importaciones) frente a ventas en la vista Categorías; 2) Negociar contratos marco con dos orígenes geográficos alternos y cláusulas de ajuste gradual; 3) Implementar eficiencia energética y respaldo operativo en plantas/bodegas críticas para eliminar paradas no programadas.",
-      "cuando_hacerlo": "Meses 3–5: homologación de proveedores alternos y auditoría energética; Meses 6–12: migración de 35% del volumen a contratos flexibles.",
-      "donde_hacerlo": "Cadena de suministro de Industrias Manufactureras. y Agricultura, Ganadería, Silvicultura Y Pesca. en nodos portuarios de Guayas y polos industriales de Sierra.",
-      "kpi_y_responsable": "KPI: Ratio Total Compras Importaciones / Ult12 Ventas (-200 bps) y % Margen Operativo | Responsable: Dirección de Operaciones y Supply Chain."
+      "titulo_ejecutivo": "Optimización de Abastecimiento e Importaciones",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] En Industria Manufacturera ($31.22 mil millones) y Agropecuario y Pesca ($18.28 mil millones), el diferencial entre Ventas/Exportaciones y Compras/Importaciones define la rentabilidad neta. [CONTEXTO RADAR VERIFICADO] Metro Ecuador (2026-12-17) reportó: 'Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador'. Blindar abastecimiento amortigua choques de fletes, aranceles y estiaje.",
+      "como_hacerlo": "1) Monitorear mensualmente Total Compras y Total Importaciones frente a ventas en Categorías; 2) Negociar contratos marco con dos orígenes geográficos alternos y ajuste gradual; 3) Implementar eficiencia energética y respaldo operativo en plantas y bodegas críticas.",
+      "cuando_hacerlo": "Meses 3–5: homologación de proveedores alternos; Meses 6–12: migración de 35% a contratos flexibles.",
+      "donde_hacerlo": "Cadena de suministro de Industria Manufacturera y Agropecuario y Pesca en puertos de Guayas y polos industriales de Sierra.",
+      "kpi_y_responsable": "KPI: Ratio Compras/Importaciones sobre Ventas (-200 bps) y % Margen Operativo | Supply Chain."
     },
     {
       "peso_pct": 10.74,
@@ -325,12 +325,12 @@
       "ranking_importancia": 6,
       "id": "E6",
       "horizonte": "Mediano Plazo (3–12 meses)",
-      "titulo_ejecutivo": "Oferta Diferenciada para el Ecosistema Exportador y Encadenamientos Agroindustriales",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Agricultura, Ganadería, Silvicultura Y Pesca. mueve $18.28 mil millones (7.94% SRI) y constituye un generador estructural de divisas y liquidez en Ecuador. [CONTEXTO RADAR VERIFICADO] Forbes Ecuador (2026-12-17): Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador (https://news.google.com/rss/articles/CBMimwFBVV95cUxPckNlWWxkWWpZZWNpX3RRaWlnNC1FTlhTdUlRaUUtMVdGUS1OMzBDYzFFeklDblRqSE51djJJV2Z6V0N1eFBTaGhRbU9CaUplMG9kODUzSUVNZ2luVTNYb0FaWjJjakdZQjZzU01vVkFNUUtmMi00VFRwTmdUdmRaTlBkLWFhbVB2eXR6RVZvakltRVpSWlMwdlJHMNIBoAFBVV95cUxPam5qSmxVLURLYnlPZkVkOHlMdEs2WHZrak1ra3ZNYUFHbVBvNHQzc19WTDRTd0czVmV2UW1hajkwdXM1VTFTcHZySDl5Wi1hQlMzQldhUDJIclBGRlZKeENYMVBlZmh3WlBWWElnR0lpUlZyam5zYXBDSTNiZnhQejdPTExxR3FjRFhWOTVyejdWMVJCUmdwdjdrblRLSWNy?oc=5) Alinear portafolio hacia exportadores con contratos externos suaviza ciclos de demanda doméstica.",
-      "como_hacerlo": "1) Identificar en DimEmpresaDetalle y OperacionKey=2 (Total Exportaciones) los 50 exportadores con mayor crecimiento en Ult12 Exportaciones; 2) Diseñar propuesta de valor especializada (cumplimiento de trazabilidad, entregas just-in-time y soporte técnico en puerto); 3) Estructurar acuerdos anuales vinculados a ciclos de cosecha y picos estacionales detectados en el mapa de calor.",
-      "cuando_hacerlo": "Meses 3–6: prospección de 50 cuentas exportadoras y pilotos de servicio; Meses 7–12: consolidación de contratos marco anuales.",
-      "donde_hacerlo": "Macrosector Agricultura, Ganadería, Silvicultura Y Pesca. y Transporte Y Almacenamiento. en Guayas, El Oro, Manabí y Los Ríos.",
-      "kpi_y_responsable": "KPI: Ult12 Exportaciones atendidas y Variacion Anual % en cartera exportadora | Responsable: Dirección de Negocios Corporativos."
+      "titulo_ejecutivo": "Propuesta Diferenciada para Ecosistema Exportador (Agropecuario y Pesca)",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Agropecuario y Pesca moviliza $18.28 mil millones (7.94% SRI), siendo motor estructural de divisas y liquidez en Ecuador. [CONTEXTO RADAR VERIFICADO] Lexis Ecuador (2026-12-02) reportó: 'Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador'. Alinear portafolio a exportadores suaviza ciclos de demanda doméstica.",
+      "como_hacerlo": "1) Identificar en Total Exportaciones los 50 exportadores con mayor crecimiento Ult12 Exportaciones; 2) Diseñar propuesta técnica con trazabilidad, entregas just-in-time y soporte en puerto; 3) Estructurar acuerdos anuales sincronizados con los picos estacionales del mapa de calor.",
+      "cuando_hacerlo": "Meses 3–6: prospección de 50 exportadores y pilotos; Meses 7–12: contratos marco anuales.",
+      "donde_hacerlo": "Agropecuario y Pesca y Transporte y Logística en Guayas, El Oro, Manabí y Los Ríos.",
+      "kpi_y_responsable": "KPI: Ult12 Exportaciones atendidas y Variacion Anual % en cartera exportadora | Negocios Corp."
     },
     {
       "peso_pct": 10.61,
@@ -341,12 +341,12 @@
       "ranking_importancia": 7,
       "id": "E7",
       "horizonte": "Largo Plazo (12–36 meses)",
-      "titulo_ejecutivo": "Reposicionamiento de Portafolio hacia Cuadrante Estrella de la Matriz BCG Sectorial",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] El contraste estructural entre sectores masivos de menor margen (Comercio Al Por Mayor Y Al Por Menor; Re) y segmentos especializados (Actividades Profesionales, Científicas Y, $10.20 mil millones) demuestra oportunidades de migración de mix. [CONTEXTO RADAR VERIFICADO] New Haven Register (2026-12-07): Cae red que ocultaba droga en exportaciones de banano de Ecuador, incluidas las de la familia Noboa - New Have (https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNXRmWTZKakduVmREWXhURlpieG5kUjhuUUdUUEUwMi02bUFxQmE2ZlpUVTJtU0QxN3RqdGtTX0ZRVzA4Mzg2RE1hU1BaaHhadU1GM2JUUF9vU0dkTjdPSjhjUm1yaWU5VW9sX2hjR3FVc0FkM2ZjQk9vdlg3Mm9vYUlhdTV6WWVMc2lyYTB1RWNvZTFsR2dJNDVsOGlFcERBN2RQWmxfNjQ?oc=5) Rebalancear el portafolio hacia alto margen y crecimiento compuesto crea ventaja estructural.",
-      "como_hacerlo": "1) Utilizar trimestralmente la Matriz BCG (Margen Bruto Scatter vs. Variacion%Ult12 y Tamaño Burbuja Scatter) para clasificar líneas y sectores; 2) Reasignar CAPEX y talento desde segmentos en cuadrante Riesgo hacia al menos 3 verticales del cuadrante Estrellas; 3) Desarrollar líneas de servicio recurrente o productos de mayor valor agregado que eleven barreras de salida.",
-      "cuando_hacerlo": "Meses 12–18: aprobación de tesis de inversión y pilotos en 2 verticales Estrella; Meses 19–36: escalamiento comercial hasta >= 25% de los ingresos.",
-      "donde_hacerlo": "Verticales de alto margen en Actividades Profesionales, Científicas Y Técnicas. y subsectores Nivel 4 Estrella a escala nacional.",
-      "kpi_y_responsable": "KPI: Margen Bruto Scatter (+250 bps en mix global) y Tamaño Burbuja Scatter en cuadrante Estrellas | Responsable: CEO y Comité de Estrategia."
+      "titulo_ejecutivo": "Migración de Portafolio hacia Cuadrante Estrella (BCG)",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] El contraste entre sectores masivos (Comercio Mayor/Menor) y verticales especializadas (Servicios Profesionales, $10.20 mil millones) abre oportunidades de rebalanceo de mix. [CONTEXTO RADAR VERIFICADO] El Universo (2026-12-03) reportó: 'Resultados de elecciones seccionales influyeron en la reducción del riesgo país de Ecuador - El Universo'. Migrar hacia alto margen y crecimiento compuesto construye ventaja durable.",
+      "como_hacerlo": "1) Evaluar trimestralmente la Matriz BCG (Margen Bruto Scatter vs. Variacion%Ult12 y Volumen); 2) Reasignar CAPEX desde segmentos en Riesgo hacia al menos 3 verticales del cuadrante Estrellas; 3) Lanzar servicios recurrentes de mayor valor agregado que eleven retención.",
+      "cuando_hacerlo": "Meses 12–18: tesis de inversión y 2 pilotos Estrella; Meses 19–36: escalamiento a >= 25% de ingresos.",
+      "donde_hacerlo": "Verticales de alto margen en Servicios Profesionales y subsectores Nivel 4 Estrella a escala nacional.",
+      "kpi_y_responsable": "KPI: Margen Bruto Scatter (+250 bps) y participación en cuadrante Estrellas | CEO y Comité."
     },
     {
       "peso_pct": 10.15,
@@ -357,12 +357,12 @@
       "ranking_importancia": 8,
       "id": "E8",
       "horizonte": "Largo Plazo (12–36 meses)",
-      "titulo_ejecutivo": "Institucionalización de Inteligencia Competitiva Predictiva (SRI + Radar Quincenal)",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] El modelo Power BI integra 4 tablas de hechos (Fact_Ventas, Fact_Compras, Fact_VentasReales y Fact_Pronosticos) con granularidad hasta Nivel 6 CIIU y RUC. [CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12): Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae (https://news.google.com/rss/articles/CBMi1AFBVV95cUxQenVXYTAzeURWWUp0alBDc1kwVTdjNTJfOV9yTnlIZUR3UkdsYXU5dVp5TkxQdGFaWHVNazdyVFFFTEdFSHJuTHNTbmpWZFItNmc0WnZNWmN1cFJNc09VdkRLcFFzY25ZMGhtYUluZnAxOHBBd242UEJkclVmeHFjUnkzMnRPdTV6aEhMbllDX3NOaVJyR2pXWksxWnF0RjNremxDZUc2Wk1td2pfTEQxakJ4TTFnQ1Ewakk3Z1ZOd2VmYzRySHNLdVc2WjQ3eTI1ZV9ILdIB7wFBVV95cUxQdU1WbjV4MVh6OXRVdGRRb3RzX0ZoM3lUelVwRU50bl8yWlBWdnVraTlDQzRUUHJ6LXlxN1VuNk9PQkZERUFFZXZfbkFSNzRpYU9iM1FnWnRTOFJDUV9iQ3dTelpPYWZZc291em5jUm92ZjZING90TVVVWlEwSVZ4bWNHMC0yNE1vTEVQQ1hJWDkyQjdiUDBqUU90cGxIQmlDdFFGVGpzWkg3ZWhlTkdfNl9KamNjYTU5azNnZWdNU0tXN2U2M2xFWU5wdmhDeXo3UFllblBKNjhUUll2QWxaaGlkNHJYWDR4TVhoN1BNTQ?oc=5) Integrar pronósticos propios con alertas quincenales del Radar convierte datos históricos en ventaja anticipatoria.",
-      "como_hacerlo": "1) Automatizar la actualización quincenal del Radar Multi-Agente y su fusión con los cierres mensuales del SRI en Power BI; 2) Calibrar modelos de pronóstico por macrosector y cantón mejorando la precisión de Fact_Pronosticos frente a Fact_VentasReales; 3) Incorporar el PDF Ejecutivo de 3 hojas como documento base obligatorio en cada Directorio mensual.",
-      "cuando_hacerlo": "Meses 12–15: automatización Cloud + gobierno de datos; Meses 16–24: calibración predictiva de pronósticos; Meses 25–36: cobertura total de unidades de negocio.",
-      "donde_hacerlo": "Transversal a los 13 reportes de Power BI (Consolidado a Por Empresa) y todas las gerencias comerciales/financieras.",
-      "kpi_y_responsable": "KPI: Error absoluto medio (MAPE < 6%) en Ventas Reales vs Pronosticos y adopción en Directorio | Responsable: CDO / Gerencia de Inteligencia de Mercado."
+      "titulo_ejecutivo": "Inteligencia Competitiva Predictiva (SRI + Radar Quincenal)",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] El modelo integra 4 tablas de hechos (Fact_Ventas, Fact_Compras, Fact_VentasReales y Fact_Pronosticos) con granularidad hasta Nivel 6 CIIU y RUC. [CONTEXTO RADAR VERIFICADO] La República EC (2026-11-30) reportó: 'Riesgo país de Ecuador empieza a caer a medida que los resultados van consolidando la victoria oficialista - La República EC'. Integrar pronósticos propios con alertas del Radar brinda ventaja anticipatoria.",
+      "como_hacerlo": "1) Automatizar la ejecución quincenal del Radar Multi-Agente y su fusión con cierres mensuales SRI; 2) Calibrar modelos predictivos mejorando precisión de Fact_Pronosticos vs. Fact_VentasReales; 3) Adoptar el Dossier PDF de 4 hojas como documento rector mensual de Directorio.",
+      "cuando_hacerlo": "Meses 12–15: automatización Cloud; Meses 16–24: calibración predictiva; Meses 25–36: despliegue total.",
+      "donde_hacerlo": "Transversal a las 13 vistas Power BI y gerencias comerciales y financieras.",
+      "kpi_y_responsable": "KPI: Error MAPE < 6% en Ventas Reales vs Pronosticos y adopción Directorio | CDO / Inteligencia."
     },
     {
       "peso_pct": 9.86,
@@ -373,26 +373,32 @@
       "ranking_importancia": 9,
       "id": "E9",
       "horizonte": "Largo Plazo (12–36 meses)",
-      "titulo_ejecutivo": "Resiliencia Financiera, Ecosistema Digital B2B y Alianzas Estratégicas Sectoriales",
-      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Con una economía SRI dominada por los 5 principales macrosectores (76.1% acumulado), la escala y la eficiencia operativa definen a los ganadores del ciclo 2026–2029. [CONTEXTO RADAR VERIFICADO] El Diario Ecuador (2026-12-04): Riesgo país de Ecuador cae tras las elecciones: ¿qué significa para la economía? - El Diario Ecuador (https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbDV5UURBdEZLRzJWY3o0UmI3Nk1Db0JxVG1ZOGo5cURzMmljQ3FhalJNVzlvdDF3eFJuMk9qV2RLR2pJaEVGdmZNUHVaQlBOejlyczI0R2Zhcnc3dDNzT1ZxQTZLTWFHT2Q1b1I4blpydnRTV3dZMzNCNmZURXdNSUJrWEljOWh0dFFURE9vUEU1SVFPcFo1SVM3SGFPMml4Zlg2X1JvemRzNHk2UHZkQzgwcHoyNEFtbmRv?oc=5) Construir canales digitales B2B y alianzas de ecosistema protege liquidez en ciclos restrictivos.",
-      "como_hacerlo": "1) Desplegar portal B2B de autogestión y analítica de reposición para clientes recurrentes Sociedades y Personas Naturales; 2) Estructurar líneas de financiamiento verde/productivo y coberturas de capital de trabajo alineadas al ciclo de cobro sectorial; 3) Evaluar alianzas o adquisiciones tácticas (M&A) en subsectores Nivel 4 fragmentados con alta complementariedad logística.",
-      "cuando_hacerlo": "Meses 12–18: arquitectura digital B2B y socios financieros; Meses 19–30: despliegue nacional y cartera de alianzas; Meses 31–36: consolidación de liderazgo.",
-      "donde_hacerlo": "Ecosistema nacional B2B (Sociedades y Personas Naturales de alto potencial) en los 5 macrosectores núcleo del Ecuador.",
-      "kpi_y_responsable": "KPI: Crecimiento compuesto Ult12 Ms (+12% anual), KPI 12M Var y % Margen Operativo sostenible | Responsable: Gerencia General y Directorio."
+      "titulo_ejecutivo": "Ecosistema Digital B2B, Liquidez y Alianzas Sectoriales",
+      "que_y_por_que_hacerlo": "[DATO DURO PBI/SRI] Los 5 macrosectores núcleo concentran 76.1% del volumen SRI nacional. [CONTEXTO RADAR VERIFICADO] Infobae (2026-12-12) reportó: 'Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae'. Construir canales B2B digitales y alianzas protege liquidez en ciclos restrictivos.",
+      "como_hacerlo": "1) Desplegar portal B2B de autogestión y reposición predictiva para clientes Sociedades recurrentes; 2) Estructurar financiamiento productivo y coberturas de capital de trabajo alineadas al ciclo sectorial; 3) Evaluar alianzas o integraciones tácticas en subsectores Nivel 4 fragmentados.",
+      "cuando_hacerlo": "Meses 12–18: arquitectura digital y socios; Meses 19–30: despliegue nacional; Meses 31–36: consolidación.",
+      "donde_hacerlo": "Ecosistema nacional B2B en los 5 macrosectores núcleo del Ecuador.",
+      "kpi_y_responsable": "KPI: Crecimiento Ult12 Ms (+12% anual), KPI 12M Var y % Margen Operativo | Gerencia General."
     }
   ],
   "trazabilidad_fuentes": [
     {
-      "fuente": "Forbes Ecuador",
-      "fecha_publicacion": "2026-12-17",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPckNlWWxkWWpZZWNpX3RRaWlnNC1FTlhTdUlRaUUtMVdGUS1OMzBDYzFFeklDblRqSE51djJJV2Z6V0N1eFBTaGhRbU9CaUplMG9kODUzSUVNZ2luVTNYb0FaWjJjakdZQjZzU01vVkFNUUtmMi00VFRwTmdUdmRaTlBkLWFhbVB2eXR6RVZvakltRVpSWlMwdlJHMNIBoAFBVV95cUxPam5qSmxVLURLYnlPZkVkOHlMdEs2WHZrak1ra3ZNYUFHbVBvNHQzc19WTDRTd0czVmV2UW1hajkwdXM1VTFTcHZySDl5Wi1hQlMzQldhUDJIclBGRlZKeENYMVBlZmh3WlBWWElnR0lpUlZyam5zYXBDSTNiZnhQejdPTExxR3FjRFhWOTVyejdWMVJCUmdwdjdrblRLSWNy?oc=5",
-      "titular_original": "Ecuador: US$ 5.642 millones en exportaciones a la Unión Europea - Forbes Ecuador"
+      "fuente": "Lexis Ecuador",
+      "fecha_publicacion": "2026-12-02",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUVEzMVY3U0E2b0s4bzZiY2VsT0g3RG9lSmhhQmdmUlZLOG5WTXZ2alF4MjhtRkw2U21YeUpWNTFneXBhdGVXOERvc2c3TGRocWdUYmFZaWJkVlhud0Fzb2VZTVA0UFVvN1dnWEs3bHlBMnlZcllQblp0QzNpTkhwcGR3Wi1ERmV4TzJfaHpDVjZROXBMbTdTbllyYndLR3hjc1hnRHFR?oc=5",
+      "titular_original": "Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador"
     },
     {
-      "fuente": "New Haven Register",
-      "fecha_publicacion": "2026-12-07",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPNXRmWTZKakduVmREWXhURlpieG5kUjhuUUdUUEUwMi02bUFxQmE2ZlpUVTJtU0QxN3RqdGtTX0ZRVzA4Mzg2RE1hU1BaaHhadU1GM2JUUF9vU0dkTjdPSjhjUm1yaWU5VW9sX2hjR3FVc0FkM2ZjQk9vdlg3Mm9vYUlhdTV6WWVMc2lyYTB1RWNvZTFsR2dJNDVsOGlFcERBN2RQWmxfNjQ?oc=5",
-      "titular_original": "Cae red que ocultaba droga en exportaciones de banano de Ecuador, incluidas las de la familia Noboa - New Haven Register"
+      "fuente": "El Universo",
+      "fecha_publicacion": "2026-12-03",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOOU4tWmRGVFk0cFlQVjE5VC1ieTEtbTMtZG4yeEpZVVN4T2RzUUhXQ193ZmdpWWJqMzcwTElGcG1kdEozR0pfZ3phVXNYTzFpNjV5RFlMcHVnS1g0clJNcnhoQTAyTDE4NVcybGFaWTRRcjR6bk9DTGltdVlvOTFST3NLdjVTMGVoS21VWlFneE5BcllpR1psRGViWlZoenlSZDZLVWZjbUtVZE9xUGo5azNVd3B5THJNN09EOWxTUzdNal93OFHSAdoBQVVfeXFMT1dpbWVqcTBCX1NKVUVmUURSa3g1R2x6bnByV1E0bVN3RGJpLVdZNVhpQ2dUME5OQkdCbDJXOVdCNjRFaFVvemJHNDlYMkd4YVVCN0RRSFlSVEdCeGlCUGVMaEJndTFZcXNMU1JDZjFQczJtX1pYLXVDWHBmUnAxOHloVXRudzFkV2JpMmVaVk02QlZUSGJsaHdieFVhRi1xTFE3aENWaDNVZTY5M25zUjRBT0dMZm14b1NRY3ZGVVlybzdqOVhnQ19YbktYMzA3WE9aTkw4TW9ia3c?oc=5",
+      "titular_original": "Resultados de elecciones seccionales influyeron en la reducción del riesgo país de Ecuador - El Universo"
+    },
+    {
+      "fuente": "La República EC",
+      "fecha_publicacion": "2026-11-30",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQTZhSnp3bEctMFdKUkxtVVo5MlREMG0xUVRHcWpwdjFMMm40YkZqNk5uUlVnT21lR3RVNkc5eWM2a2daNjc2dERKWEZXY3RCTnpBcml3SmVnekZ1b0F0aWZUQVpxV1NEd3YxdHBweU9qUDN0N0EwOFBDbEdXTkZNbk5YS3hJZ3lNekN0VHpNZklPcVZHX2pMTlFuOHN6RTlWbHhOcGFFVmpxei1PQkV2ajRmLURKZ1JFOEZFTEViLXRzZUFvTUhFSGNyV0lyUEstZ2hORjBINTR0MkZtc2JJVkZYNE8?oc=5",
+      "titular_original": "Riesgo país de Ecuador empieza a caer a medida que los resultados van consolidando la victoria oficialista - La República EC"
     },
     {
       "fuente": "Infobae",
@@ -401,22 +407,22 @@
       "titular_original": "Exportaciones de Ecuador crecen 11,5 % hasta octubre y superan 34.000 millones de dólares - Infobae"
     },
     {
-      "fuente": "El Diario Ecuador",
-      "fecha_publicacion": "2026-12-04",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbDV5UURBdEZLRzJWY3o0UmI3Nk1Db0JxVG1ZOGo5cURzMmljQ3FhalJNVzlvdDF3eFJuMk9qV2RLR2pJaEVGdmZNUHVaQlBOejlyczI0R2Zhcnc3dDNzT1ZxQTZLTWFHT2Q1b1I4blpydnRTV3dZMzNCNmZURXdNSUJrWEljOWh0dFFURE9vUEU1SVFPcFo1SVM3SGFPMml4Zlg2X1JvemRzNHk2UHZkQzgwcHoyNEFtbmRv?oc=5",
-      "titular_original": "Riesgo país de Ecuador cae tras las elecciones: ¿qué significa para la economía? - El Diario Ecuador"
+      "fuente": "Metro Ecuador",
+      "fecha_publicacion": "2026-12-17",
+      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNNy1GYmdSUVE4SlJNdjAwYl9MUnZfR3NGMmRCXzhrYW5ndXZidFctNzAzVEFNbEVydEFqUnlPMlFVaGd3bjlYRmlRSzlGZUdFMmk5VU5EZzZHYk1aX0FPRUFJNE5NS1o0akV1aERjZmJhcXNDZXFmV2UzQXVuWUVsaHkzeHkxT2Q2VEkyNkoyZVhsaUpLTWNFUzVidlZlaExqclZ6dUNxXzNBVVQ5SVlWNG1JVWRfSVNKT2xrNmFYYi1UbjF5SVNYWGQxTTlXZVNySThtQ3lNZ2lkcldMUjRyd2hPbjBIOXNpYTItXzZUZjdGeGdKSFFRSGh0TU5SN2JMM3Rqb2NIQXhaTmp4VFFYQ3JB?oc=5",
+      "titular_original": "Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador"
     },
     {
-      "fuente": "Lexis Ecuador",
-      "fecha_publicacion": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUVEzMVY3U0E2b0s4bzZiY2VsT0g3RG9lSmhhQmdmUlZLOG5WTXZ2alF4MjhtRkw2U21YeUpWNTFneXBhdGVXOERvc2c3TGRocWdUYmFZaWJkVlhud0Fzb2VZTVA0UFVvN1dnWEs3bHlBMnlZcllQblp0QzNpTkhwcGR3Wi1ERmV4TzJfaHpDVjZROXBMbTdTbllyYndLR3hjc1hnRHFR?oc=5",
-      "titular_original": "Venezuela, Argentina y Ecuador cerrarían 2026 con el mayor riesgo país - Lexis Ecuador"
-    },
-    {
-      "fuente": "Diario La Hora",
+      "fuente": "Forbes Ecuador",
       "fecha_publicacion": "2026-12-18",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNbHlCNzBqang5ajlGVEwtOWZJaWJXRG00cURRbDhPYzM4VnhycG1yU3NMcGVUUjlwOE1JV1JyOXEzZ0lNQkRkSlBlZGZHZGVCcG51OG5VLWZGWlUzUnBuZUtkTXlIR0pweHdTU0h1Wmpkd0EtQmF6czNFelJ4Q2t0Tk9xUzVyRjJOXzkxaERTY3VOeng5alBNVXRoMDJiUTlNV0VESHhkYjNsMDlGVmc4U2NDRG5qZHExUjZPUTJwZVZVWldCY3JSQTRIbHN6eXN0MHkxMHlIWFZKQzloR2dkZ2Zn?oc=5",
-      "titular_original": "¿Cuánto cuesta comprar un electrodoméstico a crédito en Ecuador? El recargo oculto en las cuotas - Diario La Hora"
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZHdIS3M2X2tDRUQ2MDVTaG9ObHB0d3RUMWtTemNCQ0ZkVHNfekN5aU1qTnExM1FnMmlWbHVfbHlWbkNsclB6anNWbEd6bi1mU1B4d1VsMHl5c0xUa1RnX2w3WmNjZUF0N3NReXJFRlhTVTQ2Ul9zMXlYYWRXMGNtR2lJQll0QdIBiwFBVV95cUxOOWpLWEdJTEV2cWlYNTBhQ2FUZ2R2ZTdEdTBmZlh4enA3emhjNkxXYmtRWjVvbWNQLVRhTjdvY0hKdzc0ZnBHTkZmUG03LW14T0FNWFg3OEx1VXgxTlJBYmlrYjZYZXNUUU9kSE9mYWZ5NlAtemctMjZzY3FoOGZfVUJGYjlvUDJoX3lz?oc=5",
+      "titular_original": "La UE, en el top 3 de las exportaciones no petroleras - Forbes Ecuador"
+    },
+    {
+      "fuente": "El Diario Ecuador",
+      "fecha_publicacion": "2026-12-15",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcmhLclhpeW1YQ3g1UzctVnZDbzZiNWxHVDVKZklqQWpueU82VXhWRTBSUEZVODZQSVByRGZ5Wi1ZeEhVRFU1SUVhTUg0SWxvV3ZmWUNuQl9lOXZ5bm8zWW40bGI1bDN1T3BRcExnRFIxUjRiSnVJTzZUNVdsZl9EWF9mQkhYcThmb19FTHpYaVNWcUxZNzJKeUZwSUd1QWptMlZ4YmRrZUkxMXBQaHEwd1FBNjVwSWdGWU50MzBzNA?oc=5",
+      "titular_original": "La economía ecuatoriana crecería un 2,5% en 2027, impulsada por las exportaciones - El Diario Ecuador"
     },
     {
       "fuente": "El Telégrafo (por eliminar)",
@@ -425,22 +431,10 @@
       "titular_original": "Riesgo país de Ecuador baja a 571 puntos tras las elecciones seccionales de 2026 - El Telégrafo (por eliminar)"
     },
     {
-      "fuente": "Metro Ecuador",
-      "fecha_publicacion": "2026-12-17",
-      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNNy1GYmdSUVE4SlJNdjAwYl9MUnZfR3NGMmRCXzhrYW5ndXZidFctNzAzVEFNbEVydEFqUnlPMlFVaGd3bjlYRmlRSzlGZUdFMmk5VU5EZzZHYk1aX0FPRUFJNE5NS1o0akV1aERjZmJhcXNDZXFmV2UzQXVuWUVsaHkzeHkxT2Q2VEkyNkoyZVhsaUpLTWNFUzVidlZlaExqclZ6dUNxXzNBVVQ5SVlWNG1JVWRfSVNKT2xrNmFYYi1UbjF5SVNYWGQxTTlXZVNySThtQ3lNZ2lkcldMUjRyd2hPbjBIOXNpYTItXzZUZjdGeGdKSFFRSGh0TU5SN2JMM3Rqb2NIQXhaTmp4VFFYQ3JB?oc=5",
-      "titular_original": "Economía ecuatoriana en 2027: agroindustria, exportaciones y logística entre los sectores con mayores oportunidades de crecimiento - Metro Ecuador"
-    },
-    {
-      "fuente": "El Comercio",
+      "fuente": "Vistazo",
       "fecha_publicacion": "2026-12-16",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQekhsZDRTdGVub2lqcHBFU1lxYVVHUm0xTGhIazFBMzVhSWF2aWJFZlZveE9mSzB4aHNGTndmdVptVHFqYS1wbFV0UGozcUZZVi02UWp6Wmp6RzF3ZWdIbTB3emV6VktmRElJVHNySzlPWHJzLWVQUDR6THpMSHduLVRXRUowRE9IWEZMVUJIcUVXT1l2SEt2TUIxdnloVi1RTnhxbHhBcGRmdnhtZkwteUg0SE5PWkk?oc=5",
-      "titular_original": "SRI anuncia suspensión temporal de pagos y trámites vehiculares en Ecuador - El Comercio"
-    },
-    {
-      "fuente": "ElOriente.com",
-      "fecha_publicacion": "2026-12-18",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZWpDNkZfSFB3MEFnVjNINTdRTmlnMm9aMUJkNW1LaFZLUTFyUHA3cWVFY1dDWGZPSDRQNnUwUHduWEREcDNvZEdqbXkzRlVpMmZMaEVrTFdjb1N6RlA4TjFZY05iSkVjR25xMkRYNjBBTmc4VkYxQmhLNXl6bzJmT1hYOENjeHA5b205ZTM1cnppU2J5dGV5OC0teVRBWVRRQVVnNEVicGk?oc=5",
-      "titular_original": "Exportadores de Ecuador alertan rezago tras fallo de pacto EE. UU. - ElOriente.com"
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUVVRQUZtLVk3eTNqTGhFQ29tWU9CNG1kUV9YT2R1aE94dkhYblVuUEthNkNuTGdFRTlSbkRESjdqSnJVWk8yQ2NjNVpMeVg4Ynlqa2VyQktzc1l0eFUyT3k2QnJRYlBna01PWkpBczhmUXRGMFZ6OU5peWF1b3BPb3JGOGVseUZsN1B4NHd0V2NRdkVNNFRYVXUxQ1Y3aFhodnBJWFBRX1lHV2p1V1hscmNB0gG3AUFVX3lxTFBkZFJsQko2RnRKVHo2cE83ajBNUFhLSWlTUGhVQ1laOGFKbTVPeEpEWExGcFhIM2JsQVFkcUg5d1VYSW1Qb2RGQzhGRHpyRFRKWEs5ZkdFWFRNbUw5ei1yQmJFVkVnRlZzYlNLRHliSzZKbU5yeDJJUHF3cXdCRFk5emQ5QkI2LWoxVXNNTU1TZVpLaUx2c1pmbk5IM1JrVEJEbFUtamdXb3BnYnhiQ1ZRa0E5ZXlFaw?oc=5",
+      "titular_original": "¿Cuánto crecerá la economía de Ecuador en 2027, según la Cepal? - Vistazo"
     }
   ]
 }

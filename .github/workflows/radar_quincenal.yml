@@ -1,0 +1,59 @@
+name: Radar Quincenal MarketWatch AI
+
+on:
+  schedule:
+    # Días 1 y 15 de cada mes a las 06:00 AM Ecuador (UTC-5 = 11:00 UTC)
+    - cron: "0 11 1,15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar-radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Instalar dependencias de sistema y Python
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ejecutar Orquestador Multi-Agente (Radar Quincenal)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PBI_GROUP_ID: ${{ secrets.PBI_GROUP_ID }}
+          PBI_REPORT_ID: ${{ secrets.PBI_REPORT_ID }}
+          PBI_DATASET_ID: ${{ secrets.PBI_DATASET_ID }}
+        run: |
+          python -m agents.orchestrator --force
+
+      - name: Validar integridad completa con pytest (Fase 2)
+        run: |
+          python -m pytest -v tests/test_fase2_pipeline.py
+
+      - name: Commit y push automático de data/radar/*.json
+        run: |
+          git config user.name "MarketWatch Radar Bot"
+          git config user.email "radar-bot@marketwatch.ec"
+          git add data/radar/*.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios nuevos en data/radar/*.json."
+          else
+            git commit -m "chore(radar): actualización quincenal automática $(date -u +%Y-%m-%d) [skip ci]"
+            git push
+          fi

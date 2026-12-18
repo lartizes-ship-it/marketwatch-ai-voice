@@ -433,6 +433,7 @@ def cargar_biblioteca_prompts() -> list[dict[str, Any]]:
 def _mtime_modulos_fase2() -> float:
     rutas = [
         BASE_DIR / "agents" / "schemas.py",
+        BASE_DIR / "agents" / "pbi_schema.py",
         BASE_DIR / "agents" / "agent_04_estrategia.py",
         BASE_DIR / "agents" / "orchestrator.py",
         BASE_DIR / "visuals" / "elite_charts.py",
@@ -465,7 +466,13 @@ def cargar_modulos_fase2(fase2_mtime: float = 0.0) -> dict[str, Any]:
                 importlib.reload(sys.modules[mod_name])
             except Exception:
                 pass
+    from agents.agent_04_estrategia import contextualizar_matriz_para_consulta
     from agents.orchestrator import cargar_estado_radar, ejecutar_pipeline_completo
+    from agents.pbi_schema import (
+        calcular_query_hash,
+        detectar_unidad_metrica,
+        extraer_filtros_desde_consulta,
+    )
     from reports.pdf_generator_elite import (
         DEFAULT_PDF_OUTPUT_PATH,
         generar_pdf_ejecutivo_3_hojas,
@@ -476,6 +483,10 @@ def cargar_modulos_fase2(fase2_mtime: float = 0.0) -> dict[str, Any]:
     return {
         "cargar_estado_radar": cargar_estado_radar,
         "ejecutar_pipeline_completo": ejecutar_pipeline_completo,
+        "contextualizar_matriz_para_consulta": contextualizar_matriz_para_consulta,
+        "calcular_query_hash": calcular_query_hash,
+        "detectar_unidad_metrica": detectar_unidad_metrica,
+        "extraer_filtros_desde_consulta": extraer_filtros_desde_consulta,
         "construir_6_graficos_elite": construir_6_graficos_elite,
         "exportar_6_graficos_png_300dpi": exportar_6_graficos_png_300dpi,
         "generar_pdf_ejecutivo_3_hojas": generar_pdf_ejecutivo_3_hojas,
@@ -1455,6 +1466,8 @@ _DEFAULTS_STATE: dict[str, Any] = {
     "pbi_refresh_nonce": 0,
     "temp_dax_val": 0.0,
     "temp_voz_val": 0.3,
+    "consulta_activa": None,
+    "pdf_query_hash": None,
     "pdf_ejecutivo_bytes": None,
     "pdf_ejecutivo_path": str(BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"),
     "pdf_ejecutivo_pages": None,
@@ -1940,6 +1953,9 @@ with st.container(border=True):
         ):
             st.session_state.turno_activo = None
             st.session_state.ultimo_resultado = None
+            st.session_state.consulta_activa = None
+            st.session_state.pdf_query_hash = None
+            st.session_state.pop("pdf_ejecutivo_bytes", None)
             st.session_state.ultimo_audio_hash = None
             st.session_state.last_audio_md5 = None
             st.session_state.ultima_transcripcion = None
@@ -1957,8 +1973,12 @@ with st.container(border=True):
         perfil_ef = perfil_sidebar
         modelo_manual_ef = None
 
-    def _ejecutar_consulta_completa(pregunta: str) -> bool:
-        """Pipeline unificado (RateLimiter + Firewall + Power BI + Gemini + TTS)."""
+    def _ejecutar_consulta_completa(
+        pregunta: str,
+        origen: str = "Consulta Libre",
+        filtros_hint: Optional[dict[str, Any]] = None,
+    ) -> bool:
+        """Pipeline unificado (RateLimiter + Firewall + Power BI + Gemini + TTS + estado reactivo `consulta_activa`)."""
         st.session_state["consulta_en_curso"] = False
 
         pregunta_limpia = str(pregunta or "").strip()
@@ -2044,6 +2064,40 @@ with st.container(border=True):
                 None if res.get("ok") else (res.get("error") or res.get("respuesta_ejecutiva"))
             )
 
+            # Estado canónico reactivo `consulta_activa` + invalidación estricta de caché PDF
+            try:
+                f2_q = cargar_modulos_fase2(_mtime_modulos_fase2())
+                df_cruce_q = (
+                    res.get("df_numerico")
+                    if isinstance(res.get("df_numerico"), pd.DataFrame) and not res.get("df_numerico").empty
+                    else res.get("df")
+                )
+                f_base_q = dict(st.session_state.pbi_filtros_sync or {})
+                f_base_q.update(res.get("filtros_detectados") or {})
+                if filtros_hint:
+                    f_base_q.update({k: v for k, v in filtros_hint.items() if v})
+                filtros_canon = f2_q["extraer_filtros_desde_consulta"](
+                    pregunta_limpia,
+                    df_cruce=df_cruce_q,
+                    filtros_base=f_base_q,
+                )
+                unidad_q = f2_q["detectar_unidad_metrica"](df_cruce_q, pregunta=pregunta_limpia)
+                q_hash = f2_q["calcular_query_hash"](pregunta_limpia, filtros_canon, df_cruce_q)
+                st.session_state["consulta_activa"] = {
+                    "origen": origen,
+                    "pregunta_exacta": pregunta_limpia,
+                    "filtros_detectados": filtros_canon,
+                    "df_cruce": df_cruce_q,
+                    "unidad_metrica": unidad_q,
+                    "respuesta_copiloto": str(res.get("respuesta_ejecutiva") or ""),
+                    "query_hash": q_hash,
+                }
+                if q_hash != st.session_state.get("pdf_query_hash"):
+                    st.session_state.pop("pdf_ejecutivo_bytes", None)
+                    st.session_state.pop("pdf_ejecutivo_pages", None)
+            except Exception:
+                st.session_state.pop("pdf_ejecutivo_bytes", None)
+
             if auto_sync and res.get("ok"):
                 _aplicar_sincronizacion_pbi(res.get("filtros_detectados") or {})
             return True
@@ -2083,7 +2137,7 @@ with st.container(border=True):
                     st.warning("Escribe una consulta o graba un audio primero.")
                 else:
                     st.session_state.ultima_transcripcion = None
-                    if _ejecutar_consulta_completa(texto_prompt):
+                    if _ejecutar_consulta_completa(texto_prompt, origen="Consulta Libre"):
                         st.session_state.prompt_key += 1
                         st.rerun()
 
@@ -2142,7 +2196,7 @@ with st.container(border=True):
                             st.session_state.ultima_transcripcion = texto_limpio_voz
                             st.session_state["pending_prompt_text"] = texto_limpio_voz
                             st.info(f"🎙️ Transcripción detectada: **{texto_limpio_voz}**")
-                            if _ejecutar_consulta_completa(texto_limpio_voz):
+                            if _ejecutar_consulta_completa(texto_limpio_voz, origen="Voz"):
                                 st.rerun()
 
         # Fila horizontal delgada con los 4 accesos rápidos sobrios
@@ -2167,7 +2221,7 @@ with st.container(border=True):
 
         if pregunta_rapida:
             st.session_state.ultima_transcripcion = None
-            if _ejecutar_consulta_completa(pregunta_rapida):
+            if _ejecutar_consulta_completa(pregunta_rapida, origen="Consulta Libre"):
                 st.rerun()
 
         # Selector en cascada de Biblioteca de Prompts Sectoriales (>= 200 cruces, @st.cache_data)
@@ -2204,7 +2258,16 @@ with st.container(border=True):
                 with p_c4:
                     if st.button("⚡ Ejecutar", type="primary", width="stretch", key="btn_exec_prompt_cascada"):
                         st.session_state.ultima_transcripcion = None
-                        if _ejecutar_consulta_completa(prompt_elegido["prompt"]):
+                        origen_prm = f"Biblioteca de Prompts ({prompt_elegido.get('id', 'PRM')})"
+                        hint_prm = {
+                            "macrosector": prompt_elegido.get("macrosector_ciiu", ""),
+                            "ventana_pbi": prompt_elegido.get("ventana_pbi", ""),
+                        }
+                        if _ejecutar_consulta_completa(
+                            prompt_elegido["prompt"],
+                            origen=origen_prm,
+                            filtros_hint=hint_prm,
+                        ):
                             st.rerun()
                 st.caption(f"**Prompt seleccionado:** {prompt_elegido['prompt']}")
 
@@ -2276,14 +2339,31 @@ RADAR_DIR_ABS = BASE_DIR / "data" / "radar"
 PDF_EXPORT_ABS = BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"
 
 activo = st.session_state.turno_activo
+consulta_activa: Optional[dict[str, Any]] = st.session_state.get("consulta_activa")
+q_hash_activo = (
+    str(consulta_activa.get("query_hash") or "")
+    if isinstance(consulta_activa, dict)
+    else ""
+)
+# REGLA DE INVALIDACIÓN ESTRICTA: nunca permitir descargar un PDF de una consulta anterior
+if q_hash_activo and q_hash_activo != st.session_state.get("pdf_query_hash"):
+    st.session_state.pop("pdf_ejecutivo_bytes", None)
+    st.session_state.pop("pdf_ejecutivo_pages", None)
+
 f2_mods = None
 estado_radar: dict[str, Any] = {"disponible": False, "error": None}
 df_pbi_activo = (
-    (activo.get("payload") or {}).get("df_numerico")
-    if isinstance(activo, dict)
-    else None
+    consulta_activa.get("df_cruce")
+    if isinstance(consulta_activa, dict) and consulta_activa.get("df_cruce") is not None
+    else (
+        (activo.get("payload") or {}).get("df_numerico")
+        if isinstance(activo, dict)
+        else None
+    )
 )
 pack_elite: Optional[dict[str, Any]] = None
+matriz_contextual_ui = None
+cruce_titulo_activo = ""
 
 try:
     f2_mods = cargar_modulos_fase2(_mtime_modulos_fase2())
@@ -2302,6 +2382,28 @@ try:
     pack_elite = f2_mods["construir_6_graficos_elite"](
         df_pbi=df_pbi_activo,
         radar_tamizado=estado_radar.get("radar_tamizado"),
+        consulta_activa=consulta_activa,
+    )
+    if estado_radar.get("matriz_estrategica") is not None:
+        if isinstance(consulta_activa, dict) and consulta_activa.get("pregunta_exacta"):
+            matriz_contextual_ui = f2_mods["contextualizar_matriz_para_consulta"](
+                consulta_activa=consulta_activa,
+                matriz_base=estado_radar["matriz_estrategica"],
+                noticias_tamizadas=estado_radar.get("radar_tamizado"),
+                usar_llm=False,
+            )
+        else:
+            matriz_contextual_ui = estado_radar["matriz_estrategica"]
+
+    cruce_titulo_activo = (
+        str((consulta_activa.get("filtros_detectados") or {}).get("macrosector") or "Consulta Activa")
+        if isinstance(consulta_activa, dict) and consulta_activa.get("pregunta_exacta")
+        else ""
+    )
+    lbl_btn_pdf_top = (
+        f"📄 Generar PDF de esta Consulta (4 Páginas)"
+        if cruce_titulo_activo
+        else "📄 Generar PDF Ejecutivo (4 Páginas)"
     )
 
     with st.container(border=True):
@@ -2354,7 +2456,7 @@ try:
                     st.warning("Ejecuta 'Actualizar Radar' primero para sintetizar el resumen ejecutivo.")
         with rh_r3:
             if st.button(
-                "📄 Generar PDF Ejecutivo (4 Páginas)",
+                lbl_btn_pdf_top,
                 type="primary",
                 width="stretch",
                 key="btn_generar_pdf_3p_top",
@@ -2366,16 +2468,25 @@ try:
                             filtros_corte=st.session_state.pbi_filtros_sync or {},
                             radar_dir=RADAR_DIR_ABS,
                             output_path=PDF_EXPORT_ABS,
+                            consulta_activa=consulta_activa,
+                            usar_llm_contexto=True,
                         )
                         st.session_state["pdf_ejecutivo_bytes"] = res_pdf["pdf_bytes"]
                         st.session_state["pdf_ejecutivo_path"] = res_pdf["pdf_path"]
                         st.session_state["pdf_ejecutivo_pages"] = res_pdf["pages"]
+                        st.session_state["pdf_query_hash"] = q_hash_activo
                         st.success(
-                            f"PDF Ejecutivo validado ({res_pdf['pages']} páginas exactas · "
+                            f"PDF de esta consulta validado ({res_pdf['pages']} páginas exactas · "
                             f"{res_pdf['size_bytes'] / 1024:.1f} KB) guardado en exports/."
                         )
                     except Exception as exc_pdf_top:
                         st.error(f"Error generando PDF Ejecutivo (4 Páginas): {exc_pdf_top}")
+
+        if cruce_titulo_activo and isinstance(consulta_activa, dict):
+            st.caption(
+                f"🔗 **Acoplamiento reactivo activo:** `{consulta_activa.get('origen', 'Consulta')}` · "
+                f"Cruce: **{cruce_titulo_activo}** · Unidad: `{consulta_activa.get('unidad_metrica', 'USD_M')}`"
+            )
 
         # Botones persistentes FUERA del if st.button (descarga + abrir en visor local Windows)
         if st.session_state.get("pdf_ejecutivo_bytes"):
@@ -2415,10 +2526,14 @@ try:
 
         kpis_e = pack_elite["kpis"]
         ek1, ek2, ek3, ek4 = st.columns(4)
-        ek1.metric("KPI Mes", kpis_e["kpi_mes_valor"], kpis_e["kpi_mes_var"])
-        ek2.metric("KPI YTD", kpis_e["kpi_ytd_valor"], kpis_e["kpi_ytd_var"])
-        ek3.metric("KPI 12M (Ult12 Ms)", kpis_e["kpi_12m_valor"], kpis_e["kpi_12m_var"])
-        ek4.metric("% Margen Operativo", kpis_e["margen_operativo"], "Modelo PBI SRI Pro")
+        ek1.metric(kpis_e.get("kpi_1_titulo", "KPI Mes"), kpis_e["kpi_mes_valor"], kpis_e["kpi_mes_var"])
+        ek2.metric(kpis_e.get("kpi_2_titulo", "KPI YTD"), kpis_e["kpi_ytd_valor"], kpis_e["kpi_ytd_var"])
+        ek3.metric(kpis_e.get("kpi_3_titulo", "KPI 12M (Ult12 Ms)"), kpis_e["kpi_12m_valor"], kpis_e["kpi_12m_var"])
+        ek4.metric(
+            kpis_e.get("kpi_4_titulo", "% Margen Operativo"),
+            kpis_e["margen_operativo"],
+            kpis_e.get("margen_sub", "Modelo PBI SRI Pro"),
+        )
 
         # Rejilla espaciosa de 3 filas × 2 columnas (gap="large", height=480, cero solapamientos)
         figs_e = pack_elite["figuras"]
@@ -2463,8 +2578,13 @@ with st.container(border=True):
             "MarketWatch × AI Studio — Human Prime"
         )
     with pdf_c2:
+        lbl_btn_pdf_dossier = (
+            f"📄 Generar PDF de esta Consulta (4 Páginas) · {cruce_titulo_activo}"
+            if cruce_titulo_activo
+            else "📄 Generar / Descargar PDF Ejecutivo (4 Páginas)"
+        )
         if st.button(
-            "📄 Generar / Descargar PDF Ejecutivo (4 Páginas)",
+            lbl_btn_pdf_dossier,
             type="primary",
             width="stretch",
             key="btn_generar_pdf_3p_dossier",
@@ -2479,10 +2599,13 @@ with st.container(border=True):
                             filtros_corte=st.session_state.pbi_filtros_sync or {},
                             radar_dir=RADAR_DIR_ABS,
                             output_path=PDF_EXPORT_ABS,
+                            consulta_activa=consulta_activa,
+                            usar_llm_contexto=True,
                         )
                         st.session_state["pdf_ejecutivo_bytes"] = res_pdf_d["pdf_bytes"]
                         st.session_state["pdf_ejecutivo_path"] = res_pdf_d["pdf_path"]
                         st.session_state["pdf_ejecutivo_pages"] = res_pdf_d["pages"]
+                        st.session_state["pdf_query_hash"] = q_hash_activo
                         st.success(
                             f"PDF listo ({res_pdf_d['pages']} páginas exactas · "
                             f"{res_pdf_d['size_bytes'] / 1024:.1f} KB)."
@@ -2520,7 +2643,9 @@ with st.container(border=True):
 
     st.divider()
 
-    mat_obj = estado_radar.get("matriz_estrategica") if isinstance(estado_radar, dict) else None
+    mat_obj = matriz_contextual_ui if matriz_contextual_ui is not None else (
+        estado_radar.get("matriz_estrategica") if isinstance(estado_radar, dict) else None
+    )
     if mat_obj is None:
         st.error(
             f"No se pudo cargar `04_matriz_estrategica.json` desde {RADAR_DIR_ABS}. "

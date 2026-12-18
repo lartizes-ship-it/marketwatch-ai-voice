@@ -311,6 +311,345 @@ def obtener_macrosectores_reales() -> list[str]:
     return [r["actividad"] for r in resumen_macrosectores_polars(top_n=25)]
 
 
+def _norm_sin_tildes(texto: Any) -> str:
+    import unicodedata
+
+    return "".join(
+        ch for ch in unicodedata.normalize("NFKD", str(texto or "").lower()) if not unicodedata.combining(ch)
+    ).strip()
+
+
+def resumen_subsectores_por_macrosector_polars(
+    macrosector: str,
+    top_n: int = 10,
+) -> list[dict[str, Any]]:
+    """
+    Extrae del catálogo oficial SRI (`DimCIIU[Nivel4_Descripcion]`) los subsectores reales
+    pertenecientes al macrosector especificado (drill-down determinista sin datos sintéticos).
+    """
+    df = cargar_catalogo_ciiu_polars()
+    if df.is_empty() or "actividad" not in df.columns or not str(macrosector or "").strip():
+        return []
+
+    objetivo_alias = _norm_sin_tildes(alias_ciiu_corto(macrosector))
+    objetivo_raw = _norm_sin_tildes(macrosector)
+
+    actividades_match: list[str] = []
+    for act in df["actividad"].drop_nulls().unique().to_list():
+        act_str = str(act)
+        act_alias = _norm_sin_tildes(alias_ciiu_corto(act_str))
+        act_norm = _norm_sin_tildes(act_str)
+        if (
+            act_alias == objetivo_alias
+            or (len(objetivo_alias) >= 5 and objetivo_alias in act_alias)
+            or (len(objetivo_raw) >= 5 and (objetivo_raw in act_norm or act_norm in objetivo_raw))
+        ):
+            actividades_match.append(act_str)
+
+    if not actividades_match:
+        return []
+
+    sub = df.filter(pl.col("actividad").is_in(actividades_match))
+    if sub.is_empty():
+        return []
+
+    col_sub = "nivel_4" if sub["nivel_4"].n_unique() >= 4 else ("nivel_5" if sub["nivel_5"].n_unique() >= 2 else "nivel_4")
+    agg = (
+        sub.filter(pl.col(col_sub).is_not_null() & (pl.col(col_sub) != "Sin Info"))
+        .group_by(col_sub)
+        .agg(
+            pl.col("total_referencial").sum().alias("total_usd"),
+            pl.col("sociedades").sum().alias("sociedades_usd"),
+            pl.col("personas_naturales").sum().alias("personas_naturales_usd"),
+            pl.col("ciiu").n_unique().alias("codigos_ciiu"),
+        )
+        .sort("total_usd", descending=True)
+    )
+    if agg.is_empty():
+        return []
+
+    tot_sec = float(agg["total_usd"].sum() or 1.0)
+    agg = agg.with_columns(
+        ((pl.col("total_usd") / tot_sec) * 100.0).round(2).alias("participacion_pct"),
+        (
+            (pl.col("sociedades_usd") / pl.when(pl.col("total_usd") > 0).then(pl.col("total_usd")).otherwise(1.0))
+            * 100.0
+        )
+        .round(1)
+        .alias("peso_sociedades_pct"),
+    )
+    salida: list[dict[str, Any]] = []
+    for r in agg.head(top_n).iter_rows(named=True):
+        salida.append(
+            {
+                "subsector": str(r[col_sub]).rstrip("."),
+                "macrosector": alias_ciiu_corto(actividades_match[0]),
+                "actividad_completa": actividades_match[0],
+                "total_usd": float(r["total_usd"] or 0.0),
+                "sociedades_usd": float(r["sociedades_usd"] or 0.0),
+                "personas_naturales_usd": float(r["personas_naturales_usd"] or 0.0),
+                "participacion_pct": float(r["participacion_pct"] or 0.0),
+                "peso_sociedades_pct": float(r["peso_sociedades_pct"] or 0.0),
+                "codigos_ciiu": int(r["codigos_ciiu"] or 0),
+            }
+        )
+    return salida
+
+
+def detectar_unidad_metrica(
+    df_cruce: Any = None,
+    col_val: Optional[str] = None,
+    pregunta: str = "",
+) -> str:
+    """
+    Detector determinista de unidad métrica del cruce activo:
+      - 'PCT': variaciones %, márgenes %, tasas, participación %, brechas.
+      - 'RATIO': índices, ratios, coeficientes, multiplicadores.
+      - 'CONTEO': conteos de empresas, RUCs, contribuyentes, cantidad.
+      - 'USD_M': montos monetarios >= 1,000,000 USD.
+      - 'USD': montos monetarios < 1,000,000 USD.
+    """
+    import pandas as pd
+
+    col_norm = _norm_sin_tildes(col_val or "")
+    preg_norm = _norm_sin_tildes(pregunta or "")
+
+    vals: list[float] = []
+    if df_cruce is not None:
+        try:
+            if isinstance(df_cruce, pl.DataFrame):
+                cols_num = [c for c, dt in zip(df_cruce.columns, df_cruce.dtypes) if dt.is_numeric()]
+                c_use = col_val if (col_val and col_val in df_cruce.columns) else (cols_num[0] if cols_num else None)
+                if c_use:
+                    col_norm = _norm_sin_tildes(c_use)
+                    vals = [float(x) for x in df_cruce[c_use].drop_nulls().to_list() if isinstance(x, (int, float))]
+            elif isinstance(df_cruce, pd.DataFrame) and not df_cruce.empty:
+                cols_num = [c for c in df_cruce.columns if pd.api.types.is_numeric_dtype(df_cruce[c]) and not pd.api.types.is_bool_dtype(df_cruce[c])]
+                c_use = col_val if (col_val and col_val in df_cruce.columns) else (cols_num[0] if cols_num else None)
+                if c_use:
+                    col_norm = _norm_sin_tildes(c_use)
+                    ser = pd.to_numeric(df_cruce[c_use], errors="coerce").dropna()
+                    vals = [float(x) for x in ser.tolist()]
+        except Exception:
+            vals = []
+
+    tokens_pct = ("%", "pct", "porcent", "margen", "var", "dif ", "crec", "tasa", "brecha", "participa", "yo y", "yoy", "lytd")
+    tokens_ratio = ("ratio", "indice", "coeficiente", "multiplicador", "rotacion", "eficiencia", "score")
+    tokens_conteo = ("conteo", "cantidad", "numero", "nro", "empresas", "contribuyentes", "rucs", "clientes", "transacciones")
+
+    if any(t in col_norm for t in tokens_pct):
+        return "PCT"
+    if any(t in col_norm for t in tokens_ratio):
+        return "RATIO"
+    if any(t in col_norm for t in tokens_conteo) and not any(m in col_norm for m in ("monto", "venta", "compra", "usd")):
+        return "CONTEO"
+
+    max_abs = max((abs(v) for v in vals), default=0.0)
+    hay_negativos = any(v < 0 for v in vals)
+
+    # Si los valores son pequeños/decimales y la pregunta pide variación/margen/tasa/porcentaje
+    if max_abs <= 250.0 and any(t in preg_norm for t in ("%", "porcentaje", "variacion", "margen", "tasa", "crecimiento", "participacion", "brecha", "dif %")):
+        if not any(m in col_norm for m in ("usd", "dolar", "millon")):
+            return "PCT"
+    if max_abs <= 100.0 and any(t in preg_norm for t in tokens_ratio):
+        return "RATIO"
+    if max_abs <= 1.5 and vals and (hay_negativos or "promedio nacional" in preg_norm):
+        return "PCT"
+
+    if max_abs >= 1_000_000.0:
+        return "USD_M"
+    return "USD"
+
+
+def formatear_valor_unidad(valor: float, unidad: str, incluir_signo: bool = False) -> str:
+    """Formatea un valor respetando estrictamente su unidad real (NUNCA `$` en porcentajes/ratios/conteos)."""
+    v = float(valor or 0.0)
+    if abs(v) < 1e-9:
+        v = 0.0
+    signo = "+" if (incluir_signo and v > 0) else ""
+    if unidad == "PCT":
+        return f"{signo}{v:,.1f}%"
+    if unidad == "RATIO":
+        return f"{signo}{v:,.2f}x"
+    if unidad == "CONTEO":
+        return f"{signo}{v:,.0f}"
+    if unidad == "USD_M":
+        return f"{signo}${v:,.1f} M"
+    return f"{signo}${v:,.2f}"
+
+
+def extraer_filtros_desde_consulta(
+    pregunta: str = "",
+    df_cruce: Any = None,
+    filtros_base: Optional[dict[str, Any]] = None,
+) -> dict[str, Any]:
+    """
+    Infiere de forma determinista el diccionario canónico `filtros_detectados` para una consulta:
+      `macrosector`, `territorio`, `operacion`, `periodo`, `empresa`.
+    """
+    import re
+
+    fb = dict(filtros_base or {})
+    preg_norm = _norm_sin_tildes(pregunta)
+
+    # 1. Macrosector CIIU (desde filtros_base, pregunta o filas del df_cruce)
+    macrosector = ""
+    if fb.get("macrosector"):
+        macrosector = alias_ciiu_corto(str(fb["macrosector"]))
+    elif fb.get("sectores_ciiu_n1"):
+        s_list = fb["sectores_ciiu_n1"]
+        if isinstance(s_list, list) and s_list:
+            macrosector = alias_ciiu_corto(str(s_list[0]))
+        elif isinstance(s_list, str) and s_list.strip():
+            macrosector = alias_ciiu_corto(s_list)
+
+    if not macrosector:
+        alias_busqueda = [
+            ("finanzas y seguros", "Finanzas y Seguros"),
+            ("financieras y de seguros", "Finanzas y Seguros"),
+            ("sector financiero", "Finanzas y Seguros"),
+            ("banca y seguros", "Finanzas y Seguros"),
+            ("comercio mayor/menor", "Comercio Mayor/Menor"),
+            ("comercio al por mayor", "Comercio Mayor/Menor"),
+            ("industrias manufactureras", "Industria Manufacturera"),
+            ("manufactura", "Industria Manufacturera"),
+            ("agropecuario", "Agropecuario y Pesca"),
+            ("agricultura", "Agropecuario y Pesca"),
+            ("construccion", "Construcción"),
+            ("transporte y almacenamiento", "Transporte y Logística"),
+            ("transporte y logistica", "Transporte y Logística"),
+            ("minas y canteras", "Minas y Canteras"),
+            ("mineria", "Minas y Canteras"),
+            ("salud humana", "Salud Humana"),
+            ("servicios profesionales", "Servicios Profesionales"),
+            ("informacion y comunicacion", "Información y Com."),
+            ("electricidad", "Electricidad y Gas"),
+            ("alojamiento", "Alojamiento y Comidas"),
+            ("inmobiliarias", "Inmobiliarias"),
+            ("ensenanza", "Enseñanza"),
+        ]
+        for clave, alias_ok in alias_busqueda:
+            if clave in preg_norm:
+                macrosector = alias_ok
+                break
+
+    if not macrosector and df_cruce is not None:
+        try:
+            cols = list(df_cruce.columns)
+            for c in cols:
+                vals_c = [str(v) for v in (df_cruce[c].to_list() if hasattr(df_cruce[c], "to_list") else df_cruce[c].tolist())[:10]]
+                for v in vals_c:
+                    al = alias_ciiu_corto(v)
+                    if al != str(v).strip().rstrip(".") and al != "Sector CIIU":
+                        macrosector = al
+                        break
+                    v_norm = _norm_sin_tildes(v)
+                    if "finanzas y seguros" in v_norm or "financier" in v_norm:
+                        macrosector = "Finanzas y Seguros"
+                        break
+                if macrosector:
+                    break
+        except Exception:
+            pass
+
+    # 2. Territorio (Provincia / Cantón)
+    territorio = str(fb.get("territorio") or "").strip()
+    if not territorio:
+        provs = fb.get("provincias") or []
+        cants = fb.get("cantones") or []
+        partes_t = [str(x) for x in (provs if isinstance(provs, list) else [provs]) if str(x).strip()]
+        partes_t += [str(x) for x in (cants if isinstance(cants, list) else [cants]) if str(x).strip()]
+        if partes_t:
+            territorio = ", ".join(dict.fromkeys(partes_t))
+    if not territorio:
+        encontrados_t: list[str] = []
+        ciudades_map = {
+            "quito": "Quito (Pichincha)",
+            "guayaquil": "Guayaquil (Guayas)",
+            "cuenca": "Cuenca (Azuay)",
+            "manta": "Manta (Manabí)",
+            "ambato": "Ambato (Tungurahua)",
+            "machala": "Machala (El Oro)",
+        }
+        for tok, etq in ciudades_map.items():
+            if tok in preg_norm:
+                encontrados_t.append(etq)
+        for p in PROVINCIAS_PRINCIPALES_EC:
+            if _norm_sin_tildes(p) in preg_norm and not any(p in e for e in encontrados_t):
+                encontrados_t.append(p)
+        territorio = ", ".join(encontrados_t) if encontrados_t else "Nacional (Ecuador · SRI)"
+
+    # 3. Operación
+    operacion = str(fb.get("operacion") or "").strip()
+    if not operacion:
+        if "exportacion" in preg_norm:
+            operacion = "Total Exportaciones"
+        elif "importacion" in preg_norm:
+            operacion = "Total Importaciones"
+        elif "compra" in preg_norm and "venta" not in preg_norm:
+            operacion = "Total Compras"
+        elif "margen" in preg_norm:
+            operacion = "% Margen Operativo"
+        elif "variacion" in preg_norm or "crecimiento" in preg_norm:
+            operacion = "Variación % (Ult12 Ms)"
+        else:
+            operacion = "Total Ventas"
+
+    # 4. Período
+    periodo = str(fb.get("periodo") or "").strip()
+    if not periodo:
+        anios = fb.get("anios") or []
+        if isinstance(anios, list) and anios:
+            periodo = ", ".join(str(a) for a in anios)
+        else:
+            anios_preg = sorted(set(re.findall(r"\b(202[0-9])\b", str(pregunta or ""))))
+            if anios_preg:
+                periodo = "–".join([anios_preg[0], anios_preg[-1]]) if len(anios_preg) > 1 else anios_preg[0]
+            elif "12" in preg_norm or "ult12" in preg_norm:
+                periodo = "Últimos 12 Meses (Ult12 Ms)"
+            elif "ytd" in preg_norm:
+                periodo = "YTD vs. LYTD"
+            else:
+                periodo = "Corte Activo (2025–2026)"
+
+    # 5. Empresa
+    empresa = str(fb.get("empresa") or "").strip()
+    if not empresa and df_cruce is not None:
+        try:
+            for c in df_cruce.columns:
+                if "empresa" in str(c).lower() or "ruc" in str(c).lower():
+                    n_emp = len(df_cruce)
+                    empresa = f"Corte Empresas ({n_emp} firmas)"
+                    break
+        except Exception:
+            pass
+
+    return {
+        "macrosector": macrosector or "Consolidado Multisectorial",
+        "territorio": territorio,
+        "operacion": operacion,
+        "periodo": periodo,
+        "empresa": empresa or "Todas las Empresas (SRI)",
+        "anios": fb.get("anios") or [],
+        "provincias": fb.get("provincias") or [],
+        "cantones": fb.get("cantones") or [],
+        "sectores_ciiu_n1": [macrosector] if macrosector else (fb.get("sectores_ciiu_n1") or []),
+    }
+
+
+def calcular_query_hash(
+    pregunta_exacta: str,
+    filtros_detectados: dict[str, Any],
+    df_cruce: Any = None,
+) -> str:
+    """SHA-256 canónico de `(pregunta_exacta + str(filtros_detectados) + str(df_cruce.shape))`."""
+    import hashlib
+
+    shape_str = str(getattr(df_cruce, "shape", (0, 0)))
+    base = f"{str(pregunta_exacta or '').strip()}|{str(filtros_detectados)}|{shape_str}"
+    return hashlib.sha256(base.encode("utf-8")).hexdigest()
+
+
 def crear_cliente_gemini() -> tuple[Optional[Any], str]:
     """Inicializa google.genai.Client usando GEMINI_API_KEY sin exponer secretos."""
     env_file = BASE_DIR / ".env"

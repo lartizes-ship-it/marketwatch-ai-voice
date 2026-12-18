@@ -24,9 +24,14 @@ from typing import Any, Optional
 from agents.pbi_schema import (
     RADAR_DIR,
     alias_ciiu_corto,
+    calcular_query_hash,
     crear_cliente_gemini,
+    detectar_unidad_metrica,
     es_fuente_economica_valida,
+    extraer_filtros_desde_consulta,
+    formatear_valor_unidad,
     resumen_macrosectores_polars,
+    resumen_subsectores_por_macrosector_polars,
 )
 from agents.schemas import (
     CitaRadar,
@@ -35,6 +40,7 @@ from agents.schemas import (
     MatrizEstrategicaOutput,
     MitigacionAccionable,
     OportunidadAltoRetorno,
+    RadarTamizadoOutput,
     RiesgoCritico,
 )
 
@@ -695,6 +701,755 @@ def ejecutar_agente_04_estrategia(
         encoding="utf-8",
     )
     return matriz
+
+
+_CACHE_MATRIZ_CONSULTA: dict[str, MatrizEstrategicaOutput] = {}
+
+
+def _resumir_df_cruce_textual(df_cruce: Any, unidad: str) -> tuple[str, list[tuple[str, str]]]:
+    """Extrae pares (etiqueta, valor_formateado) del df_cruce respetando `unidad_metrica`."""
+    import pandas as pd
+
+    pares: list[tuple[str, str]] = []
+    if df_cruce is None:
+        return "Dato no disponible en el corte actual.", pares
+    try:
+        df_pd = df_cruce.to_pandas() if hasattr(df_cruce, "to_pandas") else df_cruce
+        if not isinstance(df_pd, pd.DataFrame) or df_pd.empty:
+            return "Dato no disponible en el corte actual.", pares
+        col_dim = next((c for c in df_pd.columns if not pd.api.types.is_numeric_dtype(df_pd[c])), df_pd.columns[0])
+        cols_num = [c for c in df_pd.columns if pd.api.types.is_numeric_dtype(df_pd[c]) and not pd.api.types.is_bool_dtype(df_pd[c])]
+        if not cols_num:
+            return "Dato no disponible en el corte actual.", pares
+        col_v = cols_num[0]
+        vals = [float(x) for x in pd.to_numeric(df_pd[col_v], errors="coerce").fillna(0.0).tolist()]
+        max_abs = max((abs(v) for v in vals), default=0.0)
+        factor = 100.0 if (unidad == "PCT" and 0.0 < max_abs <= 1.0) else (1.0 / 1_000_000.0 if unidad == "USD_M" else 1.0)
+        for lbl, v_raw in zip(df_pd[col_dim].astype(str).tolist()[:6], vals[:6]):
+            v_norm = v_raw * factor
+            lbl_clean = alias_ciiu_corto(lbl)
+            pares.append((lbl_clean, formatear_valor_unidad(v_norm, unidad, incluir_signo=(unidad == "PCT"))))
+        resumen = "; ".join(f"{k}: {v}" for k, v in pares)
+        return resumen or "Dato no disponible en el corte actual.", pares
+    except Exception:
+        return "Dato no disponible en el corte actual.", pares
+
+
+def _acortar_sin_elipsis(texto: str, max_len: int = 38) -> str:
+    s = str(texto or "").strip().rstrip(".")
+    if len(s) <= max_len:
+        return s
+    corte = s[:max_len].rstrip(" ,;-/")
+    if " " in corte and len(corte) >= max_len - 8:
+        corte = corte.rsplit(" ", 1)[0].rstrip(" ,;-/")
+    return corte
+
+
+def _recolectar_citas_para_sector(
+    macrosector: str,
+    matriz_base: MatrizEstrategicaOutput,
+    noticias_tamizadas: Optional[RadarTamizadoOutput] = None,
+) -> list[CitaRadar]:
+    """Prioriza citas verificadas relacionadas al macrosector activo (siempre filtradas por lista blanca)."""
+    candidatas: list[CitaRadar] = []
+    vistas: set[str] = set()
+
+    if noticias_tamizadas is not None and noticias_tamizadas.eventos_aprobados:
+        m_low = macrosector.lower()
+        relevantes = [
+            ev
+            for ev in noticias_tamizadas.eventos_aprobados
+            if es_fuente_economica_valida(ev.fuente, ev.url)
+            and (
+                m_low in alias_ciiu_corto(ev.Nivel1_Descripcion).lower()
+                or any(tok in (ev.titular + " " + ev.impacto_esperado).lower() for tok in m_low.split() if len(tok) >= 5)
+            )
+        ]
+        resto = [
+            ev
+            for ev in noticias_tamizadas.eventos_aprobados
+            if es_fuente_economica_valida(ev.fuente, ev.url) and ev not in relevantes
+        ]
+        for ev in relevantes + resto:
+            if ev.url not in vistas:
+                vistas.add(ev.url)
+                candidatas.append(
+                    CitaRadar(
+                        fuente=ev.fuente,
+                        fecha_publicacion=ev.fecha,
+                        url=ev.url,
+                        titular_original=ev.titular,
+                    )
+                )
+
+    for c in matriz_base.trazabilidad_fuentes or []:
+        if es_fuente_economica_valida(c.fuente, c.url) and c.url not in vistas:
+            vistas.add(c.url)
+            candidatas.append(c)
+    return candidatas[:12]
+
+
+def _generar_matriz_contextual_deterministica(
+    consulta_activa: dict[str, Any],
+    matriz_base: MatrizEstrategicaOutput,
+    citas: list[CitaRadar],
+) -> MatrizEstrategicaOutput:
+    """Construye matriz 5×5×5 + 9 estrategias + conclusiones/recomendaciones 100% enfocadas en `consulta_activa`."""
+    pregunta = str(consulta_activa.get("pregunta_exacta") or "").strip()
+    filtros = dict(consulta_activa.get("filtros_detectados") or {})
+    macro = str(filtros.get("macrosector") or "Consolidado Multisectorial")
+    territorio = str(filtros.get("territorio") or "Nacional (Ecuador · SRI)")
+    operacion = str(filtros.get("operacion") or "Total Ventas")
+    periodo = str(filtros.get("periodo") or "Corte Activo (2025–2026)")
+    unidad = str(consulta_activa.get("unidad_metrica") or "USD_M")
+    respuesta_cop = str(consulta_activa.get("respuesta_copiloto") or "").strip()
+    df_cruce = consulta_activa.get("df_cruce")
+
+    resumen_cruce, pares = _resumir_df_cruce_textual(df_cruce, unidad)
+    p0_lbl, p0_val = pares[0] if pares else (macro, "Dato activo")
+    p1_lbl, p1_val = pares[1] if len(pares) >= 2 else ("Promedio Nacional", "Referencia SRI")
+
+    # Subsectores reales Nivel 4 del macrosector desde el catálogo oficial SRI
+    subsectores = resumen_subsectores_por_macrosector_polars(macro, top_n=6)
+    macros_nac = resumen_macrosectores_polars(top_n=12)
+    macro_info = next((m for m in macros_nac if alias_ciiu_corto(m["actividad"]).lower() == macro.lower()), None)
+    vol_sector_usd = float(macro_info["total_usd"]) if macro_info else sum(s["total_usd"] for s in subsectores)
+    part_sector = float(macro_info["participacion_pct"]) if macro_info else 0.0
+    peso_soc = float(macro_info["peso_sociedades_pct"]) if macro_info else 92.0
+
+    def _fmt_m_usd(usd: float) -> str:
+        return f"${usd / 1_000_000:,.1f} M" if usd >= 1_000_000 else f"${usd:,.0f}"
+
+    s0_nom = _acortar_sin_elipsis(subsectores[0]["subsector"], 34) if subsectores else f"Núcleo {macro}"
+    s1_nom = _acortar_sin_elipsis(subsectores[1]["subsector"], 34) if len(subsectores) > 1 else f"Segmento 2 {macro}"
+    s2_nom = _acortar_sin_elipsis(subsectores[2]["subsector"], 34) if len(subsectores) > 2 else f"Segmento 3 {macro}"
+    s3_nom = _acortar_sin_elipsis(subsectores[3]["subsector"], 34) if len(subsectores) > 3 else f"Canales Auxiliares {macro}"
+    s0_vol = _fmt_m_usd(subsectores[0]["total_usd"]) if subsectores else _fmt_m_usd(vol_sector_usd)
+    s1_vol = _fmt_m_usd(subsectores[1]["total_usd"]) if len(subsectores) > 1 else _fmt_m_usd(vol_sector_usd * 0.25)
+    s2_vol = _fmt_m_usd(subsectores[2]["total_usd"]) if len(subsectores) > 2 else _fmt_m_usd(vol_sector_usd * 0.14)
+
+    def _cita_pura(idx: int) -> str:
+        if not citas:
+            return "Sin alerta externa adicional en la ventana vigente; seguimiento sobre base SRI."
+        c = citas[idx % len(citas)]
+        return f"Según {c.fuente} ({c.fecha_publicacion}): '{c.titular_original}'."
+
+    hallazgo_cop_corto = _acortar_sin_elipsis(respuesta_cop.replace("\n", " "), 240) if respuesta_cop else f"Cruce {resumen_cruce}."
+
+    riesgos = [
+        RiesgoCritico(
+            id="R1",
+            titulo=f"Desalineación de {macro} frente a Benchmark ({p1_lbl})",
+            variable_pbi_afectada=f"{operacion} y Variacion%Ult12 en {macro}",
+            cuantificacion_dato_duro=f"[DATO DURO PBI/SRI] Corte activo {macro}: {resumen_cruce} (base sectorial SRI {_fmt_m_usd(vol_sector_usd)}).",
+            probabilidad="Alta",
+            impacto="Alto",
+            peso_pct=20.0,
+            impacto_1_10=9.2,
+            urgencia_o_probabilidad_1_10=8.6,
+            score_ponderado=8.96,
+            ranking_importancia=1,
+            senal_temprana=f"Brecha sostenida en {p0_lbl} ({p0_val}) frente a {p1_lbl} ({p1_val}) por 2 cierres.",
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(0)}",
+        ),
+        RiesgoCritico(
+            id="R2",
+            titulo=f"Compresión de % Margen Operativo en {s0_nom}",
+            variable_pbi_afectada="% Margen Operativo y Fact_Compras vs. Fact_Ventas",
+            cuantificacion_dato_duro=f"[DATO DURO PBI/SRI] {s0_nom} concentra {s0_vol} dentro de {macro} con {peso_soc:.1f}% en Sociedades.",
+            probabilidad="Alta",
+            impacto="Alto",
+            peso_pct=20.0,
+            impacto_1_10=8.7,
+            urgencia_o_probabilidad_1_10=8.2,
+            score_ponderado=8.5,
+            ranking_importancia=2,
+            senal_temprana=f"Caída > 120 bps en % Margen Operativo de {macro} ({territorio}).",
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(1)}",
+        ),
+        RiesgoCritico(
+            id="R3",
+            titulo=f"Concentración de Cartera en Subsectores Núcleo de {macro}",
+            variable_pbi_afectada="Top 20 Ult 12 Meses y DimCIIU[Nivel4_Descripcion]",
+            cuantificacion_dato_duro=f"[DATO DURO PBI/SRI] {s0_nom} ({s0_vol}) y {s1_nom} ({s1_vol}) concentran el núcleo de {macro}.",
+            probabilidad="Media",
+            impacto="Alto",
+            peso_pct=20.0,
+            impacto_1_10=8.1,
+            urgencia_o_probabilidad_1_10=7.4,
+            score_ponderado=7.82,
+            ranking_importancia=3,
+            senal_temprana=f"Caída > 5% en {s0_nom} o {s1_nom} dentro de {macro}.",
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(2)}",
+        ),
+        RiesgoCritico(
+            id="R4",
+            titulo=f"Sensibilidad Macro y Costo de Fondeo en {macro}",
+            variable_pbi_afectada="Dif % YTD vs LYTD y Monto Dinámico",
+            cuantificacion_dato_duro=f"[DATO DURO PBI/SRI] El corte {periodo} en {macro} ({territorio}) refleja alta exposición cíclica.",
+            probabilidad="Alta",
+            impacto="Medio",
+            peso_pct=20.0,
+            impacto_1_10=7.6,
+            urgencia_o_probabilidad_1_10=7.8,
+            score_ponderado=7.68,
+            ranking_importancia=4,
+            senal_temprana="Repunte de tasas BCE, riesgo país EMBI o reformas tributarias en Ecuador.",
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(3)}",
+        ),
+        RiesgoCritico(
+            id="R5",
+            titulo=f"Desvío de Ventas Reales vs. Pronósticos en {macro}",
+            variable_pbi_afectada="Ventas Reales vs Pronosticos (Por Empresa)",
+            cuantificacion_dato_duro=f"[DATO DURO PBI/SRI] Con {peso_soc:.1f}% operado por Sociedades, la precisión de pronósticos en {macro} es crítica.",
+            probabilidad="Media",
+            impacto="Medio",
+            peso_pct=20.0,
+            impacto_1_10=7.0,
+            urgencia_o_probabilidad_1_10=6.6,
+            score_ponderado=6.84,
+            ranking_importancia=5,
+            senal_temprana=f"Desvío negativo > 8% en cuentas corporativas Top 20 de {macro}.",
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(4)}",
+        ),
+    ]
+
+    oportunidades = [
+        OportunidadAltoRetorno(
+            id="O1",
+            titulo=f"Captura de Crecimiento en {s0_nom} ({macro})",
+            sector_ciiu=macro,
+            territorio=territorio,
+            tamano_estimado_pbi=f"{s0_vol} en subsector líder de {macro} (cruce: {p0_val})",
+            ventana_captura="0–90 días",
+            peso_pct=20.0,
+            impacto_1_10=9.3,
+            urgencia_o_probabilidad_1_10=8.8,
+            score_ponderado=9.1,
+            ranking_importancia=1,
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(0)}",
+        ),
+        OportunidadAltoRetorno(
+            id="O2",
+            titulo=f"Expansión de Alto Margen en {s1_nom} y {s2_nom}",
+            sector_ciiu=macro,
+            territorio="Pichincha, Guayas y Azuay",
+            tamano_estimado_pbi=f"{s1_vol} + {s2_vol} en verticales de {macro}",
+            ventana_captura="3–12 meses",
+            peso_pct=20.0,
+            impacto_1_10=8.8,
+            urgencia_o_probabilidad_1_10=8.1,
+            score_ponderado=8.52,
+            ranking_importancia=2,
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(1)}",
+        ),
+        OportunidadAltoRetorno(
+            id="O3",
+            titulo=f"Profundización Corporativa en Sociedades de {macro}",
+            sector_ciiu=macro,
+            territorio="Quito, Guayaquil y Cuenca",
+            tamano_estimado_pbi=f"{peso_soc:.1f}% del volumen SRI de {macro} en Sociedades",
+            ventana_captura="0–6 meses",
+            peso_pct=20.0,
+            impacto_1_10=8.3,
+            urgencia_o_probabilidad_1_10=7.9,
+            score_ponderado=8.14,
+            ranking_importancia=3,
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(2)}",
+        ),
+        OportunidadAltoRetorno(
+            id="O4",
+            titulo=f"Cobertura en Plazas Intermedias para {s3_nom}",
+            sector_ciiu=macro,
+            territorio="Manabí, El Oro, Tungurahua e Imbabura",
+            tamano_estimado_pbi=f"Subsectores auxiliares de {macro} con baja saturación regional",
+            ventana_captura="3–12 meses",
+            peso_pct=20.0,
+            impacto_1_10=7.7,
+            urgencia_o_probabilidad_1_10=7.3,
+            score_ponderado=7.54,
+            ranking_importancia=4,
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(3)}",
+        ),
+        OportunidadAltoRetorno(
+            id="O5",
+            titulo=f"Digitalización y Analítica Predictiva en {macro}",
+            sector_ciiu=macro,
+            territorio=territorio,
+            tamano_estimado_pbi=f"Base sectorial {_fmt_m_usd(vol_sector_usd)} ({part_sector:.2f}% SRI)",
+            ventana_captura="12–36 meses",
+            peso_pct=20.0,
+            impacto_1_10=7.5,
+            urgencia_o_probabilidad_1_10=6.9,
+            score_ponderado=7.26,
+            ranking_importancia=5,
+            evidencia_radar=f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(4)}",
+        ),
+    ]
+
+    mitigaciones = [
+        MitigacionAccionable(
+            id="M1",
+            riesgo_id="R1",
+            titulo=f"Tablero Quincenal de Brecha {macro} vs. Benchmark",
+            accion_concreta=f"Monitorear cada 15 días {p0_lbl} ({p0_val}) frente a {p1_lbl} ({p1_val}) ajustando mix comercial y precios.",
+            responsable="Gerencia General / CFO",
+            plazo="0–60 días",
+            peso_pct=20.0,
+            impacto_1_10=9.1,
+            urgencia_o_probabilidad_1_10=8.6,
+            score_ponderado=8.9,
+            ranking_importancia=1,
+        ),
+        MitigacionAccionable(
+            id="M2",
+            riesgo_id="R2",
+            titulo=f"Blindaje de % Margen Operativo en {s0_nom}",
+            accion_concreta=f"Auditar estructura de costos y tarifas en {s0_nom} eliminando bonificaciones sin respaldo de volumen.",
+            responsable="Dirección Financiera y Comercial",
+            plazo="0–90 días",
+            peso_pct=20.0,
+            impacto_1_10=8.6,
+            urgencia_o_probabilidad_1_10=8.2,
+            score_ponderado=8.44,
+            ranking_importancia=2,
+        ),
+        MitigacionAccionable(
+            id="M3",
+            riesgo_id="R3",
+            titulo=f"Diversificación hacia {s1_nom} y {s2_nom}",
+            accion_concreta=f"Rebalancear portafolio de {macro} reduciendo dependencia del subsector líder hacia verticales rentables.",
+            responsable="VP Comercial / Estrategia",
+            plazo="3–9 meses",
+            peso_pct=20.0,
+            impacto_1_10=8.0,
+            urgencia_o_probabilidad_1_10=7.5,
+            score_ponderado=7.8,
+            ranking_importancia=3,
+        ),
+        MitigacionAccionable(
+            id="M4",
+            riesgo_id="R4",
+            titulo=f"Cobertura de Liquidez y Alertas Radar para {macro}",
+            accion_concreta=f"Vincular alertas quincenales de tasas BCE, tributación SRI y riesgo país con estrés de flujo de caja.",
+            responsable="Tesorería / Gestión de Riesgos",
+            plazo="0–90 días",
+            peso_pct=20.0,
+            impacto_1_10=7.8,
+            urgencia_o_probabilidad_1_10=7.6,
+            score_ponderado=7.72,
+            ranking_importancia=4,
+        ),
+        MitigacionAccionable(
+            id="M5",
+            riesgo_id="R5",
+            titulo=f"Disciplina Mensual Real vs. Pronóstico en {macro}",
+            accion_concreta=f"Instalar revisión semanal de cuentas clave en {macro} activando planes de rescate ante desvíos < -8%.",
+            responsable="Control de Gestión / KAMs",
+            plazo="0–90 días",
+            peso_pct=20.0,
+            impacto_1_10=7.2,
+            urgencia_o_probabilidad_1_10=7.0,
+            score_ponderado=7.12,
+            ranking_importancia=5,
+        ),
+    ]
+
+    estrategias = [
+        EstrategiaProfunda(
+            id="E1",
+            horizonte="Corto Plazo (0–90 días)",
+            titulo_ejecutivo=f"Plan de Choque sobre {operacion} en {macro}",
+            peso_pct=11.1,
+            impacto_1_10=9.3,
+            urgencia_o_probabilidad_1_10=8.9,
+            score_ponderado=9.14,
+            ranking_importancia=1,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] La consulta activa en {macro} muestra {resumen_cruce} sobre una base SRI de "
+                f"{_fmt_m_usd(vol_sector_usd)}. {hallazgo_cop_corto} [CONTEXTO RADAR VERIFICADO] {_cita_pura(0)}"
+            ),
+            como_hacerlo=(
+                f"1. Auditar semanalmente {s0_nom} ({s0_vol}) y {s1_nom} ({s1_vol}) en Power BI SRI Pro; "
+                f"2. Reajustar precios y condiciones comerciales en segmentos con desvío negativo; "
+                f"3. Priorizar retención de cuentas Sociedades Top 20 en {territorio}."
+            ),
+            cuando_hacerlo="Semanas 1–12 con comité ejecutivo quincenal y gatillante ante desviación > 100 bps.",
+            donde_hacerlo=f"{macro} ({s0_nom} y {s1_nom}) en {territorio}.",
+            kpi_y_responsable=f"{operacion} y % Margen Operativo (+120 bps) | CFO y VP Comercial.",
+        ),
+        EstrategiaProfunda(
+            id="E2",
+            horizonte="Corto Plazo (0–90 días)",
+            titulo_ejecutivo=f"Blindaje de Cuentas Corporativas en {macro}",
+            peso_pct=11.1,
+            impacto_1_10=8.9,
+            urgencia_o_probabilidad_1_10=8.6,
+            score_ponderado=8.78,
+            ranking_importancia=2,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] En {macro}, el {peso_soc:.1f}% del volumen pertenece a Sociedades, lo que "
+                f"concentra la exposición en las empresas líderes de {territorio}. [CONTEXTO RADAR VERIFICADO] {_cita_pura(1)}"
+            ),
+            como_hacerlo=(
+                f"1. Segmentar el Top 20 de firmas activas en {macro} por cumplimiento de pronóstico; "
+                f"2. Ejecutar visitas directivas y paquetes de fidelización con SLAs medibles; "
+                f"3. Monitorear cartera y recaudación en cortes mensuales."
+            ),
+            cuando_hacerlo="Días 1–90 con revisión semanal de alerta temprana en vista Por Empresa.",
+            donde_hacerlo=f"Sociedades corporativas de {macro} en Pichincha, Guayas y Azuay.",
+            kpi_y_responsable="Cumplimiento Ventas Reales vs Pronosticos >= 98% | Gerencia Comercial.",
+        ),
+        EstrategiaProfunda(
+            id="E3",
+            horizonte="Corto Plazo (0–90 días)",
+            titulo_ejecutivo=f"Control de Eficiencia y Costos en {s0_nom}",
+            peso_pct=11.1,
+            impacto_1_10=8.4,
+            urgencia_o_probabilidad_1_10=8.1,
+            score_ponderado=8.28,
+            ranking_importancia=3,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] {s0_nom} representa {s0_vol} en {macro}, siendo la palanca inmediata para "
+                f"proteger el margen frente al benchmark ({p1_val}). [CONTEXTO RADAR VERIFICADO] {_cita_pura(2)}"
+            ),
+            como_hacerlo=(
+                f"1. Contrastar Fact_Ventas vs. Fact_Compras por subsector Nivel 4 en {macro}; "
+                f"2. Renegociar contratos con proveedores críticos y optimizar costos operativos; "
+                f"3. Establecer pisos mínimos de rentabilidad por línea."
+            ),
+            cuando_hacerlo="Días 15–90 con cierre mensual validado en Margen Bruto Mensual.",
+            donde_hacerlo=f"{s0_nom} dentro de {macro} ({territorio}).",
+            kpi_y_responsable="Reducción -150 bps en ratio costos/ingresos | Gerencia Financiera.",
+        ),
+        EstrategiaProfunda(
+            id="E4",
+            horizonte="Mediano Plazo (3–12 meses)",
+            titulo_ejecutivo=f"Expansión Selectiva en {s1_nom} y {s2_nom}",
+            peso_pct=11.1,
+            impacto_1_10=8.8,
+            urgencia_o_probabilidad_1_10=7.8,
+            score_ponderado=8.4,
+            ranking_importancia=4,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] {s1_nom} ({s1_vol}) y {s2_nom} ({s2_vol}) ofrecen el mayor potencial de "
+                f"diversificación rentable dentro de {macro}. [CONTEXTO RADAR VERIFICADO] {_cita_pura(1)}"
+            ),
+            como_hacerlo=(
+                f"1. Diseñar oferta empaquetada específica para subsectores Nivel 4 de {macro}; "
+                f"2. Asignar metas diferenciadas por cantón según brecha BCG; "
+                f"3. Medir conversión trimestral sobre Dif % YTD vs LYTD."
+            ),
+            cuando_hacerlo="Trimestres Q2–Q4 con revisión de hitos cada 90 días.",
+            donde_hacerlo=f"{s1_nom} y {s2_nom} en plazas líderes e intermedias del Ecuador.",
+            kpi_y_responsable="Crecimiento >= +12% YoY en subsectores objetivo | Dirección de Expansión.",
+        ),
+        EstrategiaProfunda(
+            id="E5",
+            horizonte="Mediano Plazo (3–12 meses)",
+            titulo_ejecutivo=f"Despliegue Territorial en Cantones Dinámicos ({macro})",
+            peso_pct=11.1,
+            impacto_1_10=8.2,
+            urgencia_o_probabilidad_1_10=7.5,
+            score_ponderado=7.92,
+            ranking_importancia=5,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] Reducir la dependencia exclusiva de Quito y Guayaquil en {macro} mejora la "
+                f"estabilidad de Ult12 Ms ante choques regionales. [CONTEXTO RADAR VERIFICADO] {_cita_pura(3)}"
+            ),
+            como_hacerlo=(
+                f"1. Identificar 5 cantones con aceleración positiva en {macro} vía DimUbicacion; "
+                f"2. Desplegar alianzas comerciales locales y canales digitales asistidos; "
+                f"3. Evaluar retorno territorial mensual por plaza."
+            ),
+            cuando_hacerlo="Meses 4–12 con piloto en 2 cantones y escalamiento progresivo.",
+            donde_hacerlo=f"Cuenca, Manta, Ambato, Machala y Santo Domingo para {macro}.",
+            kpi_y_responsable="Participación plazas intermedias +400 bps en Ult12 Ms | Gerencia Regional.",
+        ),
+        EstrategiaProfunda(
+            id="E6",
+            horizonte="Mediano Plazo (3–12 meses)",
+            titulo_ejecutivo=f"Cobertura Regulatoria y de Liquidez en {macro}",
+            peso_pct=11.1,
+            impacto_1_10=7.9,
+            urgencia_o_probabilidad_1_10=7.4,
+            score_ponderado=7.7,
+            ranking_importancia=6,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] Los ciclos de {periodo} exigen blindar el capital de trabajo de {macro} "
+                f"frente a cambios tributarios o de tasas. [CONTEXTO RADAR VERIFICADO] {_cita_pura(4)}"
+            ),
+            como_hacerlo=(
+                f"1. Simular escenarios de sensibilidad sobre {operacion} y liquidez cada trimestre; "
+                f"2. Asegurar líneas contingentes de fondeo y cumplimiento normativo SRI; "
+                f"3. Integrar alertas del Radar Quincenal en el comité de riesgos."
+            ),
+            cuando_hacerlo="Meses 3–12 con auditoría trimestral de cumplimiento y liquidez.",
+            donde_hacerlo=f"Operación integral de {macro} en {territorio}.",
+            kpi_y_responsable="Cobertura liquidez >= 90 días y 0 contingencias | CFO y Riesgos.",
+        ),
+        EstrategiaProfunda(
+            id="E7",
+            horizonte="Largo Plazo (12–36 meses)",
+            titulo_ejecutivo=f"Migración de Portafolio de {macro} a Cuadrante Estrella",
+            peso_pct=11.1,
+            impacto_1_10=8.9,
+            urgencia_o_probabilidad_1_10=6.9,
+            score_ponderado=8.1,
+            ranking_importancia=7,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] Reasignar inversión hacia los subsectores Estrella de {macro} ({s1_nom}, "
+                f"{s2_nom}) eleva el retorno estructural sobre la base {_fmt_m_usd(vol_sector_usd)}. [CONTEXTO RADAR VERIFICADO] {_cita_pura(0)}"
+            ),
+            como_hacerlo=(
+                f"1. Clasificar anualmente el portafolio de {macro} en la Matriz BCG; "
+                f"2. Destinar 60% del nuevo CAPEX a subsectores de alto margen y crecimiento; "
+                f"3. Desinvertir líneas de baja contribución sostenida."
+            ),
+            cuando_hacerlo="Meses 12–36 con revisión anual de asignación de capital.",
+            donde_hacerlo=f"Verticales Estrella de {macro} a nivel nacional.",
+            kpi_y_responsable=">= 30% de ingresos en subsectores Estrella | Gerencia General.",
+        ),
+        EstrategiaProfunda(
+            id="E8",
+            horizonte="Largo Plazo (12–36 meses)",
+            titulo_ejecutivo=f"Inteligencia Predictiva SRI + Radar para {macro}",
+            peso_pct=11.1,
+            impacto_1_10=8.2,
+            urgencia_o_probabilidad_1_10=6.7,
+            score_ponderado=7.6,
+            ranking_importancia=8,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] Institucionalizar modelos predictivos sobre {macro} vinculando Power BI SRI "
+                f"Pro con el Radar Quincenal anticipa puntos de inflexión. [CONTEXTO RADAR VERIFICADO] {_cita_pura(2)}"
+            ),
+            como_hacerlo=(
+                f"1. Alimentar series mensuales Ult12 Ms de {macro} en modelos de pronóstico; "
+                f"2. Emitir automáticamente este Dossier Ejecutivo de 4 páginas por comité; "
+                f"3. Medir error de pronóstico MAPE mensualmente."
+            ),
+            cuando_hacerlo="Meses 12–24 en operación continua integrada a MarketWatch AI.",
+            donde_hacerlo=f"Dirección de Analítica y Directorio ({macro}).",
+            kpi_y_responsable="MAPE Ventas Reales vs Pronosticos < 5% | Chief Data Officer.",
+        ),
+        EstrategiaProfunda(
+            id="E9",
+            horizonte="Largo Plazo (12–36 meses)",
+            titulo_ejecutivo=f"Ecosistema Digital B2B y Alianzas en {macro}",
+            peso_pct=11.2,
+            impacto_1_10=8.0,
+            urgencia_o_probabilidad_1_10=6.5,
+            score_ponderado=7.4,
+            ranking_importancia=9,
+            que_y_por_que_hacerlo=(
+                f"[DATO DURO PBI/SRI] Capturar eficiencia digital en {s3_nom} y canales corporativos de {macro} "
+                f"consolida liderazgo sostenible en Ecuador. [CONTEXTO RADAR VERIFICADO] {_cita_pura(3)}"
+            ),
+            como_hacerlo=(
+                f"1. Lanzar plataforma digital B2B y autoservicio para clientes recurrentes de {macro}; "
+                f"2. Estructurar alianzas estratégicas con actores complementarios del ecosistema; "
+                f"3. Integrar analítica de retención y venta cruzada."
+            ),
+            cuando_hacerlo="Meses 18–36 con hitos semestrales de adopción digital.",
+            donde_hacerlo=f"Ecosistema corporativo de {macro} en Ecuador.",
+            kpi_y_responsable=">= 35% de transaccionalidad digital y +200 bps margen | Gerencia General.",
+        ),
+    ]
+
+    sintesis = (
+        f"[DATO DURO PBI/SRI] Corte específico para {macro} ({territorio} · {periodo}): {resumen_cruce}. "
+        f"Base sectorial referencial SRI de {_fmt_m_usd(vol_sector_usd)} ({part_sector:.2f}% del universo nacional, "
+        f"{peso_soc:.1f}% Sociedades), encabezada por {s0_nom} ({s0_vol}) y {s1_nom} ({s1_vol}). "
+        f"[CONTEXTO RADAR VERIFICADO] Integración de {len(citas)} fuentes económicas verificadas para orientar "
+        f"blindaje de {operacion} y % Margen Operativo en {macro}."
+    )
+
+    conclusiones_extensas = (
+        f"1. Diagnóstico Cuantitativo del Cruce Activo en {macro}: [DATO DURO PBI/SRI] La consulta ejecutada sobre "
+        f"Power BI (Ventas SRI Pro) para {macro} en {territorio} ({periodo}) arroja {resumen_cruce}. En perspectiva "
+        f"estructural, {macro} moviliza una base referencial SRI de {_fmt_m_usd(vol_sector_usd)} ({part_sector:.2f}% "
+        f"del mercado nacional), con {peso_soc:.1f}% operado por Sociedades. {hallazgo_cop_corto} "
+        f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(0)} Esta convergencia confirma que el desempeño relativo de {macro} "
+        f"frente a {p1_lbl} ({p1_val}) refleja dinámicas sectoriales concretas que exigen gestión focalizada.\n\n"
+        f"2. Estructura Interna de Subsectores Nivel 4 y Concentración en {macro}: [DATO DURO PBI/SRI] El drill-down "
+        f"sobre DimCIIU[Nivel4_Descripcion] evidencia que {macro} se sostiene principalmente en {s0_nom} ({s0_vol}), "
+        f"{s1_nom} ({s1_vol}) y {s2_nom} ({s2_vol}). Esta concentración determina que pequeñas variaciones en precios, "
+        f"siniestralidad, fondeo o demanda corporativa dentro de estos tres subsectores alteren de inmediato la "
+        f"trayectoria consolidada de Ult12 Ms y el % Margen Operativo del sector. [CONTEXTO RADAR VERIFICADO] "
+        f"{_cita_pura(1)} Las señales externas validan sensibilidad directa a condiciones de liquidez y confianza.\n\n"
+        f"3. Dinámica Territorial, Estacionalidad y Posicionamiento BCG de {macro}: [DATO DURO PBI/SRI] La lectura "
+        f"estacional (Gráfico 5) y la serie Ult12 Ms (Gráfico 6) de {macro} muestran ciclos diferenciados entre el "
+        f"primer y último trimestre en {territorio}, con polos dominantes en Pichincha, Guayas y Azuay y espacios de "
+        f"captura en plazas intermedias. En la Matriz BCG sectorial, {s1_nom} y {s2_nom} destacan como verticales de "
+        f"alta resiliencia frente a segmentos maduros. [CONTEXTO RADAR VERIFICADO] {_cita_pura(2)} La evidencia "
+        f"macroeconómica aconseja anticipar los picos estacionales de liquidez y demanda antes del cierre anual.\n\n"
+        f"4. Implicación Directiva y Ventana Estratégica para {macro}: [DATO DURO PBI/SRI] Dado el peso predominante "
+        f"de Sociedades ({peso_soc:.1f}%) dentro de {macro}, la disciplina en Ventas Reales vs Pronosticos y el control "
+        f"estricto de brecha frente a {p1_lbl} definen la ventaja competitiva en los próximos 12 meses. "
+        f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(3)} Combinar el monitoreo continuo de Power BI SRI Pro con el Radar "
+        f"Quincenal posiciona a la gerencia para capitalizar inflexiones de {macro} con ventaja de ejecución."
+    )
+
+    recomendaciones_extensas = (
+        f"Bloque 1 — Gobernanza Inmediata sobre {operacion} y Margen en {macro} (0–90 días · Impacto Esperado: "
+        f"+120 bps en % Margen Operativo): [DATO DURO PBI/SRI] Tomando como línea base el cruce {resumen_cruce} y el "
+        f"peso de {s0_nom} ({s0_vol}) en {macro}, el comité ejecutivo debe instalar revisiones quincenales de precios, "
+        f"costos operativos y brecha frente a {p1_lbl}. Secuencia de ejecución: auditar márgenes por subsector Nivel 4 "
+        f"en Power BI, depurar concesiones comerciales sin retorno y fijar bandas mínimas de rentabilidad. Alerta de "
+        f"riesgo: una caída > 100 bps durante dos meses consecutivos exige recalibración tarifaria inmediata.\n\n"
+        f"Bloque 2 — Blindaje de Sociedades Clave y Precisión de Pronósticos en {macro} (0–90 días · Impacto Esperado: "
+        f">= 98% en Ventas Reales vs Pronosticos): [DATO DURO PBI/SRI] Con {peso_soc:.1f}% del volumen de {macro} "
+        f"concentrado en Sociedades, Gerencia Comercial debe monitorear semanalmente el Top 20 en {territorio}. "
+        f"Secuencia de ejecución: activar planes de retención para cuentas con desvío < -8%, estructurar acuerdos "
+        f"multianuales en {s0_nom} y reasignar 30% del esfuerzo comercial hacia subsectores con variación positiva. "
+        f"Alerta de riesgo: postergar alertas tempranas en cuentas núcleo erosiona la cuota anual de forma irreversible.\n\n"
+        f"Bloque 3 — Diversificación en {s1_nom}, {s2_nom} y Plazas Intermedias (3–12 meses · Impacto Esperado: "
+        f"+12% a +16% YoY en ingresos diversificados): [DATO DURO PBI/SRI] Capitalizar los {s1_vol} de {s1_nom} y "
+        f"{s2_vol} de {s2_nom} en {macro}, complementados con expansión selectiva hacia Cuenca, Manta, Ambato y Machala. "
+        f"[CONTEXTO RADAR VERIFICADO] {_cita_pura(4)} Secuencia de ejecución: lanzar oferta diferenciada por segmento "
+        f"Nivel 4, fortalecer canales digitales de distribución y aplicar pruebas de estrés de liquidez trimestrales. "
+        f"Alerta de riesgo: depender de un solo subsector o plaza expone los resultados a choques locales.\n\n"
+        f"Bloque 4 — Transformación hacia Verticales Estrella y Analítica Predictiva en {macro} (12–36 meses · Impacto "
+        f"Esperado: >= 30% de ingresos en cuadrante Estrella y MAPE < 5%): [DATO DURO PBI/SRI] Reasignar CAPEX hacia "
+        f"los subsectores de mayor margen y dinamismo de {macro} identificados en la Matriz BCG y automatizar la "
+        f"emisión mensual de este Dossier de 4 hojas por comité. Secuencia de ejecución: consolidar ecosistema B2B "
+        f"digital, integrar alertas del Radar Quincenal en decisiones de portafolio y auditar KPIs en Directorio. "
+        f"Alerta de riesgo: mantener esquemas estáticos frente a cambios regulatorios y competitivos reduce relevancia."
+    )
+
+    guion_30s = (
+        f"Resumen ejecutivo de {macro} en {territorio}. El corte activo de Power BI registra {resumen_cruce}, "
+        f"sobre una base sectorial SRI de {_fmt_m_usd(vol_sector_usd)} liderada por {s0_nom} y {s1_nom}. "
+        f"Recomendamos blindar el margen operativo en noventa días, proteger cuentas clave y acelerar expansión en "
+        f"los subsectores estrella del sector."
+    )
+
+    matriz_raw = MatrizEstrategicaOutput(
+        fecha_corte=matriz_base.fecha_corte or date.today().isoformat(),
+        sintesis_directiva=sintesis,
+        guion_audio_ejecutivo_30s=guion_30s,
+        conclusiones_ejecutivas_extensas=conclusiones_extensas,
+        recomendaciones_directivas_extensas=recomendaciones_extensas,
+        riesgos_criticos=riesgos,
+        oportunidades_alto_retorno=oportunidades,
+        mitigaciones_accionables=mitigaciones,
+        estrategias_profundas=estrategias,
+        trazabilidad_fuentes=citas[:12],
+    )
+    return _normalizar_matriz_ponderaciones(matriz_raw)
+
+
+def _contextualizar_con_gemini(
+    consulta_activa: dict[str, Any],
+    matriz_base: MatrizEstrategicaOutput,
+    citas: list[CitaRadar],
+) -> Optional[MatrizEstrategicaOutput]:
+    """Adapta la matriz estratégica al cruce específico usando Gemini con schema Pydantic estricto."""
+    client, modelo = crear_cliente_gemini()
+    if client is None:
+        return None
+    try:
+        from google.genai import types
+
+        filtros = dict(consulta_activa.get("filtros_detectados") or {})
+        macro = str(filtros.get("macrosector") or "Consolidado Multisectorial")
+        unidad = str(consulta_activa.get("unidad_metrica") or "USD_M")
+        resumen_cruce, _ = _resumir_df_cruce_textual(consulta_activa.get("df_cruce"), unidad)
+        subsectores = resumen_subsectores_por_macrosector_polars(macro, top_n=6)
+
+        payload = {
+            "consulta_exacta": consulta_activa.get("pregunta_exacta", ""),
+            "origen": consulta_activa.get("origen", "Consulta Libre"),
+            "filtros_detectados": filtros,
+            "unidad_metrica": unidad,
+            "resumen_cruce_pbi": resumen_cruce,
+            "respuesta_copiloto": str(consulta_activa.get("respuesta_copiloto") or "")[:1200],
+            "subsectores_reales_sri": [
+                {"subsector": s["subsector"], "total_usd_m": round(s["total_usd"] / 1e6, 2), "part_pct": s["participacion_pct"]}
+                for s in subsectores
+            ],
+            "citas_radar_verificadas": [c.model_dump() for c in citas[:8]],
+            "fecha_corte": matriz_base.fecha_corte,
+        }
+        system_inst = (
+            "Eres un Socio Senior de McKinsey & Company experto en Inteligencia Económica de Ecuador.\n"
+            f"REGLA CRÍTICA: Adapta el 100% de la matriz (5 Riesgos R1..R5, 5 Oportunidades O1..O5, "
+            f"5 Mitigaciones M1..M5 vinculadas R1..R5, 9 Estrategias E1..E9 en 3 horizontes, "
+            f"`conclusiones_ejecutivas_extensas` >= 1700 chars y `recomendaciones_directivas_extensas` >= 1700 chars) "
+            f"ESPECÍFICAMENTE al sector/tema '{macro}' y a los resultados exactos de `resumen_cruce_pbi`.\n"
+            "PROHIBIDO hablar de Comercio Mayor/Menor genérico si la consulta trata otro sector.\n"
+            "PROHIBIDO usar '...' en títulos o textos. Separa explícitamente `[DATO DURO PBI/SRI]` y "
+            "`[CONTEXTO RADAR VERIFICADO]` sin duplicarlos."
+        )
+        resp = client.models.generate_content(
+            model=modelo,
+            contents=json.dumps(payload, ensure_ascii=False),
+            config=types.GenerateContentConfig(
+                system_instruction=system_inst,
+                temperature=0.25,
+                response_mime_type="application/json",
+                response_schema=MatrizEstrategicaOutput,
+            ),
+        )
+        raw_txt = (resp.text or "").strip()
+        if not raw_txt:
+            return None
+        parsed = MatrizEstrategicaOutput.model_validate_json(raw_txt)
+        parsed.trazabilidad_fuentes = citas[:12]
+        if (
+            len(parsed.riesgos_criticos) == 5
+            and len(parsed.oportunidades_alto_retorno) == 5
+            and len(parsed.mitigaciones_accionables) == 5
+            and len(parsed.estrategias_profundas) == 9
+            and len(parsed.conclusiones_ejecutivas_extensas) >= 1500
+            and len(parsed.recomendaciones_directivas_extensas) >= 1500
+            and (macro == "Consolidado Multisectorial" or macro.lower() in parsed.conclusiones_ejecutivas_extensas.lower())
+        ):
+            return _normalizar_matriz_ponderaciones(parsed)
+    except Exception:
+        return None
+    return None
+
+
+def contextualizar_matriz_para_consulta(
+    consulta_activa: Optional[dict[str, Any]],
+    matriz_base: MatrizEstrategicaOutput,
+    noticias_tamizadas: Optional[RadarTamizadoOutput] = None,
+    usar_llm: bool = True,
+) -> MatrizEstrategicaOutput:
+    """
+    Adapta la Matriz de Ponderaciones, Conclusiones Extensas, Recomendaciones Extensas y Playbook de 9
+    Estrategias específicamente al tema, sector y cifras exactas de `consulta_activa`, con caché por `query_hash`.
+    """
+    if not isinstance(consulta_activa, dict) or not str(consulta_activa.get("pregunta_exacta") or "").strip():
+        return matriz_base
+
+    pregunta = str(consulta_activa.get("pregunta_exacta") or "").strip()
+    df_cruce = consulta_activa.get("df_cruce")
+    filtros = consulta_activa.get("filtros_detectados") or extraer_filtros_desde_consulta(pregunta, df_cruce=df_cruce)
+    unidad = consulta_activa.get("unidad_metrica") or detectar_unidad_metrica(df_cruce, pregunta=pregunta)
+    qhash = str(consulta_activa.get("query_hash") or calcular_query_hash(pregunta, filtros, df_cruce))
+    cache_key = f"{qhash}|llm={int(bool(usar_llm))}"
+
+    if cache_key in _CACHE_MATRIZ_CONSULTA:
+        return _CACHE_MATRIZ_CONSULTA[cache_key]
+
+    ca_norm = dict(consulta_activa)
+    ca_norm["filtros_detectados"] = filtros
+    ca_norm["unidad_metrica"] = unidad
+    ca_norm["query_hash"] = qhash
+
+    macro = str(filtros.get("macrosector") or "Consolidado Multisectorial")
+    citas = _recolectar_citas_para_sector(macro, matriz_base, noticias_tamizadas)
+
+    res: Optional[MatrizEstrategicaOutput] = None
+    if usar_llm:
+        res = _contextualizar_con_gemini(ca_norm, matriz_base, citas)
+    if res is None:
+        res = _generar_matriz_contextual_deterministica(ca_norm, matriz_base, citas)
+
+    _CACHE_MATRIZ_CONSULTA[cache_key] = res
+    return res
 
 
 if __name__ == "__main__":

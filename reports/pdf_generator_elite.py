@@ -147,6 +147,7 @@ def _construir_documento_pdf_4_hojas(
     kpis: dict[str, str],
     filtros_corte: dict[str, Any],
     escala_tipografica: float = 1.0,
+    consulta_activa: Optional[dict[str, Any]] = None,
 ) -> bytes:
     buf = io.BytesIO()
     margen_x = 11 * mm
@@ -303,18 +304,28 @@ def _construir_documento_pdf_4_hojas(
     story.append(hdr_tbl)
     story.append(HRFlowable(width="100%", thickness=1.6, color=CLR_CHAMPAN, spaceBefore=2, spaceAfter=3.5))
 
-    # Ficha del corte activo
-    anios_txt = ", ".join(str(a) for a in (filtros_corte.get("anios") or [])) or "Consolidado 2021–2026"
+    # Ficha del corte activo (priorizando filtros_detectados de consulta_activa si existe)
+    ca = consulta_activa if isinstance(consulta_activa, dict) else None
+    f_ca = dict(ca.get("filtros_detectados") or {}) if ca else {}
+    anios_txt = str(f_ca.get("periodo") or "").strip() or (
+        ", ".join(str(a) for a in (filtros_corte.get("anios") or [])) or "Consolidado 2021–2026"
+    )
     mes_txt = str(filtros_corte.get("mes") or "Todos los meses")
-    op_txt = str(filtros_corte.get("operacion") or "Total Ventas / Operación Activa")
-    terr_txt = ", ".join(str(x) for x in ((filtros_corte.get("provincias") or []) + (filtros_corte.get("cantones") or []))) or "Ecuador (Nacional)"
-    ciiu_txt = ", ".join(alias_ciiu_corto(str(x)) for x in (filtros_corte.get("sectores_ciiu_n1") or [])) or "Todos los Macrosectores DimCIIU"
+    op_txt = str(f_ca.get("operacion") or filtros_corte.get("operacion") or "Total Ventas / Operación Activa")
+    terr_txt = str(f_ca.get("territorio") or "").strip() or (
+        ", ".join(str(x) for x in ((filtros_corte.get("provincias") or []) + (filtros_corte.get("cantones") or [])))
+        or "Ecuador (Nacional)"
+    )
+    ciiu_txt = str(f_ca.get("macrosector") or "").strip() or (
+        ", ".join(alias_ciiu_corto(str(x)) for x in (filtros_corte.get("sectores_ciiu_n1") or []))
+        or "Todos los Macrosectores DimCIIU"
+    )
 
     meta_tbl = Table(
         [
             [
                 Paragraph(
-                    f"<b>Año:</b> {_esc_plano(anios_txt)}  |  <b>Mes:</b> {_esc_plano(mes_txt)}  |  "
+                    f"<b>Período:</b> {_esc_plano(anios_txt)}  |  <b>Mes:</b> {_esc_plano(mes_txt)}  |  "
                     f"<b>Operación:</b> {_esc_plano(op_txt)}  |  <b>Territorio:</b> {_esc_plano(terr_txt)}  |  "
                     f"<b>CIIU:</b> {_esc_plano(ciiu_txt)}",
                     st_meta,
@@ -336,20 +347,73 @@ def _construir_documento_pdf_4_hojas(
         )
     )
     story.append(meta_tbl)
-    story.append(Spacer(1, 2.5 * mm))
+    story.append(Spacer(1, 2.0 * mm))
 
-    # Cinta de 4 tarjetas KPI (sin '+0.0%' vacío: subtítulos contextuales reales)
+    # Bloque destacado: CONSULTA EJECUTADA (VOZ / BIBLIOTECA DE PROMPTS / CONSULTA LIBRE)
+    tiene_bloque_consulta = bool(ca and str(ca.get("pregunta_exacta") or "").strip())
+    if tiene_bloque_consulta and ca is not None:
+        origen_q = str(ca.get("origen") or "Consulta Libre").strip()
+        preg_q = str(ca.get("pregunta_exacta") or "").strip()
+        resp_cop_q = str(ca.get("respuesta_copiloto") or "").strip().replace("\n", " ")
+        # Limpiar cualquier '...' en el hallazgo sin cortar oraciones con puntos suspensivos
+        resp_cop_q = re.sub(r"\.{3,}|…", ".", resp_cop_q)
+        if len(resp_cop_q) > 360:
+            corte_r = resp_cop_q[:360]
+            if ". " in corte_r[120:]:
+                resp_cop_q = corte_r.rsplit(". ", 1)[0] + "."
+            else:
+                resp_cop_q = corte_r.rsplit(" ", 1)[0].rstrip(" ,;:-") + "."
+        txt_consulta = (
+            f"<b>CONSULTA EJECUTADA ({_esc_plano(origen_q.upper())}):</b> "
+            f"\"{_esc_plano(preg_q)}\""
+        )
+        if resp_cop_q:
+            txt_consulta += f"<br/><b>Hallazgo Central del Copiloto:</b> {_limpiar_prosa_editorial(resp_cop_q)}"
+        consulta_tbl = Table([[Paragraph(txt_consulta, st_body)]], colWidths=[ancho_util])
+        consulta_tbl.setStyle(
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F1F5F9")),
+                    ("LINEBEFORE", (0, 0), (0, -1), 3.0, CLR_OBSIDIANA),
+                    ("BOX", (0, 0), (-1, -1), 0.5, CLR_BORDER),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 6.5),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 6.5),
+                    ("TOPPADDING", (0, 0), (-1, -1), 3.2),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 3.2),
+                ]
+            )
+        )
+        story.append(consulta_tbl)
+        story.append(Spacer(1, 2.0 * mm))
+
+    # Cinta de 4 tarjetas KPI (títulos y unidades adaptados estrictamente a `consulta_activa`)
     kpi_cards = [
-        ("KPI MES", kpis.get("kpi_mes_valor", "Dato no disponible"), _subtitulo_kpi_limpio(kpis.get("kpi_mes_var", ""), "Promedio Mensual")),
-        ("KPI YTD", kpis.get("kpi_ytd_valor", "Dato no disponible"), _subtitulo_kpi_limpio(kpis.get("kpi_ytd_var", ""), "Corte Consolidado")),
-        ("KPI 12M (ULT12 MS)", kpis.get("kpi_12m_valor", "Dato no disponible"), _subtitulo_kpi_limpio(kpis.get("kpi_12m_var", ""), "Base Top Activa")),
-        ("% MARGEN OPERATIVO", kpis.get("margen_operativo", "Dato no disponible"), "Modelo Power BI SRI Pro"),
+        (
+            kpis.get("kpi_1_titulo", "KPI MES"),
+            kpis.get("kpi_mes_valor", "Dato no disponible"),
+            _subtitulo_kpi_limpio(kpis.get("kpi_mes_var", ""), "Promedio Mensual"),
+        ),
+        (
+            kpis.get("kpi_2_titulo", "KPI YTD"),
+            kpis.get("kpi_ytd_valor", "Dato no disponible"),
+            _subtitulo_kpi_limpio(kpis.get("kpi_ytd_var", ""), "Corte Consolidado"),
+        ),
+        (
+            kpis.get("kpi_3_titulo", "KPI 12M (ULT12 MS)"),
+            kpis.get("kpi_12m_valor", "Dato no disponible"),
+            _subtitulo_kpi_limpio(kpis.get("kpi_12m_var", ""), "Base Top Activa"),
+        ),
+        (
+            kpis.get("kpi_4_titulo", "% MARGEN OPERATIVO"),
+            kpis.get("margen_operativo", "Dato no disponible"),
+            _subtitulo_kpi_limpio(kpis.get("margen_sub", ""), "Modelo Power BI SRI Pro"),
+        ),
     ]
     kpi_cells = [
         Paragraph(
-            f"<font size='{6.2 * f:.1f}' color='#64748B'><b>{tit}</b></font><br/>"
-            f"<font size='{11.0 * f:.1f}' color='#0D0E12'><b>{_esc_plano(val)}</b></font><br/>"
-            f"<font size='{6.4 * f:.1f}' color='#9E2A2B'><b>{_esc_plano(sub)}</b></font>",
+            f"<font size='{6.0 * f:.1f}' color='#64748B'><b>{_esc_plano(tit)}</b></font><br/>"
+            f"<font size='{10.8 * f:.1f}' color='#0D0E12'><b>{_esc_plano(val)}</b></font><br/>"
+            f"<font size='{6.3 * f:.1f}' color='#9E2A2B'><b>{_esc_plano(sub)}</b></font>",
             st_body,
         )
         for tit, val, sub in kpi_cards
@@ -361,29 +425,37 @@ def _construir_documento_pdf_4_hojas(
                 ("BACKGROUND", (0, 0), (-1, -1), CLR_CHAMPAN_BG),
                 ("BOX", (0, 0), (-1, -1), 0.7, CLR_CHAMPAN),
                 ("INNERGRID", (0, 0), (-1, -1), 0.5, CLR_BORDER),
-                ("LEFTPADDING", (0, 0), (-1, -1), 6),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-                ("TOPPADDING", (0, 0), (-1, -1), 4.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+                ("LEFTPADDING", (0, 0), (-1, -1), 5.5),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 5.5),
+                ("TOPPADDING", (0, 0), (-1, -1), 4.0),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4.0),
             ]
         )
     )
     story.append(kpi_tbl)
-    story.append(Spacer(1, 3.0 * mm))
+    story.append(Spacer(1, 2.2 * mm))
 
-    # Gráficos 1 y 2 en alta resolución (300 DPI)
-    story.append(Paragraph("PANORAMA MACRO Y CONCENTRACIÓN PARETO 80/20 (300 DPI)", st_h2))
+    # Gráficos 1 y 2 en alta resolución (300 DPI) con altura ajustada si existe bloque de consulta
+    h_g12 = 68.0 if tiene_bloque_consulta else 79.0
+    story.append(
+        Paragraph(
+            f"PANORAMA DIRECTO Y BENCHMARK — {_esc_plano(ciiu_txt.upper())} (300 DPI)"
+            if tiene_bloque_consulta
+            else "PANORAMA MACRO Y CONCENTRACIÓN PARETO 80/20 (300 DPI)",
+            st_h2,
+        )
+    )
     if "g1_cascada_yoy" in graficos_png:
-        story.append(_imagen_desde_bytes(graficos_png["g1_cascada_yoy"], width_mm=184, height_mm=80))
-        story.append(Spacer(1, 2.0 * mm))
+        story.append(_imagen_desde_bytes(graficos_png["g1_cascada_yoy"], width_mm=184, height_mm=h_g12))
+        story.append(Spacer(1, 1.6 * mm))
     if "g2_pareto_8020" in graficos_png:
-        story.append(_imagen_desde_bytes(graficos_png["g2_pareto_8020"], width_mm=184, height_mm=80))
-        story.append(Spacer(1, 2.5 * mm))
+        story.append(_imagen_desde_bytes(graficos_png["g2_pareto_8020"], width_mm=184, height_mm=h_g12))
+        story.append(Spacer(1, 2.0 * mm))
 
     # Síntesis Directiva vinculando Corte Activo con Universo Nacional SRI ($230.22 B)
-    corte_ytd = kpis.get("kpi_ytd_valor", "Corte Activo")
+    corte_ref = kpis.get("kpi_mes_valor", "Corte Activo") if tiene_bloque_consulta else kpis.get("kpi_ytd_valor", "Corte Activo")
     puente_corte = (
-        f"<b>Síntesis Directiva (Corte Activo {corte_ytd} vs. Universo Nacional SRI $230.22 mil millones):</b> "
+        f"<b>Síntesis Directiva ({_esc_plano(ciiu_txt)}: {_esc_plano(corte_ref)} vs. Universo Nacional SRI $230.22 mil millones):</b> "
         f"{_limpiar_prosa_editorial(matriz.sintesis_directiva)}"
     )
     sint_tbl = Table([[Paragraph(puente_corte, st_body)]], colWidths=[ancho_util])
@@ -650,6 +722,7 @@ def generar_pdf_ejecutivo_4_hojas(
     graficos_png: dict[str, bytes],
     kpis: Optional[dict[str, str]] = None,
     filtros_corte: Optional[dict[str, Any]] = None,
+    consulta_activa: Optional[dict[str, Any]] = None,
 ) -> bytes:
     """
     Genera el PDF Ejecutivo co-branded de EXACTAMENTE 4 páginas verificadas con `pypdf`
@@ -666,7 +739,7 @@ def generar_pdf_ejecutivo_4_hojas(
     }
     filtros_ef = filtros_corte or {}
 
-    perfiles = [1.00, 0.95, 0.90, 0.85, 0.80, 0.76]
+    perfiles = [1.00, 0.95, 0.90, 0.85, 0.80, 0.76, 0.72, 0.68]
     ultimo_pdf = b""
     for escala in perfiles:
         pdf_bytes = _construir_documento_pdf_4_hojas(
@@ -675,6 +748,7 @@ def generar_pdf_ejecutivo_4_hojas(
             kpis=kpis_ef,
             filtros_corte=filtros_ef,
             escala_tipografica=escala,
+            consulta_activa=consulta_activa,
         )
         ultimo_pdf = pdf_bytes
         n_pages = len(PdfReader(io.BytesIO(pdf_bytes)).pages)
@@ -693,40 +767,63 @@ def generar_y_guardar_pdf_ejecutivo(
     filtros_corte: Optional[dict[str, Any]] = None,
     radar_dir: Optional[Path] = None,
     output_path: Optional[Path] = None,
+    consulta_activa: Optional[dict[str, Any]] = None,
+    usar_llm_contexto: bool = True,
+    df_drilldown: Any = None,
 ) -> dict[str, Any]:
     """
-    Pipeline infalible y único usado por `05_app_marketwatch.py` y smoke tests:
+    Pipeline infalible y reactivo usado por `05_app_marketwatch.py` y pruebas end-to-end:
       1. Carga `data/radar/*.json` desde ruta absoluta (o regenera determinísticamente si falta).
-      2. Construye los 6 gráficos de élite y los exporta a PNG 300 DPI (batch Kaleido + fallback).
-      3. Compila el PDF co-branded de 4 hojas (0% truncamientos), valida con `pypdf` que tenga
-         EXACTAMENTE 4 páginas y lo guarda en `BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"`.
+      2. Si `consulta_activa` está presente, contextualiza Hojas 2, 3 y 4 específicamente a ese cruce/sector.
+      3. Construye los 6 gráficos de élite (respetando `unidad_metrica` y drill-down anti-gráficos planos)
+         y los exporta a PNG 300 DPI.
+      4. Compila el PDF co-branded de 4 hojas (0% truncamientos), valida con `pypdf` exactamente 4 páginas
+         y guarda en `output_path` (por defecto `BASE_DIR / "exports" / "MarketWatch_AI_Reporte_Ejecutivo.pdf"`).
     """
+    from agents.agent_04_estrategia import contextualizar_matriz_para_consulta
     from agents.orchestrator import cargar_estado_radar, ejecutar_pipeline_completo
     from visuals.elite_charts import construir_6_graficos_elite, exportar_6_graficos_png_300dpi
 
     rdir = Path(radar_dir) if radar_dir is not None else (BASE_DIR / "data" / "radar")
     out_p = Path(output_path) if output_path is not None else DEFAULT_PDF_OUTPUT_PATH
 
+    df_ef = df_pbi if df_pbi is not None else (consulta_activa.get("df_cruce") if isinstance(consulta_activa, dict) else None)
+    filtros_ef = dict(filtros_corte or {})
+    if isinstance(consulta_activa, dict) and consulta_activa.get("filtros_detectados"):
+        filtros_ef.update(consulta_activa["filtros_detectados"])
+
     estado = cargar_estado_radar(rdir)
     if not estado.get("disponible") or estado.get("matriz_estrategica") is None:
         estado = ejecutar_pipeline_completo(
             force_radar=False,
-            df_pbi=df_pbi,
-            filtros_corte=filtros_corte or {},
+            df_pbi=df_ef,
+            filtros_corte=filtros_ef,
             usar_llm=False,
             radar_dir=rdir,
         )
 
+    matriz_efectiva = estado["matriz_estrategica"]
+    if isinstance(consulta_activa, dict) and str(consulta_activa.get("pregunta_exacta") or "").strip():
+        matriz_efectiva = contextualizar_matriz_para_consulta(
+            consulta_activa=consulta_activa,
+            matriz_base=matriz_efectiva,
+            noticias_tamizadas=estado.get("radar_tamizado"),
+            usar_llm=usar_llm_contexto,
+        )
+
     pack = construir_6_graficos_elite(
-        df_pbi=df_pbi,
+        df_pbi=df_ef,
         radar_tamizado=estado.get("radar_tamizado"),
+        consulta_activa=consulta_activa,
+        df_drilldown=df_drilldown,
     )
     pngs_300 = exportar_6_graficos_png_300dpi(pack["figuras"])
     pdf_bytes = generar_pdf_ejecutivo_4_hojas(
-        matriz=estado["matriz_estrategica"],
+        matriz=matriz_efectiva,
         graficos_png=pngs_300,
         kpis=pack["kpis"],
-        filtros_corte=filtros_corte or {},
+        filtros_corte=filtros_ef,
+        consulta_activa=consulta_activa,
     )
     n_pages = len(PdfReader(io.BytesIO(pdf_bytes)).pages)
     if n_pages != 4:
@@ -739,4 +836,6 @@ def generar_y_guardar_pdf_ejecutivo(
         "pdf_path": str(out_p),
         "pages": n_pages,
         "size_bytes": len(pdf_bytes),
+        "pack_graficos": pack,
+        "matriz_usada": matriz_efectiva,
     }

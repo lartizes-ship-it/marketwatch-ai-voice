@@ -22,14 +22,22 @@ import pytest
 from pypdf import PdfReader
 
 from agents.orchestrator import cargar_estado_radar, ejecutar_pipeline_completo
-from agents.pbi_schema import PAGINAS_VISIBLES_PBI
+from agents.pbi_schema import (
+    PAGINAS_VISIBLES_PBI,
+    calcular_query_hash,
+    detectar_unidad_metrica,
+    extraer_filtros_desde_consulta,
+)
 from agents.schemas import (
     FusionEvidenciaOutput,
     MatrizEstrategicaOutput,
     RadarRawOutput,
     RadarTamizadoOutput,
 )
-from reports.pdf_generator_elite import generar_pdf_ejecutivo_4_hojas
+from reports.pdf_generator_elite import (
+    generar_pdf_ejecutivo_4_hojas,
+    generar_y_guardar_pdf_ejecutivo,
+)
 from visuals.elite_charts import (
     construir_6_graficos_elite,
     exportar_6_graficos_png_300dpi,
@@ -385,3 +393,109 @@ def test_d_prompts_sectoriales_assets_y_arranque_limpio_app() -> None:
     assert "Pure Impact" not in src_app
     assert "Escuchar Resumen Ejecutivo" in src_app
     assert "Generar / Descargar PDF Ejecutivo (4 Páginas)" in src_app
+    assert "Generar PDF de esta Consulta (4 Páginas)" in src_app
+    assert "consulta_activa" in src_app
+    assert "pdf_query_hash" in src_app
+
+
+def test_e_acoplamiento_reactivo_finanzas_seguros_pdf_4_paginas(resultado_pipeline_tmp: dict) -> None:
+    """
+    (e) Prueba end-to-end de acoplamiento reactivo: simula el prompt
+    'Finanzas y Seguros vs. Promedio Nacional' (2 filas, métrica porcentual/pequeña),
+    genera `exports/test_finanzas_seguros.pdf` y valida:
+      - Exactamente 4 páginas en pypdf.
+      - Texto literal de la consulta y mención de 'Finanzas y Seguros' en Hojas 1, 2, 3 y 4.
+      - Ausencia total de '$-0.0', '$-0.1' y '114%'.
+      - Varianza > 0 en G5 (heatmap) y G6 (serie temporal Ult12 Ms) — cero gráficos planos.
+      - Cero truncamientos '...' en conclusiones, recomendaciones y estrategias.
+    """
+    import numpy as np
+
+    pregunta = (
+        "Compara la Variacion%Ult12 del sector Finanzas y Seguros frente al Promedio Nacional "
+        "en Power BI Ventas SRI Pro y destaca brechas clave."
+    )
+    df_finanzas = pd.DataFrame(
+        [
+            {"Sector": "Actividades Financieras Y De Seguros.", "Variacion%Ult12": -0.021},
+            {"Sector": "Promedio Nacional", "Variacion%Ult12": 0.048},
+        ]
+    )
+    filtros = extraer_filtros_desde_consulta(pregunta, df_cruce=df_finanzas)
+    unidad = detectar_unidad_metrica(df_finanzas, pregunta=pregunta)
+    assert unidad == "PCT", f"Unidad esperada 'PCT', detectada '{unidad}'."
+    assert filtros["macrosector"] == "Finanzas y Seguros"
+
+    q_hash = calcular_query_hash(pregunta, filtros, df_finanzas)
+    q_hash_otro = calcular_query_hash("Otra pregunta", filtros, df_finanzas)
+    assert q_hash != q_hash_otro
+
+    consulta_activa = {
+        "origen": "Biblioteca de Prompts (#PRM-118)",
+        "pregunta_exacta": pregunta,
+        "filtros_detectados": filtros,
+        "df_cruce": df_finanzas,
+        "unidad_metrica": unidad,
+        "respuesta_copiloto": (
+            "En el corte activo de Power BI, Finanzas y Seguros registra una variación Ult12 Ms de -2.1% "
+            "frente al Promedio Nacional de +4.8%, evidenciando una brecha de -6.9 pp que exige focalizar "
+            "rentabilidad en Intermediación Monetaria y Seguros Generales."
+        ),
+        "query_hash": q_hash,
+    }
+
+    pdf_out = ROOT / "exports" / "test_finanzas_seguros.pdf"
+    res = generar_y_guardar_pdf_ejecutivo(
+        df_pbi=df_finanzas,
+        filtros_corte=filtros,
+        radar_dir=resultado_pipeline_tmp["radar_dir"],
+        output_path=pdf_out,
+        consulta_activa=consulta_activa,
+        usar_llm_contexto=False,
+    )
+    assert pdf_out.exists()
+    assert res["pages"] == 4
+    assert res["size_bytes"] > 50_000
+
+    # Validar anti-gráficos planos en G5 (Heatmap) y G6 (Serie Ult12 Ms) y G2 sin Pareto > 100%
+    figs = res["pack_graficos"]["figuras"]
+    g2_title = str(figs["g2_pareto_8020"].layout.title.text or "")
+    assert "Benchmark" in g2_title, f"G2 debía cambiar a comparativa Benchmark, título: {g2_title}"
+
+    z_g5 = np.asarray(figs["g5_heatmap_ytd"].data[0].z, dtype=float)
+    assert float(np.var(z_g5)) > 0.0, f"G5 tiene varianza 0 (gráfico plano): {z_g5}"
+
+    y_g6 = np.asarray(figs["g6_serie_radar_overlay"].data[0].y, dtype=float)
+    assert float(np.var(y_g6)) > 0.0 and float(np.max(y_g6)) > 10.0, f"G6 plano en 0.0: {y_g6}"
+
+    # Validar contenido exacto de las 4 páginas con pypdf
+    reader = PdfReader(str(pdf_out))
+    assert len(reader.pages) == 4
+    textos = [(p.extract_text() or "") for p in reader.pages]
+    texto_total = "\n".join(textos)
+
+    # Pregunta literal en Hoja 1 y mención explícita de 'Finanzas y Seguros' en TODAS las 4 hojas
+    assert "Compara la Variacion%Ult12 del sector Finanzas y Seguros" in textos[0]
+    for idx_h, txt_h in enumerate(textos, start=1):
+        assert "Finanzas y Seguros" in txt_h, f"Falta 'Finanzas y Seguros' en Hoja {idx_h}."
+
+    # Prohibido '$-0.0', '$-0.1' y '114%'
+    assert "$-0.0" not in texto_total
+    assert "$-0.1" not in texto_total
+    assert "114%" not in texto_total
+
+    # Cero truncamientos '...' en Hoja 2, Hoja 3 y Hoja 4
+    for idx_h in (2, 3, 4):
+        assert "..." not in textos[idx_h - 1] and "…" not in textos[idx_h - 1], (
+            f"Truncamiento '...' detectado en Hoja {idx_h} de test_finanzas_seguros.pdf."
+        )
+
+    # Validar ponderaciones al 100.0% en la matriz contextualizada
+    mat_ctx: MatrizEstrategicaOutput = res["matriz_usada"]
+    for grupo in (
+        mat_ctx.riesgos_criticos,
+        mat_ctx.oportunidades_alto_retorno,
+        mat_ctx.mitigaciones_accionables,
+        mat_ctx.estrategias_profundas,
+    ):
+        assert abs(sum(x.peso_pct for x in grupo) - 100.0) <= 0.05
